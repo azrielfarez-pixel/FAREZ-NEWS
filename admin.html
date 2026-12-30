@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin FAREZ NEWS</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f1f3f8;
+  color: #172033;
+}
+header {
+  background: #101a30;
+  color: white;
+  padding: 20px;
+}
+main {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 20px;
+}
+.panel {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px #0002;
+}
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border-radius: 7px;
+  font-size: 16px;
+}
+input {
+  border: 1px solid #ccc;
+}
+button {
+  border: 0;
+  background: #d62839;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#message {
+  overflow-wrap: anywhere;
+  color: #c62828;
+}
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <h2>FAREZ NEWS | ADMIN</h2>
+</header>
+
+<main>
+  <section class="panel" id="loginBox">
+    <h2>Login Admin</h2>
+    <label>Email</label>
+    <input id="email" type="email" placeholder="Email admin">
+    <label>Password</label>
+    <input id="password" type="password" placeholder="Password">
+    <button id="loginBtn">Masuk Dashboard</button>
+    <p id="message"></p>
+  </section>
+
+  <section class="panel hidden" id="dashboard">
+    <h2>Dashboard Admin</h2>
+    <p>Login berhasil. Selamat datang di FAREZ NEWS!</p>
+    <button id="logoutBtn">Logout</button>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBGV-avaZprqTlJMtiYdaw2WTCQ39L4TcQ",
+  authDomain: "farez-news-9ce3e.firebaseapp.com",
+  projectId: "farez-news-9ce3e",
+  storageBucket: "farez-news-9ce3e.firebasestorage.app",
+  messagingSenderId: "718451512185",
+  appId: "1:718451512185:web:b02c927be9670bbc1955a8",
+  measurementId: "G-WCY8MJ7MXM"
+};
+
+const ADMIN_UID = "zYXOvEsItBhnOYDX2axlJgjMjVw2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+
+document.getElementById("loginBtn").onclick = async () => {
+  message.textContent = "Sedang memeriksa akun...";
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) {
+    message.textContent = "Email dan password wajib diisi.";
+    return;
+  }
+
+  try {
+    const result = await signInWithEmailAndPassword(auth, email, password);
+
+    if (result.user.uid !== ADMIN_UID) {
+      await signOut(auth);
+      message.textContent = "Akun ini bukan admin.";
+      return;
+    }
+
+    message.textContent = "Login berhasil.";
+  } catch (error) {
+    message.textContent =
+      "Login gagal: " + error.code + " - " + error.message;
+  }
+};
+
+onAuthStateChanged(auth, (user) => {
+  const isAdmin = user && user.uid === ADMIN_UID;
+  loginBox.classList.toggle("hidden", !!isAdmin);
+  dashboard.classList.toggle("hidden", !!isAdmin);
+});
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await signOut(auth);
+};
+</script>
+
+</body>
+</html>
