@@ -1,1 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FAREZ NEWS - Portal berita aktual dan terpercaya.">
+  <title>FAREZ NEWS — Portal Berita</title>
+  <style>
+    :root{--ink:#172033;--muted:#6b7280;--paper:#f5f7fb;--white:#fff;--navy:#101b33;--red:#d92736;--line:#e5e9f0;--shadow:0 12px 35px rgba(16,27,51,.08)}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button{cursor:pointer}
+    .topline{background:#0a1224;color:#dbe3f2;font-size:12px;padding:8px 5%;display:flex;justify-content:space-between;gap:12px}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .head{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:12px;background:var(--red);color:white;display:grid;place-items:center;font-weight:900;font-size:18px}
+    .brandname{font-size:23px;letter-spacing:.8px;font-weight:900}.brandname span{color:var(--red)}.tag{font-size:10px;color:var(--muted);letter-spacing:2px}
+    nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}nav a{font-weight:700;font-size:13px}nav a:hover{color:var(--red)}
+    .btn{border:0;border-radius:8px;padding:10px 15px;font-weight:700;background:var(--red);color:white}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#edf1f7;color:var(--ink)}.btn.dark{background:var(--navy)}
+    .wrap{max-width:1180px;margin:28px auto;padding:0 22px}.ticker{background:#fff;border:1px solid var(--line);padding:11px 14px;border-radius:9px;display:flex;gap:13px;align-items:center;margin-bottom:22px;font-size:13px}.ticker strong{background:var(--red);color:white;padding:4px 8px;border-radius:4px;font-size:10px;letter-spacing:1px}
+    .hero{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:30px}.hero-main,.hero-side{background:#172033;border-radius:13px;overflow:hidden;position:relative;min-height:330px;color:white;box-shadow:var(--shadow)}
+    .hero-main img,.hero-side img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:.56}.hero-main:after,.hero-side:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.88))}
+    .hero-copy{position:absolute;z-index:1;bottom:0;padding:26px}.hero-copy h1{font-size:clamp(24px,3.5vw,39px);line-height:1.15;margin:10px 0}.hero-copy p{color:#e0e5ed;margin:0}.hero-side{min-height:156px}.hero-side+.hero-side{margin-top:18px}.hero-side .hero-copy{padding:19px}.hero-side h2{font-size:20px;line-height:1.2;margin:8px 0}
+    .chip{display:inline-block;background:var(--red);color:white;padding:4px 8px;border-radius:4px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin:28px 0 18px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.filter{border:1px solid var(--line);background:white;padding:8px 12px;border-radius:20px;font-size:12px;font-weight:700}.filter.active{background:var(--navy);color:white;border-color:var(--navy)}
+    .search{display:flex;gap:8px;max-width:360px}.search input{min-width:0;flex:1;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:white}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid var(--line);border-radius:11px;overflow:hidden;box-shadow:0 5px 18px rgba(16,27,51,.035);display:flex;flex-direction:column}.card img{width:100%;height:185px;object-fit:cover;background:#dfe5ed}.cardbody{padding:16px;display:flex;flex-direction:column;flex:1}.card h3{font-size:18px;line-height:1.3;margin:9px 0}.card p{color:var(--muted);font-size:13px;margin:0 0 13px}.meta{font-size:11px;color:var(--muted);margin-top:auto;padding-top:10px}.read{color:var(--red);font-weight:800;font-size:12px;margin-top:10px}
+    .empty{background:white;border:1px dashed #cbd3df;border-radius:10px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+    .detail{background:white;border:1px solid var(--line);border-radius:12px;padding:26px;max-width:850px;margin:20px auto}.detail img{width:100%;max-height:430px;object-fit:cover;border-radius:9px}.detail h1{font-size:34px;line-height:1.15}.detail .body{white-space:pre-wrap;font-size:16px;line-height:1.8}
+    footer{margin-top:55px;background:var(--navy);color:#dbe3f2;padding:35px 22px}.foot{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{font-size:21px;color:white}
+    .modal{position:fixed;inset:0;background:rgba(5,12,26,.66);z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{background:white;border-radius:13px;width:min(460px,100%);padding:24px;max-height:90vh;overflow:auto}.modalbox h2{margin:0 0 15px}.field{display:flex;flex-direction:column;gap:6px;margin:12px 0}.field label{font-size:12px;font-weight:800}.field input,.field textarea,.field select{border:1px solid #d7deea;border-radius:7px;padding:11px;width:100%;background:#fff}.field textarea{min-height:150px;resize:vertical}.rowbtn{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.notice{padding:10px 12px;border-radius:7px;background:#eef4ff;color:#24416f;font-size:12px;margin:10px 0}.error{background:#fff0f0;color:#a51f2b}.success{background:#edf9f1;color:#17663a}
+    .adminbar{display:none;background:#eaf0fa;border:1px solid #d6dfed;border-radius:10px;padding:14px;margin-bottom:18px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.adminbar.show{display:flex}.adminbar strong{color:#16335d}.adminform{display:none;background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin:18px 0}.adminform.show{display:block}.adminform h3{margin-top:0}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.smallbtn{font-size:11px;padding:7px 9px;border:0;border-radius:6px;font-weight:700}.edit{background:#eaf1ff;color:#1b4e9b}.delete{background:#fff0f0;color:#a51f2b}
+    @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-main{min-height:300px}.hero-side{min-height:180px}.grid{grid-template-columns:repeat(2,1fr)}nav{gap:11px}}
+    @media(max-width:560px){.head{align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.topline{font-size:10px}.hero-main{min-height:280px}.wrap{margin-top:18px}.section-head{align-items:flex-start;flex-direction:column}.search{max-width:none;width:100%}.detail{padding:17px}.detail h1{font-size:27px}}
+  </style>
+</head>
+<body>
+  <div class="topline"><span>PORTAL BERITA INDONESIA</span><span id="today"></span></div>
+  <header><div class="head">
+    <a class="brand" href="#" onclick="showHome();return false"><div class="mark">FN</div><div><div class="brandname">FAREZ <span>NEWS</span></div><div class="tag">AKTUAL • TERPERCAYA</div></div></a>
+    <nav><a href="#" onclick="showHome();return false">BERANDA</a><a href="#berita" onclick="showHome();return false">TERBARU</a><a href="#kategori" onclick="showHome();return false">KATEGORI</a><button class="btn dark" id="loginBtn">Login Admin</button></nav>
+  </div></header>
 
+  <main class="wrap">
+    <div class="ticker"><strong>INFO</strong><span>FAREZ NEWS — ruang informasi dan berita untuk masyarakat.</span></div>
+    <div id="homeView">
+      <section class="hero" id="hero">
+        <div class="hero-main"><div class="hero-copy"><span class="chip">Selamat datang</span><h1>Berita terbaru, informasi terpercaya.</h1><p>Ikuti perkembangan informasi melalui FAREZ NEWS.</p></div></div>
+        <div><div class="hero-side"><div class="hero-copy"><span class="chip">FAREZ NEWS</span><h2>Informasi aktual untuk semua.</h2></div></div><div class="hero-side"><div class="hero-copy"><span class="chip">Pilihan redaksi</span><h2>Berita pilihan akan tampil di sini.</h2></div></div></div>
+      </section>
+      <div class="adminbar" id="adminBar"><div><strong>Mode administrator aktif</strong><div class="muted" id="adminEmail"></div></div><div class="admin-actions"><button class="btn" id="newArticleBtn">+ Tulis Berita</button><button class="btn secondary" id="logoutBtn">Keluar</button></div></div>
+      <section class="adminform" id="articleForm">
+        <h3 id="formTitle">Tulis berita baru</h3>
+        <form id="newsForm">
+          <input type="hidden" id="articleId">
+          <div class="field"><label>Judul berita</label><input id="title" required maxlength="150" placeholder="Masukkan judul berita"></div>
+          <div class="field"><label>Kategori</label><select id="category"><option>Nasional</option><option>Daerah</option><option>Politik</option><option>Ekonomi</option><option>Pendidikan</option><option>Teknologi</option><option>Olahraga</option><option>Internasional</option></select></div>
+          <div class="field"><label>URL gambar (opsional)</label><input id="imageUrl" type="url" placeholder="https://..."></div>
+          <div class="field"><label>Ringkasan</label><textarea id="summary" required maxlength="350" style="min-height:75px" placeholder="Ringkasan singkat berita"></textarea></div>
+          <div class="field"><label>Isi berita</label><textarea id="content" required placeholder="Tulis isi berita secara lengkap. Pastikan informasi sudah diverifikasi."></textarea></div>
+          <div class="field"><label>Status</label><select id="status"><option value="published">Terbitkan sekarang</option><option value="draft">Simpan sebagai draft</option></select></div>
+          <div class="rowbtn"><button class="btn" type="submit">Simpan berita</button><button class="btn secondary" type="button" id="cancelForm">Batal</button></div>
+          <div id="formMessage"></div>
+        </form>
+      </section>
+      <section id="berita">
+        <div class="section-head"><h2>Berita Terbaru</h2><div class="search"><input id="searchInput" placeholder="Cari berita..."><button class="btn" id="searchBtn">Cari</button></div></div>
+        <div class="filters" id="kategori"><button class="filter active" data-cat="Semua">Semua</button><button class="filter" data-cat="Nasional">Nasional</button><button class="filter" data-cat="Daerah">Daerah</button><button class="filter" data-cat="Politik">Politik</button><button class="filter" data-cat="Ekonomi">Ekonomi</button><button class="filter" data-cat="Pendidikan">Pendidikan</button><button class="filter" data-cat="Teknologi">Teknologi</button><button class="filter" data-cat="Olahraga">Olahraga</button><button class="filter" data-cat="Internasional">Internasional</button></div>
+        <div class="grid" id="newsGrid"><div class="empty">Menghubungkan ke database berita...</div></div>
+      </section>
+    </div>
+    <div id="detailView" style="display:none"></div>
+  </main>
+
+  <footer><div class="foot"><div><strong>FAREZ NEWS</strong><p>Portal berita aktual dan terpercaya.</p></div><div><b>Redaksi FAREZ NEWS</b><p class="muted" style="color:#aebbd0">Informasi yang baik berawal dari sumber yang jelas dan terverifikasi.</p></div></div></footer>
+
+  <div class="modal" id="loginModal"><div class="modalbox">
+    <h2>Login Administrator</h2><p class="muted">Masuk menggunakan akun admin yang sudah dibuat di Firebase Authentication.</p>
+    <form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" required autocomplete="username"></div><div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div><div id="loginMessage"></div><div class="rowbtn"><button class="btn" type="submit">Masuk</button><button class="btn secondary" type="button" id="closeLogin">Tutup</button></div></form>
+    <button id="forgotBtn" class="read" style="border:0;background:none;padding:10px 0">Lupa password?</button>
+  </div></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, getDocs, query, where, orderBy, doc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBGV-avaZprqTLJMTiYdaw2WTCQ39L4TcQ",
+      authDomain: "farez-news-9ce3e.firebaseapp.com",
+      projectId: "farez-news-9ce3e",
+      storageBucket: "farez-news-9ce3e.firebasestorage.app",
+      messagingSenderId: "718451512185",
+      appId: "1:718451512185:web:b02c927be9670bbc1955a8",
+      measurementId: "G-WCY8MJ7MXM"
+    };
+    const ADMIN_UID = "zYXOvEsItBhnOYDX2axlJgjMjVw2";
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = id => document.getElementById(id);
+    let isAdmin = false, allArticles = [], activeCategory = "Semua";
+
+    $("today").textContent = new Intl.DateTimeFormat("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date());
+    const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    const dateText = value => value?.toDate ? value.toDate().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}) : "Baru saja";
+    const fallback = "https://images.unsplash.com/photo-150471.media?auto=format&fit=crop&w=900&q=75";
+    function closeForm(){ $("articleForm").classList.remove("show"); $("newsForm").reset(); $("articleId").value=""; $("formMessage").innerHTML=""; $("formTitle").textContent="Tulis berita baru"; }
+    function showHome(){ $("homeView").style.display="block"; $("detailView").style.display="none"; window.scrollTo({top:0,behavior:"smooth"}); }
+    window.showHome = showHome;
+
+    function render(){
+      const term = $("searchInput").value.trim().toLowerCase();
+      const items = allArticles.filter(a => a.status==="published" || isAdmin)
+        .filter(a => activeCategory==="Semua" || a.category===activeCategory)
+        .filter(a => !term || `${a.title} ${a.summary} ${a.category}`.toLowerCase().includes(term));
+      $("newsGrid").innerHTML = items.length ? items.map(a => `
+        <article class="card">
+          <img src="${safe(a.imageUrl || fallback)}" alt="${safe(a.title)}" onerror="this.src='${fallback}'">
+          <div class="cardbody"><span class="chip">${safe(a.category || "Berita")}</span>
+          <h3>${safe(a.title)}</h3><p>${safe(a.summary)}</p>
+          <div class="meta">${dateText(a.createdAt)} · FAREZ NEWS</div>
+          <a class="read" href="#" data-open="${safe(a.id)}">Baca selengkapnya →</a>
+          ${isAdmin ? `<div class="admin-actions" style="margin-top:12px"><button class="smallbtn edit" data-edit="${safe(a.id)}">Edit</button><button class="smallbtn delete" data-delete="${safe(a.id)}">Hapus</button></div>` : ""}
+          </div>
+        </article>`).join("") : `<div class="empty">${isAdmin ? "Belum ada berita. Klik “Tulis Berita” untuk membuat berita pertama." : "Belum ada berita yang diterbitkan. Silakan kembali lagi nanti."}</div>`;
+    }
+    async function loadArticles(){
+      $("newsGrid").innerHTML='<div class="empty">Memuat berita...</div>';
+      try{
+        let snap;
+        if(isAdmin) snap=await getDocs(query(collection(db,"articles"),orderBy("createdAt","desc")));
+        else snap=await getDocs(query(collection(db,"articles"),where("status","==","published")));
+        allArticles=snap.docs.map(d=>({id:d.id,...d.data()}));
+        if(!isAdmin) allArticles.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+        render();
+      }catch(e){$("newsGrid").innerHTML=`<div class="empty">Tidak dapat memuat berita: ${safe(e.message)}<br><small>Periksa Firestore Rules dan koneksi Firebase.</small></div>`;}
+    }
+    function showDetail(id){
+      const a=allArticles.find(x=>x.id===id); if(!a)return;
+      $("homeView").style.display="none"; $("detailView").style.display="block";
+      $("detailView").innerHTML=`<article class="detail"><button class="btn secondary" onclick="showHome()">← Kembali</button><p><span class="chip">${safe(a.category||"Berita")}</span></p><h1>${safe(a.title)}</h1><p class="muted">${dateText(a.createdAt)} · FAREZ NEWS</p>${a.imageUrl?`<img src="${safe(a.imageUrl)}" alt="${safe(a.title)}">`:""}<div class="body">${safe(a.content||a.summary)}</div></article>`;
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    $("newsGrid").addEventListener("click", async e=>{
+      const open=e.target.closest("[data-open]"), edit=e.target.closest("[data-edit]"), del=e.target.closest("[data-delete]");
+      if(open){e.preventDefault();showDetail(open.dataset.open);}
+      if(edit){const a=allArticles.find(x=>x.id===edit.dataset.edit);if(!a)return;$("articleId").value=a.id;$("title").value=a.title||"";$("category").value=a.category||"Nasional";$("imageUrl").value=a.imageUrl||"";$("summary").value=a.summary||"";$("content").value=a.content||"";$("status").value=a.status||"published";$("formTitle").textContent="Edit berita";$("articleForm").classList.add("show");$("articleForm").scrollIntoView({behavior:"smooth"});}
+      if(del){const a=allArticles.find(x=>x.id===del.dataset.delete);if(a&&confirm(`Hapus berita "${a.title}"?`)){try{await deleteDoc(doc(db,"articles",a.id));await loadArticles();}catch(err){alert("Gagal menghapus: "+err.message);}}}
+    });
+    $("loginBtn").onclick=()=>$("loginModal").classList.add("show");
+    $("closeLogin").onclick=()=>$("loginModal").classList.remove("show");
+    $("loginModal").addEventListener("click",e=>{if(e.target===$("loginModal"))$("loginModal").classList.remove("show");});
+    $("loginForm").onsubmit=async e=>{e.preventDefault();$("loginMessage").innerHTML="";try{const cred=await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);if(cred.user.uid!==ADMIN_UID){await signOut(auth);throw new Error("Akun ini bukan administrator FAREZ NEWS.");}$("loginModal").classList.remove("show");$("loginForm").reset();}catch(err){$("loginMessage").innerHTML=`<div class="notice error">${safe(err.message)}</div>`;}};
+    $("forgotBtn").onclick=async()=>{const email=$("email").value.trim();if(!email){$("loginMessage").innerHTML='<div class="notice">Isi email terlebih dahulu.</div>';return;}try{await sendPasswordResetEmail(auth,email);$("loginMessage").innerHTML='<div class="notice success">Tautan reset password dikirim jika email terdaftar.</div>';}catch(e){$("loginMessage").innerHTML=`<div class="notice error">${safe(e.message)}</div>`;}};
+    $("logoutBtn").onclick=()=>signOut(auth);
+    $("newArticleBtn").onclick=()=>{$("newsForm").reset();$("articleId").value="";$("formTitle").textContent="Tulis berita baru";$("articleForm").classList.add("show");$("articleForm").scrollIntoView({behavior:"smooth"});};
+    $("cancelForm").onclick=closeForm;
+    $("newsForm").onsubmit=async e=>{
+      e.preventDefault();if(!isAdmin){$("formMessage").innerHTML='<div class="notice error">Akses admin diperlukan.</div>';return;}
+      const data={title:$("title").value.trim(),category:$("category").value,imageUrl:$("imageUrl").value.trim(),summary:$("summary").value.trim(),content:$("content").value.trim(),status:$("status").value,updatedAt:serverTimestamp()};
+      try{const id=$("articleId").value;if(id)await updateDoc(doc(db,"articles",id),data);else await addDoc(collection(db,"articles"),{...data,createdAt:serverTimestamp()});closeForm();await loadArticles();alert("Berita berhasil disimpan.");}
+      catch(err){$("formMessage").innerHTML=`<div class="notice error">Gagal menyimpan berita: ${safe(err.message)}</div>`;}
+    };
+    $("searchBtn").onclick=render;$("searchInput").addEventListener("input",render);
+    document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeCategory=b.dataset.cat;render();});
+    onAuthStateChanged(auth,async user=>{
+      isAdmin=!!user&&user.uid===ADMIN_UID;
+      if(user&&!isAdmin)await signOut(auth);
+      $("adminBar").classList.toggle("show",isAdmin);
+      $("adminEmail").textContent=isAdmin?user.email:"";
+      $("loginBtn").style.display=isAdmin?"none":"inline-block";
+      closeForm();await loadArticles();
+    });
+  </script>
+</body>
+</html>
