@@ -136,9 +136,18 @@ document.getElementById("loginBtn").onclick = async () => {
 };
 
 onAuthStateChanged(auth, (user) => {
-  const isAdmin = user && user.uid === ADMIN_UID;
-  loginBox.classList.toggle("hidden", !!isAdmin);
-  dashboard.classList.toggle("hidden", !!isAdmin);
+  const isAdmin = !!user && user.uid === ADMIN_UID;
+
+  loginBox.classList.toggle("hidden", isAdmin);
+  dashboard.classList.toggle("hidden", !isAdmin);
+
+  if (isAdmin) {
+    dashboard.style.display = "block";
+    loginBox.style.display = "none";
+  } else {
+    dashboard.style.display = "none";
+    loginBox.style.display = "block";
+  }
 });
 
 document.getElementById("logoutBtn").onclick = async () => {
