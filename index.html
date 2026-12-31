@@ -308,20 +308,6 @@
     html[data-theme="dark"] .modal-box h2 { color:#e6edf5; }
     @media(max-width:560px){.header-actions{width:100%;justify-content:flex-end}.theme-toggle{padding:9px 11px}}
 
-  
-
-
-    .weather-card{display:grid;grid-template-columns:1fr;gap:12px;align-items:center;margin:0 0 18px;padding:18px 20px;border:1px solid #dce6f0;border-radius:15px;background:linear-gradient(120deg,#fff,#edf5fc);box-shadow:0 5px 18px #102b500b}
-    .weather-title{margin:0;color:#102b50;font-size:17px}
-    .weather-place{margin:2px 0 0;color:#68788d;font-size:12px}
-    .weather-main{display:flex;align-items:center;gap:12px;margin-top:10px}
-    .weather-icon{font-size:38px;line-height:1}
-    .weather-temp{font-size:30px;font-weight:800;color:#102b50;line-height:1}
-    .weather-desc{font-size:13px;color:#52657a;margin-top:5px}
-    .weather-details{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;color:#52657a;font-size:12px}
-    .weather-clock{justify-self:start;padding:7px 11px;border-radius:8px;background:#eaf2fa;color:#174a7e;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
-    .weather-updated{color:#8a98a8;font-size:11px}
-    html[data-theme="dark"] .weather-card{background:#1b2836;border-color:#34475b}
     html[data-theme="dark"] .weather-title,html[data-theme="dark"] .weather-temp{color:#e6edf5}
     html[data-theme="dark"] .weather-place,html[data-theme="dark"] .weather-desc,html[data-theme="dark"] .weather-details,    html[data-theme="dark"] .weather-clock{background:#263f59;color:#c8e3ff}
     @media(max-width:560px){.weather-card{padding:15px}}
@@ -360,13 +346,13 @@
     html[data-theme="dark"] .news-search-wrap { background:#1b2836; border-color:#34475b; color:#c1cedb; }
     html[data-theme="dark"] .news-search-wrap input { background:transparent; color:#e6edf5; }
     html[data-theme="dark"] .news-search-wrap input::placeholder { color:#91a2b5; }
-    html[data-theme="dark"] .weather-card { background:#1b2836; border-color:#34475b; }
+
     html[data-theme="dark"] .weather-title,
     html[data-theme="dark"] .weather-temp { color:#e6edf5; }
     html[data-theme="dark"] .weather-place,
     html[data-theme="dark"] .weather-desc,
     html[data-theme="dark"] .weather-details { color:#c1cedb; }
-    html[data-theme="dark"] .weather-clock { background:#263f59; color:#c8e3ff; }
+
   </style>
 </head>
 <body>
@@ -414,19 +400,6 @@
     </div>
     <span id="newsStatus" class="status">Memuat berita...</span>
   </div>
-  <section class="weather-card" aria-label="Cuaca hari ini">
-    <div>
-      <h3 class="weather-title">☀️ Cuaca Hari Ini</h3>
-      <p class="weather-place">Warungkiara, Kabupaten Sukabumi</p>
-      <div class="weather-main">
-        <span class="weather-icon" id="weatherIcon" aria-hidden="true">🌤️</span>
-        <div><div class="weather-temp" id="weatherTemp">--°C</div><div class="weather-desc" id="weatherDesc">Memuat informasi cuaca...</div></div>
-      </div>
-      <div class="weather-details" id="weatherDetails">Mengambil data cuaca terkini...</div>
-    </div>
-    <div class="weather-clock" aria-live="off">🕒 <span id="localClock">--:--:-- WIB</span></div>
-    <div class="weather-updated" id="weatherUpdated">Cuaca diperbarui otomatis · Sumber: Open-Meteo</div>
-  </section>
   <div class="news-search-wrap">
     <span aria-hidden="true">⌕</span>
     <input id="newsSearch" type="search" placeholder="Cari kabar atau informasi..." aria-label="Cari berita BARESAZ">
@@ -553,55 +526,7 @@ async function loadWeather(){
   const details=document.getElementById("weatherDetails");
   const updated=document.getElementById("weatherUpdated");
   try{
-    const url="https://api.open-meteo.com/v1/forecast?latitude=-6.988&longitude=106.706&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FJakarta&forecast_days=1";
-    const response=await fetch(url,{cache:"no-store"});
-    if(!response.ok) throw new Error("Layanan cuaca tidak merespons.");
-    const data=await response.json();
-    const current=data?.current, daily=data?.daily;
-    if(!current||!daily||!Number.isFinite(current.temperature_2m)) throw new Error("Data cuaca belum lengkap.");
-    const info=weatherCodes[current.weather_code]||["Kondisi cuaca berubah-ubah","🌤️"];
-    document.getElementById("weatherIcon").textContent=info[1];
-    document.getElementById("weatherTemp").textContent=Math.round(current.temperature_2m)+"°C";
-    desc.textContent=info[0]+" · Terasa seperti "+Math.round(current.apparent_temperature)+"°C";
-    const humidity=current.relative_humidity_2m??"--";
-    const wind=Number.isFinite(current.wind_speed_10m)?Math.round(current.wind_speed_10m):"--";
-    const rain=daily.precipitation_probability_max?.[0]??"--";
-    const min=daily.temperature_2m_min?.[0], max=daily.temperature_2m_max?.[0];
-    details.textContent="💧 Kelembapan "+humidity+"%  ·  🌬️ Angin "+wind+" km/jam  ·  🌧️ Peluang hujan "+rain+"%  ·  Suhu "+(Number.isFinite(min)&&Number.isFinite(max)?Math.round(min)+"–"+Math.round(max)+"°C":"--");
-    const observedAt=current.time ? new Date(current.time) : new Date();
-    updated.textContent="Data cuaca terakhir: "+new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"}).format(observedAt)+" WIB · Otomatis diperbarui setiap 10 menit · Sumber: Open-Meteo";
-  }catch(error){
-    console.warn("Cuaca BARESAZ:",error);
-    desc.textContent="Cuaca sementara tidak tersedia. Sistem akan mencoba kembali otomatis.";
-    details.textContent="";
-    updated.textContent="Periksa koneksi internet · Pembaruan otomatis setiap 10 menit.";
-  }
-}
-function updateLocalClock(){
-  document.getElementById("localClock").textContent=new Intl.DateTimeFormat("id-ID",{
-    hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false,timeZone:"Asia/Jakarta"
-  }).format(new Date())+" WIB";
-}
-updateLocalClock();
-setInterval(updateLocalClock,1000);
-loadWeather();
-setInterval(loadWeather,10*60*1000);
-document.addEventListener("visibilitychange",()=>{
-  if(document.visibilityState==="visible")loadWeather();
-});
-
-const categoryIntros = {
-  "Semua": {
-    title: "Selamat datang di BARESAZ",
-    text: "Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman hadir sebagai ruang berbagi informasi, menyampaikan aspirasi, mempererat hubungan, dan menumbuhkan kreativitas. Mari mengenal cerita baik di sekitar kita dan ikut membangun lingkungan yang lebih peduli."
-  },
-  "Kabar Masyarakat": {
-    title: "Cerita dari lingkungan kita",
-    text: "Setiap lingkungan memiliki cerita, semangat, dan orang-orang yang membawa perubahan. Di sini BARESAZ menyajikan kabar warga, informasi sekitar, serta peristiwa yang bermanfaat agar kita semakin mengenal dan peduli terhadap lingkungan."
-  },
-  "Ruang Aspirasi": {
-    title: "Suara masyarakat berarti",
-    text: "Ruang Aspirasi menjadi tempat untuk menyampaikan gagasan, harapan, masukan, dan saran secara santun serta bertanggung jawab. Setiap pendapat yang baik dapat menjadi awal dari kepedulian dan perubahan positif."
+    coasan, harapan, masukan, dan saran secara santun serta bertanggung jawab. Setiap pendapat yang baik dapat menjadi awal dari kepedulian dan perubahan positif."
   },
   "Ruang Silaturahmi": {
     title: "Mendekatkan yang jauh, menguatkan kebersamaan",
