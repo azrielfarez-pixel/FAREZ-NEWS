@@ -4,96 +4,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin BARESAZ ID</title>
+<title>Admin BARESAZ — Ruang Redaksi</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f1f3f8;
-  color: #172033;
-}
-
-header {
-  background: #101a30;
-  color: white;
-  padding: 20px;
-}
-
-header h2 { margin: 0; }
-
-.container {
-  max-width: 1050px;
-  margin: 25px auto;
-  padding: 15px;
-}
-
-.panel {
-  background: white;
-  padding: 22px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 12px #00000010;
-}
-
-input, textarea, select {
-  display: block;
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0 15px;
-  border: 1px solid #ddd;
-  border-radius: 7px;
-  font-size: 15px;
-}
-
-textarea { min-height: 130px; }
-
-button {
-  padding: 12px 18px;
-  background: #d62839;
-  color: white;
-  border: 0;
-  border-radius: 7px;
-  cursor: pointer;
-  font-weight: bold;
-  margin: 4px;
-}
-
-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.secondary { background: #34445e; }
-.danger { background: #9d202d; }
-
-[hidden] { display: none !important; }
-
-.news-item {
-  padding: 15px 0;
-  border-bottom: 1px solid #ddd;
-}
-
-.news-item h3 { margin-bottom: 5px; }
-
-.message {
-  overflow-wrap: anywhere;
-  color: #c62828;
-}
-
-.success { color: #168044; }
-
-.small {
-  color: #687386;
-  font-size: 13px;
-}
-
-@media(max-width:600px) {
-  .container { padding: 10px; }
-  .panel { padding: 16px; }
-}
+*{box-sizing:border-box}
+:root{--navy:#102b50;--blue:#1e5a91;--pale:#edf4fb;--ink:#18283b;--muted:#66778b;--line:#dce5ef}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:var(--ink);line-height:1.55}
+header{background:linear-gradient(120deg,#102b50,#1d5689);color:#fff;padding:25px 20px;box-shadow:0 4px 18px #102b5022}
+.header-inner{max-width:1050px;margin:auto;display:flex;align-items:center;gap:14px}
+.brand-mark{width:48px;height:48px;border:1px solid #ffffff66;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:20px;background:#ffffff18}
+header h1{font-size:21px;margin:0;letter-spacing:.5px}
+header p{margin:3px 0 0;color:#d9e8f7;font-size:13px}
+.container{max-width:1050px;margin:26px auto;padding:0 16px}
+.panel{background:#fff;padding:24px;border:1px solid var(--line);border-radius:16px;margin-bottom:19px;box-shadow:0 5px 20px #17385b0b}
+.panel h2{margin:0 0 8px;color:var(--navy);font-size:21px}
+.panel-intro{margin:0 0 18px;color:var(--muted);font-size:14px}
+.dashboard-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.welcome{display:flex;gap:14px;align-items:center}
+.welcome-icon{width:44px;height:44px;border-radius:12px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:21px}
+label{display:block;font-weight:700;font-size:14px;margin-top:13px;color:#263b53}
+input,textarea,select{display:block;width:100%;padding:13px 14px;margin:7px 0 13px;border:1px solid #cfd9e5;border-radius:9px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff}
+input:focus,textarea:focus,select:focus{outline:3px solid #d9eafa;border-color:#4785b8}
+textarea{min-height:125px;resize:vertical}
+button{padding:12px 18px;background:var(--blue);color:#fff;border:0;border-radius:9px;cursor:pointer;font-weight:700;font-size:14px;margin:4px 5px 4px 0}
+button:hover{filter:brightness(1.08)}
+button:disabled{opacity:.6;cursor:wait}
+.secondary{background:#e8eef5;color:#29435f}
+.danger{background:#a93642}
+[hidden]{display:none!important}
+.news-item{padding:17px 0;border-bottom:1px solid var(--line)}
+.news-item:last-child{border-bottom:0}
+.news-item h3{margin:0 0 5px;color:var(--navy)}
+.news-item p{margin:4px 0}
+.message{overflow-wrap:anywhere;color:#b42332;font-size:14px}
+.success{color:#168044}
+.small{color:var(--muted);font-size:13px}
+.hint{background:var(--pale);border-left:4px solid #4785b8;padding:12px 14px;border-radius:8px;color:#36516d;font-size:13px;margin:15px 0}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#newsList{margin-top:12px}
+@media(max-width:600px){header{padding:19px 15px}.container{padding:0 11px;margin:17px auto}.panel{padding:18px;border-radius:13px}.panel h2{font-size:19px}.dashboard-top{align-items:flex-start}}
 </style>
 </head>
 
@@ -106,11 +55,11 @@ button:disabled {
 <div class="container">
 
   <section id="loadingBox" class="panel">
-    Memeriksa sesi admin...
+    Memeriksa keamanan akses redaksi...
   </section>
 
   <section id="loginBox" class="panel" hidden>
-    <h2>Login Admin</h2>
+    <h2>Masuk Ruang Redaksi</h2>\n    <p class="panel-intro">Silakan masuk menggunakan akun resmi pengelola BARESAZ untuk mengelola informasi dan kabar masyarakat.</p>
 
     <label>Email Admin</label>
     <input id="email" type="email" placeholder="Masukkan email admin">
@@ -118,7 +67,7 @@ button:disabled {
     <label>Password</label>
     <input id="password" type="password" placeholder="Masukkan password">
 
-    <button id="loginBtn">Masuk Dashboard</button>
+    <button id="loginBtn">Masuk ke Ruang Redaksi</button>
     <p id="loginMessage" class="message"></p>
   </section>
 
@@ -132,32 +81,30 @@ button:disabled {
     </div>
 
     <div class="panel">
-      <h2 id="formTitle">Tambah Berita Baru</h2>
+      <h2 id="formTitle">Tulis Informasi Baru</h2>\n      <p class="panel-intro">Bagikan informasi yang jelas, bermanfaat, dan dapat dipertanggungjawabkan kepada masyarakat.</p>
 
       <label>Judul Berita</label>
-      <input id="title" placeholder="Masukkan judul berita">
+      <input id="title" placeholder="Contoh: Warga Kampung Cilimus Gelar Kerja Bakti Bersama">
 
       <label>Kategori</label>
       <select id="category">
-        
-        
-        
-        
-        
-        
-        
-        
-      <option value="Kabar Masyarakat">Kabar Masyarakat</option><option value="Ruang Aspirasi">Ruang Aspirasi</option><option value="Ruang Silaturahmi">Ruang Silaturahmi</option><option value="Kreativitas Anak Zaman">Kreativitas Anak Zaman</option><option value="Informasi &amp; Edukasi">Informasi &amp; Edukasi</option><option value="Kegiatan Masyarakat">Kegiatan Masyarakat</option></select>
+        <option value="Kabar Masyarakat">Kabar Masyarakat</option>
+        <option value="Ruang Aspirasi">Ruang Aspirasi</option>
+        <option value="Ruang Silaturahmi">Ruang Silaturahmi</option>
+        <option value="Kreativitas Anak Zaman">Kreativitas Anak Zaman</option>
+        <option value="Informasi &amp; Edukasi">Informasi &amp; Edukasi</option>
+        <option value="Kegiatan Masyarakat">Kegiatan Masyarakat</option>
+      </select>
 
-      <label>Ringkasan Berita</label>
-      <textarea id="summary" placeholder="Ringkasan singkat berita"></textarea>
+      <label>Ringkasan Informasi</label>
+      <textarea id="summary" placeholder="Tuliskan inti informasi dalam beberapa kalimat."></textarea>
 
-      <label>URL Gambar</label>
+      <label>Alamat Foto (opsional)</label>
       <input id="imageUrl" type="url"
         placeholder="https://alamat-gambar.jpg">
 
-      <label>Isi Berita</label>
-      <textarea id="content" placeholder="Tulis isi berita lengkap"></textarea>
+      <label>Isi Informasi Lengkap</label>
+      <textarea id="content" placeholder="Jelaskan apa yang terjadi, siapa yang terlibat, kapan dan di mana kegiatan berlangsung. Gunakan bahasa yang sopan dan periksa kebenaran informasi."></textarea>
 
       <button id="saveBtn">Publikasikan Berita</button>
       <button id="cancelBtn" class="secondary" hidden>Batal Edit</button>
@@ -404,7 +351,7 @@ function editNews(id, news) {
   editingId = id;
 
   $("title").value = news.title || "";
-  $("category").value = news.category || "Nasional";
+  $("category").value = news.category || "Kabar Masyarakat";
   $("summary").value = news.summary || "";
   $("imageUrl").value = news.imageUrl || news.image || "";
   $("content").value = news.content || "";
@@ -436,8 +383,8 @@ function resetForm() {
   $("imageUrl").value = "";
   $("content").value = "";
 
-  $("formTitle").textContent = "Tambah Berita Baru";
-  $("saveBtn").textContent = "Publikasikan Berita";
+  $("formTitle").textContent = "Tulis Informasi Baru";
+  $("saveBtn").textContent = "Terbitkan Informasi";
   $("cancelBtn").hidden = true;
 }
 
