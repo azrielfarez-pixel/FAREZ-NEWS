@@ -333,7 +333,60 @@ document.getElementById("menuClose").addEventListener("click",closeMenu);
 document.getElementById("menuShade").addEventListener("click",closeMenu);
 document.querySelectorAll("[data-menu-category]").forEach(button=>button.addEventListener("click",()=>{showCategory(button.dataset.menuCategory);closeMenu();document.getElementById("berita").scrollIntoView({behavior:"smooth"});}));
 document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{closeMenu();const redaksi=document.getElementById("tentang");redaksi.classList.add("open");redaksi.scrollIntoView({behavior:"smooth",block:"start"});});
-function showCategory(category){grid.replaceChildren();const selected=category==="Semua"?allArticles:allArticles.filter(a=>(a.category||"").trim().toLowerCase()===category.trim().toLowerCase());document.querySelector("#berita .section-heading h2").textContent=category==="Semua"?"Kabar Masyarakat":category;if(!selected.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Belum ada berita dalam kategori "+category+". Berita akan muncul di sini setelah redaksi menerbitkannya.";grid.appendChild(empty);statusText.textContent="0 berita";return;}selected.forEach(article=>grid.appendChild(makeCard(article)));statusText.textContent=selected.length+" berita";}
+const categoryIntros = {
+  "Semua": {
+    title: "Selamat datang di BARESAZ",
+    text: "Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman hadir sebagai ruang berbagi informasi, menyampaikan aspirasi, mempererat hubungan, dan menumbuhkan kreativitas. Mari mengenal cerita baik di sekitar kita dan ikut membangun lingkungan yang lebih peduli."
+  },
+  "Kabar Masyarakat": {
+    title: "Cerita dari lingkungan kita",
+    text: "Setiap lingkungan memiliki cerita, semangat, dan orang-orang yang membawa perubahan. Di sini BARESAZ menyajikan kabar warga, informasi sekitar, serta peristiwa yang bermanfaat agar kita semakin mengenal dan peduli terhadap lingkungan."
+  },
+  "Ruang Aspirasi": {
+    title: "Suara masyarakat berarti",
+    text: "Ruang Aspirasi menjadi tempat untuk menyampaikan gagasan, harapan, masukan, dan saran secara santun serta bertanggung jawab. Setiap pendapat yang baik dapat menjadi awal dari kepedulian dan perubahan positif."
+  },
+  "Ruang Silaturahmi": {
+    title: "Mendekatkan yang jauh, menguatkan kebersamaan",
+    text: "Silaturahmi tumbuh melalui komunikasi, saling menghargai, dan kepedulian. Bagian ini mengangkat kisah kebersamaan, gotong royong, dan kegiatan yang mempererat hubungan antarwarga."
+  },
+  "Kreativitas Anak Zaman": {
+    title: "Ruang tumbuh ide dan karya generasi",
+    text: "Anak muda memiliki ide, bakat, dan semangat untuk berkarya. BARESAZ ingin memberi ruang bagi kreativitas, kegiatan positif, inspirasi, serta karya generasi yang dapat membawa manfaat bagi lingkungan."
+  },
+  "Informasi & Edukasi": {
+    title: "Belajar dan bertumbuh bersama",
+    text: "Informasi yang benar dan pengetahuan yang bermanfaat membantu kita mengambil keputusan dengan lebih bijak. Bagian ini memuat wawasan, tips, dan bahan pembelajaran yang disampaikan dengan bahasa yang mudah dipahami."
+  },
+  "Kegiatan Masyarakat": {
+    title: "Mengabadikan semangat kebersamaan",
+    text: "Kegiatan masyarakat mencerminkan kepedulian dan kekuatan sebuah lingkungan. Di sini BARESAZ berbagi informasi tentang aktivitas sosial, kerja bakti, kegiatan warga, dan berbagai upaya bersama untuk kebaikan."
+  }
+};
+
+function showCategory(category){
+  grid.replaceChildren();
+  const selected=category==="Semua"?allArticles:allArticles.filter(a=>(a.category||"").trim().toLowerCase()===category.trim().toLowerCase());
+  const heading=document.querySelector("#berita .section-heading h2");
+  heading.textContent=category==="Semua"?"Kabar Masyarakat":category;
+  if(!selected.length){
+    const intro=categoryIntros[category]||categoryIntros["Kabar Masyarakat"];
+    const panel=document.createElement("div");
+    panel.className="empty category-intro";
+    const title=document.createElement("h3");
+    title.textContent=intro.title;
+    const paragraph=document.createElement("p");
+    paragraph.textContent=intro.text;
+    const note=document.createElement("p");
+    note.textContent="Artikel dan informasi pada bagian ini akan ditambahkan oleh redaksi BARESAZ setelah melalui pemeriksaan.";
+    panel.append(title,paragraph,note);
+    grid.appendChild(panel);
+    statusText.textContent="Belum ada artikel";
+    return;
+  }
+  selected.forEach(article=>grid.appendChild(makeCard(article)));
+  statusText.textContent=selected.length+" berita";
+}
 
 function safeImageUrl(value) {
   if (typeof value !== "string" || !value.trim()) return "";
