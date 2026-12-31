@@ -308,6 +308,20 @@
     html[data-theme="dark"] .modal-box h2 { color:#e6edf5; }
     @media(max-width:560px){.header-actions{width:100%;justify-content:flex-end}.theme-toggle{padding:9px 11px}}
 
+  
+
+
+    .weather-card{display:grid;grid-template-columns:1fr;gap:12px;align-items:center;margin:0 0 18px;padding:18px 20px;border:1px solid #dce6f0;border-radius:15px;background:linear-gradient(120deg,#fff,#edf5fc);box-shadow:0 5px 18px #102b500b}
+    .weather-title{margin:0;color:#102b50;font-size:17px}
+    .weather-place{margin:2px 0 0;color:#68788d;font-size:12px}
+    .weather-main{display:flex;align-items:center;gap:12px;margin-top:10px}
+    .weather-icon{font-size:38px;line-height:1}
+    .weather-temp{font-size:30px;font-weight:800;color:#102b50;line-height:1}
+    .weather-desc{font-size:13px;color:#52657a;margin-top:5px}
+    .weather-details{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;color:#52657a;font-size:12px}
+    .weather-clock{justify-self:start;padding:7px 11px;border-radius:8px;background:#eaf2fa;color:#174a7e;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+    .weather-updated{color:#8a98a8;font-size:11px}
+    html[data-theme="dark"] .weather-card{background:#1b2836;border-color:#34475b}
     html[data-theme="dark"] .weather-title,html[data-theme="dark"] .weather-temp{color:#e6edf5}
     html[data-theme="dark"] .weather-place,html[data-theme="dark"] .weather-desc,html[data-theme="dark"] .weather-details,    html[data-theme="dark"] .weather-clock{background:#263f59;color:#c8e3ff}
     @media(max-width:560px){.weather-card{padding:15px}}
@@ -346,7 +360,12 @@
     html[data-theme="dark"] .news-search-wrap { background:#1b2836; border-color:#34475b; color:#c1cedb; }
     html[data-theme="dark"] .news-search-wrap input { background:transparent; color:#e6edf5; }
     html[data-theme="dark"] .news-search-wrap input::placeholder { color:#91a2b5; }
-
+    html[data-theme="dark"] .weather-card { background:#1b2836; border-color:#34475b; }
+    html[data-theme="dark"] .weather-title,
+    html[data-theme="dark"] .weather-temp { color:#e6edf5; }
+    html[data-theme="dark"] .weather-place,
+    html[data-theme="dark"] .weather-desc,
+    html[data-theme="dark"] .weather-details { color:#c1cedb; }
     html[data-theme="dark"] .weather-clock { background:#263f59; color:#c8e3ff; }
   </style>
 </head>
@@ -509,7 +528,6 @@ backTopButton.addEventListener("click", () => {
 
 
 
-// Cuaca hari ini untuk titik pusat Kecamatan Warungkiara.
 const categoryIntros = {
   "Semua": {
     title: "Selamat datang di BARESAZ",
