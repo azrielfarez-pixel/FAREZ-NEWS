@@ -310,7 +310,25 @@
 
   
 
-</style>
+
+    .weather-card{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:0 0 18px;padding:18px 20px;border:1px solid #dce6f0;border-radius:15px;background:linear-gradient(120deg,#fff,#edf5fc);box-shadow:0 5px 18px #102b500b}
+    .weather-title{margin:0;color:#102b50;font-size:17px}
+    .weather-place{margin:2px 0 0;color:#68788d;font-size:12px}
+    .weather-main{display:flex;align-items:center;gap:12px;margin-top:10px}
+    .weather-icon{font-size:38px;line-height:1}
+    .weather-temp{font-size:30px;font-weight:800;color:#102b50;line-height:1}
+    .weather-desc{font-size:13px;color:#52657a;margin-top:5px}
+    .weather-details{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;color:#52657a;font-size:12px}
+    .weather-refresh{border:0;border-radius:8px;padding:9px 12px;background:#174a7e;color:#fff;font-weight:700;cursor:pointer}
+    .weather-updated{grid-column:1/-1;color:#8a98a8;font-size:11px}
+    .notification-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:13px 15px;background:#fff;border:1px solid #dce6f0;border-radius:12px}
+    .notification-bar p{margin:0;color:#52657a;font-size:13px}
+    .notification-button{flex:0 0 auto;border:0;border-radius:8px;padding:10px 13px;background:#174a7e;color:#fff;font-weight:700;cursor:pointer}
+    html[data-theme="dark"] .weather-card,html[data-theme="dark"] .notification-bar{background:#1b2836;border-color:#34475b}
+    html[data-theme="dark"] .weather-title,html[data-theme="dark"] .weather-temp{color:#e6edf5}
+    html[data-theme="dark"] .weather-place,html[data-theme="dark"] .weather-desc,html[data-theme="dark"] .weather-details,html[data-theme="dark"] .notification-bar p{color:#c1cedb}
+    @media(max-width:560px){.weather-card{padding:15px}.notification-bar{align-items:flex-start;flex-direction:column}.notification-button{width:100%}}
+  </style>
 </head>
 <body>
 <header>
@@ -357,9 +375,26 @@
     </div>
     <span id="newsStatus" class="status">Memuat berita...</span>
   </div>
+  <section class="weather-card" aria-label="Cuaca hari ini">
+    <div>
+      <h3 class="weather-title">☀️ Cuaca Hari Ini</h3>
+      <p class="weather-place">Warungkiara, Kabupaten Sukabumi</p>
+      <div class="weather-main">
+        <span class="weather-icon" id="weatherIcon" aria-hidden="true">🌤️</span>
+        <div><div class="weather-temp" id="weatherTemp">--°C</div><div class="weather-desc" id="weatherDesc">Memuat informasi cuaca...</div></div>
+      </div>
+      <div class="weather-details" id="weatherDetails">Mengambil data cuaca terkini...</div>
+    </div>
+    <button class="weather-refresh" id="weatherRefresh" type="button">Perbarui</button>
+    <div class="weather-updated" id="weatherUpdated">Sumber: Open-Meteo</div>
+  </section>
   <div class="news-search-wrap">
     <span aria-hidden="true">⌕</span>
     <input id="newsSearch" type="search" placeholder="Cari kabar atau informasi..." aria-label="Cari berita BARESAZ">
+  </div>
+  <div class="notification-bar">
+    <p id="notificationStatus">🔔 Aktifkan notifikasi agar mendapat kabar saat BARESAZ menerbitkan berita baru.</p>
+    <button class="notification-button" id="enableNotifications" type="button">Aktifkan Notifikasi</button>
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
 
@@ -429,7 +464,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-  getFirestore, collection, getDocs, query, where
+  getFirestore, collection, getDocs, query, where, onSnapshot
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -469,6 +504,92 @@ backTopButton.addEventListener("click", () => {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+
+
+// Cuaca hari ini untuk titik pusat Kecamatan Warungkiara.
+const weatherCodes = {
+  0:["Cerah","☀️"],1:["Cerah berawan","🌤️"],2:["Berawan sebagian","⛅"],3:["Berawan","☁️"],
+  45:["Berkabut","🌫️"],48:["Kabut tebal","🌫️"],51:["Gerimis ringan","🌦️"],53:["Gerimis","🌦️"],55:["Gerimis lebat","🌧️"],
+  61:["Hujan ringan","🌦️"],63:["Hujan sedang","🌧️"],65:["Hujan lebat","🌧️"],71:["Salju ringan","🌨️"],73:["Salju","🌨️"],75:["Salju lebat","🌨️"],
+  80:["Hujan lokal ringan","🌦️"],81:["Hujan lokal","🌧️"],82:["Hujan lokal lebat","⛈️"],95:["Badai petir","⛈️"],96:["Hujan es dan petir","⛈️"],99:["Hujan es dan petir lebat","⛈️"]
+};
+async function loadWeather(){
+  const desc=document.getElementById("weatherDesc");
+  desc.textContent="Memuat informasi cuaca...";
+  try{
+    const url="https://api.open-meteo.com/v1/forecast?latitude=-6.988&longitude=106.706&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FJakarta&forecast_days=1";
+    const response=await fetch(url);
+    if(!response.ok) throw new Error("Layanan cuaca sedang tidak tersedia.");
+    const data=await response.json();
+    const current=data.current, daily=data.daily;
+    const info=weatherCodes[current.weather_code]||["Kondisi cuaca berubah-ubah","🌤️"];
+    document.getElementById("weatherIcon").textContent=info[1];
+    document.getElementById("weatherTemp").textContent=Math.round(current.temperature_2m)+"°C";
+    desc.textContent=info[0]+" · Terasa seperti "+Math.round(current.apparent_temperature)+"°C";
+    document.getElementById("weatherDetails").textContent=
+      "💧 Kelembapan "+current.relative_humidity_2m+"%  ·  🌬️ Angin "+Math.round(current.wind_speed_10m)+" km/jam  ·  🌧️ Peluang hujan "+(daily.precipitation_probability_max?.[0]??"--")+"%  ·  Suhu "+Math.round(daily.temperature_2m_min[0])+"–"+Math.round(daily.temperature_2m_max[0])+"°C";
+    document.getElementById("weatherUpdated").textContent="Data cuaca diperbarui: "+new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"}).format(new Date())+" WIB · Sumber: Open-Meteo";
+  }catch(error){
+    desc.textContent="Data cuaca belum dapat dimuat. Silakan coba lagi.";
+    document.getElementById("weatherDetails").textContent="";
+    document.getElementById("weatherUpdated").textContent="Periksa koneksi internet, lalu tekan Perbarui.";
+  }
+}
+document.getElementById("weatherRefresh").addEventListener("click",loadWeather);
+loadWeather();
+
+// Notifikasi browser untuk berita baru selama halaman BARESAZ terbuka.
+const notificationButton=document.getElementById("enableNotifications");
+const notificationStatus=document.getElementById("notificationStatus");
+let notificationListenerStarted=false;
+function updateNotificationLabel(){
+  if(!("Notification" in window)){
+    notificationStatus.textContent="Browser ini belum mendukung notifikasi.";
+    notificationButton.disabled=true;
+    notificationButton.textContent="Tidak Didukung";
+  }else if(Notification.permission==="granted"){
+    notificationStatus.textContent="🔔 Notifikasi aktif. BARESAZ akan memberi kabar saat berita baru diterbitkan selama halaman terbuka.";
+    notificationButton.textContent="Notifikasi Aktif";
+    notificationButton.disabled=true;
+  }else if(Notification.permission==="denied"){
+    notificationStatus.textContent="Notifikasi diblokir di pengaturan browser. Ubah izin situs jika ingin mengaktifkannya.";
+    notificationButton.textContent="Izin Diblokir";
+    notificationButton.disabled=true;
+  }
+}
+function startArticleNotifications(){
+  if(notificationListenerStarted||!("Notification" in window)||Notification.permission!=="granted")return;
+  notificationListenerStarted=true;
+  let firstSnapshot=true;
+  const publishedQuery=query(collection(db,"articles"),where("status","==","published"));
+  onSnapshot(publishedQuery,snapshot=>{
+    if(firstSnapshot){firstSnapshot=false;return;}
+    snapshot.docChanges().forEach(change=>{
+      if(change.type!=="added")return;
+      const article=change.doc.data();
+      if(document.visibilityState==="visible")return;
+      try{
+        new Notification("Berita baru dari BARESAZ",{
+          body:article.title||"Ada informasi baru yang telah diterbitkan.",
+          icon:"https://azrielfarez-pixel.github.io/FAREZ-NEWS/favicon.ico",
+          tag:"baresaz-"+change.doc.id
+        });
+      }catch(error){console.warn("Notifikasi tidak dapat ditampilkan:",error);}
+    });
+  },error=>console.warn("Pemantauan berita tidak tersedia:",error));
+}
+notificationButton.addEventListener("click",async()=>{
+  if(!("Notification" in window)){updateNotificationLabel();return;}
+  try{
+    const permission=await Notification.requestPermission();
+    updateNotificationLabel();
+    if(permission==="granted")startArticleNotifications();
+  }catch(error){
+    notificationStatus.textContent="Permintaan izin notifikasi tidak berhasil. Coba melalui pengaturan browser.";
+  }
+});
+updateNotificationLabel();
+if("Notification" in window&&Notification.permission==="granted")startArticleNotifications();
 
 let allArticles = [];
 function closeMenu(){document.getElementById("sideMenu").classList.remove("open");document.getElementById("menuShade").classList.remove("open");document.getElementById("sideMenu").setAttribute("aria-hidden","true");document.getElementById("menuToggle").setAttribute("aria-expanded","false");document.body.style.overflow="";}
