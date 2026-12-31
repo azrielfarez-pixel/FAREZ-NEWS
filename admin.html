@@ -104,6 +104,9 @@ button:disabled{opacity:.6;cursor:wait}
       <input id="imageUrl" type="url"
         placeholder="https://alamat-gambar.jpg">
 
+      <label style="display:flex;align-items:center;gap:9px;margin:14px 0;color:#263b53"><input id="featured" type="checkbox" style="width:auto;margin:0"> Tandai sebagai Pilihan Redaksi</label>
+      <p class="small">Informasi pilihan akan ditampilkan lebih menonjol di halaman utama.</p>
+
       <label>Isi Informasi Lengkap</label>
       <textarea id="content" placeholder="Jelaskan apa yang terjadi, siapa yang terlibat, kapan dan di mana kegiatan berlangsung. Gunakan bahasa yang sopan dan periksa kebenaran informasi."></textarea>
 
@@ -280,6 +283,7 @@ $("saveBtn").onclick = async () => {
       summary,
       imageUrl,
       content,
+      featured: $("featured").checked,
       status: "published",
       updatedAt: serverTimestamp()
     };
@@ -328,7 +332,7 @@ function renderArchive() {
     category.textContent = "Kategori: " + (news.category || "-");
     const state = document.createElement("p");
     state.className = "small";
-    state.textContent = "Status: " + (news.status || "draft");
+    state.textContent = "Status: " + (news.status || "draft") + (news.featured === true ? " · ★ Pilihan Redaksi" : "");
     const edit = document.createElement("button");
     edit.textContent = "Edit";
     edit.onclick = () => editNews(id, news);
@@ -372,6 +376,7 @@ function editNews(id, news) {
   $("summary").value = news.summary || "";
   $("imageUrl").value = news.imageUrl || news.image || "";
   $("content").value = news.content || "";
+  $("featured").checked = news.featured === true;
 
   $("formTitle").textContent = "Edit Berita";
   $("saveBtn").textContent = "Simpan Perubahan";
@@ -399,6 +404,7 @@ function resetForm() {
   $("summary").value = "";
   $("imageUrl").value = "";
   $("content").value = "";
+  $("featured").checked = false;
 
   $("formTitle").textContent = "Tulis Informasi Baru";
   $("saveBtn").textContent = "Terbitkan Informasi";
