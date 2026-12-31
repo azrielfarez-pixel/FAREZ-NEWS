@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="BARESAZ ID - Kabar masyarakat dan informasi terkini.">
+  <meta name="description" content="BARESAZ — Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman.">
   <meta name="theme-color" content="#102b50">
   <title>BARESAZ — Kabar Masyarakat</title>
   <style>
@@ -88,6 +88,13 @@
       .news-image { height: 210px; }
       .section-heading { align-items: flex-start; flex-direction: column; }
     }
+
+    .about-section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px; margin:34px 0 0; box-shadow:0 4px 14px #102b5008; }
+    .about-section h2 { color:var(--navy); margin:0 0 8px; font-size:24px; }
+    .about-section .about-name { color:var(--blue); font-weight:800; margin:0 0 12px; }
+    .about-section p { color:#58677a; margin:8px 0; }
+    .about-slogan { color:var(--navy)!important; font-weight:700; margin-top:15px!important; }
+
   </style>
 </head>
 <body>
@@ -96,13 +103,14 @@
     <a class="brand" href="./">
       <div class="brand-mark">BI</div>
       <div>
-        <h1 class="brand-name">BARESAZ ID</h1>
+        <h1 class="brand-name">BARESAZ</h1>
         <p class="brand-tag">Informasi dan Kabar Masyarakat</p>
       </div>
     </a>
     <nav>
       <a href="./">Beranda</a>
       <a href="#berita">Kabar Masyarakat</a>
+      <a href="#tentang">Tentang Kami</a>
     </nav>
   </div>
 </header>
@@ -119,16 +127,24 @@
   <div class="section-heading">
     <div>
       <h2>Kabar Masyarakat</h2>
-      <p>Berita dan informasi terbaru dari BARESAZ ID.</p>
+      <p>Berita dan informasi terbaru dari BARESAZ.</p>
     </div>
     <span id="newsStatus" class="status">Memuat berita...</span>
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
+
+<section class="about-section" id="tentang">
+  <h2>Tentang BARESAZ</h2>
+  <p class="about-name">Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p>
+  <p>Wadah informasi, aspirasi, dan kreativitas masyarakat untuk berbagi cerita, menyampaikan gagasan, mempererat silaturahmi, serta membangun kebersamaan melalui informasi yang bermanfaat.</p>
+  <p class="about-slogan">Bersama menyuarakan aspirasi, menyebarkan informasi, dan menginspirasi generasi.</p>
+</section>
+
 </main>
 
 <footer>
-  <strong>BARESAZ ID</strong><br>
-  Portal Kabar Masyarakat · Informasi untuk semua
+  <strong>BARESAZ</strong><br>
+  Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman
 </footer>
 
 <div class="modal" id="articleModal" role="dialog" aria-modal="true">
