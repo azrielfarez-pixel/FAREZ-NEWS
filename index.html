@@ -347,12 +347,7 @@
     html[data-theme="dark"] .news-search-wrap input { background:transparent; color:#e6edf5; }
     html[data-theme="dark"] .news-search-wrap input::placeholder { color:#91a2b5; }
 
-    html[data-theme="dark"] .weather-title,
-    html[data-theme="dark"] .weather-temp { color:#e6edf5; }
-    html[data-theme="dark"] .weather-place,
-    html[data-theme="dark"] .weather-desc,
-    html[data-theme="dark"] .weather-details { color:#c1cedb; }
-
+    html[data-theme="dark"] .weather-clock { background:#263f59; color:#c8e3ff; }
   </style>
 </head>
 <body>
@@ -515,18 +510,18 @@ backTopButton.addEventListener("click", () => {
 
 
 // Cuaca hari ini untuk titik pusat Kecamatan Warungkiara.
-const weatherCodes = {
-  0:["Cerah","☀️"],1:["Cerah berawan","🌤️"],2:["Berawan sebagian","⛅"],3:["Berawan","☁️"],
-  45:["Berkabut","🌫️"],48:["Kabut tebal","🌫️"],51:["Gerimis ringan","🌦️"],53:["Gerimis","🌦️"],55:["Gerimis lebat","🌧️"],
-  61:["Hujan ringan","🌦️"],63:["Hujan sedang","🌧️"],65:["Hujan lebat","🌧️"],71:["Salju ringan","🌨️"],73:["Salju","🌨️"],75:["Salju lebat","🌨️"],
-  80:["Hujan lokal ringan","🌦️"],81:["Hujan lokal","🌧️"],82:["Hujan lokal lebat","⛈️"],95:["Badai petir","⛈️"],96:["Hujan es dan petir","⛈️"],99:["Hujan es dan petir lebat","⛈️"]
-};
-async function loadWeather(){
-  const desc=document.getElementById("weatherDesc");
-  const details=document.getElementById("weatherDetails");
-  const updated=document.getElementById("weatherUpdated");
-  try{
-    coasan, harapan, masukan, dan saran secara santun serta bertanggung jawab. Setiap pendapat yang baik dapat menjadi awal dari kepedulian dan perubahan positif."
+const categoryIntros = {
+  "Semua": {
+    title: "Selamat datang di BARESAZ",
+    text: "Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman hadir sebagai ruang berbagi informasi, menyampaikan aspirasi, mempererat hubungan, dan menumbuhkan kreativitas. Mari mengenal cerita baik di sekitar kita dan ikut membangun lingkungan yang lebih peduli."
+  },
+  "Kabar Masyarakat": {
+    title: "Cerita dari lingkungan kita",
+    text: "Setiap lingkungan memiliki cerita, semangat, dan orang-orang yang membawa perubahan. Di sini BARESAZ menyajikan kabar warga, informasi sekitar, serta peristiwa yang bermanfaat agar kita semakin mengenal dan peduli terhadap lingkungan."
+  },
+  "Ruang Aspirasi": {
+    title: "Suara masyarakat berarti",
+    text: "Ruang Aspirasi menjadi tempat untuk menyampaikan gagasan, harapan, masukan, dan saran secara santun serta bertanggung jawab. Setiap pendapat yang baik dapat menjadi awal dari kepedulian dan perubahan positif."
   },
   "Ruang Silaturahmi": {
     title: "Mendekatkan yang jauh, menguatkan kebersamaan",
