@@ -72,6 +72,9 @@
     .error { color: #a12b35; }
     footer { background: #0c203a; color: #d3deeb; text-align: center; padding: 25px 18px; font-size: 13px; }
     footer strong { color: white; }
+    .facebook-line { display:flex; justify-content:center; align-items:center; gap:10px; margin-top:16px; }
+    .facebook-icon { width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:#1877f2; color:#fff; font-family:Arial,sans-serif; font-size:23px; font-weight:800; line-height:1; }
+    .facebook-name { color:#fff; font-size:14px; font-weight:700; }
     .modal { position: fixed; inset: 0; background: #07182bd9; display: none; align-items: center; justify-content: center; padding: 18px; z-index: 10; }
     .modal.open { display: flex; }
     .modal-box { background: white; width: min(760px, 100%); max-height: 90vh; overflow: auto; border-radius: 14px; padding: 24px; }
@@ -175,6 +178,10 @@
 <footer>
   <strong>BARESAZ</strong><br>
   Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman
+  <div class="facebook-line" aria-label="Facebook Baresaz">
+    <span class="facebook-icon" aria-hidden="true">f</span>
+    <span class="facebook-name">Baresaz</span>
+  </div>
 </footer>
 
 <div class="modal" id="articleModal" role="dialog" aria-modal="true">
