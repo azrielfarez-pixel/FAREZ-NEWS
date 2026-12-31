@@ -307,16 +307,6 @@
     @media(max-width:560px){.header-actions{width:100%;justify-content:flex-end}.theme-toggle{padding:9px 11px}}
 
   
-.aspiration-panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:24px;margin:28px 0;box-shadow:0 5px 18px #102b5010}
-.aspiration-panel h2{margin:0 0 7px;color:var(--navy)}
-.aspiration-panel p{color:var(--muted);font-size:14px}
-.aspiration-panel label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}
-.aspiration-panel input,.aspiration-panel select,.aspiration-panel textarea{width:100%;padding:12px;border:1px solid #cfd9e5;border-radius:9px;font:inherit;background:#fff;color:#182538}
-.aspiration-panel textarea{min-height:120px;resize:vertical}
-.aspiration-panel button{margin-top:14px;border:0;border-radius:9px;padding:12px 18px;background:#174a7e;color:white;font-weight:700;cursor:pointer}
-html[data-theme="dark"] .aspiration-panel{background:#1b2836;border-color:#34475b}
-html[data-theme="dark"] .aspiration-panel h2,html[data-theme="dark"] .aspiration-panel label{color:#e6edf5}
-html[data-theme="dark"] .aspiration-panel input,html[data-theme="dark"] .aspiration-panel select,html[data-theme="dark"] .aspiration-panel textarea{background:#101923;color:#edf4fb;border-color:#40566d}
 
 </style>
 </head>
@@ -339,7 +329,6 @@ html[data-theme="dark"] .aspiration-panel input,html[data-theme="dark"] .aspirat
 <div class="side-menu-head"><strong>BARESAZ</strong><button class="menu-close" id="menuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="side-link" type="button" data-menu-category="Semua"><span class="side-icon">⌂</span><span><strong>Beranda</strong><small>Halaman utama BARESAZ</small></span></button>
 <button class="side-link" type="button" data-menu-category="Kabar Masyarakat"><span class="side-icon">▤</span><span><strong>Kabar Masyarakat</strong><small>Informasi dan cerita warga</small></span></button>
-<button class="side-link" type="button" data-menu-aspiration><span class="side-icon">✉</span><span><strong>Kirim Aspirasi</strong><small>Sampaikan ide dan usulan kepada redaksi</small></span></button>
 <button class="side-link" type="button" data-menu-category="Ruang Aspirasi"><span class="side-icon">◯</span><span><strong>Ruang Aspirasi</strong><small>Ide, usulan, dan pendapat masyarakat</small></span></button>
 <button class="side-link" type="button" data-menu-category="Ruang Silaturahmi"><span class="side-icon">♡</span><span><strong>Ruang Silaturahmi</strong><small>Kebersamaan dan gotong royong</small></span></button>
 <button class="side-link" type="button" data-menu-category="Kreativitas Anak Zaman"><span class="side-icon">✧</span><span><strong>Kreativitas Anak Zaman</strong><small>Karya dan kegiatan generasi muda</small></span></button>
@@ -371,20 +360,6 @@ html[data-theme="dark"] .aspiration-panel input,html[data-theme="dark"] .aspirat
     <input id="newsSearch" type="search" placeholder="Cari kabar atau informasi..." aria-label="Cari berita BARESAZ">
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
-
-<section class="aspiration-panel" id="kirim-aspirasi">
-<h2>✉ Kirim Aspirasi kepada BARESAZ</h2>
-<p>Punya kabar, ide, saran, atau usulan untuk lingkungan? Kirimkan kepada redaksi. Setiap kiriman akan diperiksa terlebih dahulu sebelum dipertimbangkan untuk diterbitkan.</p>
-<form id="aspirationForm">
-<label for="aspName">Nama (boleh dikosongkan)</label><input id="aspName" maxlength="80" placeholder="Nama atau inisial">
-<label for="aspCategory">Jenis kiriman</label><select id="aspCategory"><option>Kabar Masyarakat</option><option>Ide dan Saran</option><option>Usulan Lingkungan</option><option>Kegiatan Masyarakat</option><option>Lainnya</option></select>
-<label for="aspTitle">Judul</label><input id="aspTitle" maxlength="120" required placeholder="Tuliskan pokok aspirasi">
-<label for="aspContent">Isi aspirasi</label><textarea id="aspContent" maxlength="3000" required placeholder="Ceritakan dengan jelas dan santun..."></textarea>
-<label for="aspContact">Kontak (opsional)</label><input id="aspContact" maxlength="100" placeholder="Email atau nomor yang bisa dihubungi">
-<p class="small">Jangan kirim kata sandi, data pribadi sensitif, atau informasi orang lain tanpa izin.</p>
-<button id="aspSubmit" type="submit">Kirim ke Redaksi</button><p id="aspMessage" role="status" aria-live="polite"></p>
-</form>
-</section>
 
 <section class="about-section" id="tentang">
   <h2>Tentang BARESAZ</h2>
@@ -452,7 +427,7 @@ html[data-theme="dark"] .aspiration-panel input,html[data-theme="dark"] .aspirat
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-  getFirestore, collection, getDocs, query, where, addDoc, serverTimestamp
+  getFirestore, collection, getDocs, query, where
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -508,11 +483,6 @@ document.querySelectorAll("[data-menu-category]").forEach(button=>button.addEven
   closeMenu();
   document.getElementById("berita").scrollIntoView({behavior:"smooth"});
 }));
-document.querySelector("[data-menu-aspiration]").addEventListener("click",()=>{
-  closeEditorial();
-  closeMenu();
-  document.getElementById("kirim-aspirasi").scrollIntoView({behavior:"smooth",block:"start"});
-});
 document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{
   closeMenu();
   const redaksi=document.getElementById("tentang");
@@ -761,35 +731,6 @@ async function loadArticles() {
     statusText.textContent = "Gagal memuat";
   }
 }
-
-document.getElementById("aspirationForm").addEventListener("submit", async event => {
-  event.preventDefault();
-  const button = document.getElementById("aspSubmit");
-  const message = document.getElementById("aspMessage");
-  const title = document.getElementById("aspTitle").value.trim();
-  const content = document.getElementById("aspContent").value.trim();
-  if (!title || !content) { message.textContent = "Judul dan isi wajib diisi."; return; }
-  button.disabled = true;
-  button.textContent = "Mengirim...";
-  try {
-    await addDoc(collection(db, "aspirations"), {
-      name: document.getElementById("aspName").value.trim().slice(0,80),
-      category: document.getElementById("aspCategory").value,
-      title: title.slice(0,120),
-      content: content.slice(0,3000),
-      contact: document.getElementById("aspContact").value.trim().slice(0,100),
-      status: "pending",
-      createdAt: serverTimestamp()
-    });
-    event.target.reset();
-    message.textContent = "Terima kasih. Aspirasi berhasil dikirim dan menunggu pemeriksaan redaksi.";
-  } catch (error) {
-    message.textContent = "Kiriman belum berhasil. Periksa aturan akses Firebase.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "Kirim ke Redaksi";
-  }
-});
 
 loadArticles();
 </script>
