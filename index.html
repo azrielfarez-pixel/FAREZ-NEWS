@@ -96,6 +96,10 @@
     .modal-meta { color: var(--muted); font-size: 13px; }
     .modal-image { width: 100%; max-height: 360px; object-fit: cover; border-radius: 9px; margin-top: 14px; }
     .modal-content { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .modal-actions { display:flex; gap:9px; flex-wrap:wrap; margin:16px 0 4px; }
+    .modal-action { border:0; border-radius:8px; padding:10px 14px; background:#174a7e; color:#fff; font-weight:700; cursor:pointer; }
+    .modal-action.secondary { background:#eaf1f8; color:#174a7e; }
+    .modal-meta { margin-top:7px; }
     @media (max-width: 800px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 560px) {
       .header-inner { align-items: flex-start; flex-direction: column; }
@@ -366,8 +370,13 @@
     <div id="modalCategory" class="category"></div>
     <h2 id="modalTitle"></h2>
     <div id="modalDate" class="modal-meta"></div>
+    <div id="modalReadingTime" class="modal-meta"></div>
     <img id="modalImage" class="modal-image" alt="" hidden>
     <p id="modalContent" class="modal-content"></p>
+    <div class="modal-actions">
+      <button id="shareArticle" class="modal-action" type="button">Bagikan Informasi</button>
+      <button id="copyArticleLink" class="modal-action secondary" type="button">Salin Alamat</button>
+    </div>
   </article>
 </div>
 
@@ -505,10 +514,45 @@ function formatDate(timestamp) {
   }).format(timestamp.toDate());
 }
 
+let activeArticle = null;
+function readingTime(text) {
+  const words = (text || "").trim().split(/\\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+function articleShareUrl(article) {
+  const url = new URL(window.location.href);
+  url.hash = "berita-" + (article.id || "");
+  return url.href;
+}
+async function shareActiveArticle(copyOnly = false) {
+  if (!activeArticle) return;
+  const shareData = {
+    title: activeArticle.title || "Informasi BARESAZ",
+    text: activeArticle.summary || "Informasi dari BARESAZ",
+    url: articleShareUrl(activeArticle)
+  };
+  try {
+    if (!copyOnly && navigator.share) {
+      await navigator.share(shareData);
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareData.url);
+      alert("Alamat informasi berhasil disalin.");
+    } else {
+      window.prompt("Salin alamat informasi ini:", shareData.url);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") alert("Belum dapat membagikan informasi ini.");
+  }
+}
+document.getElementById("shareArticle").addEventListener("click", () => shareActiveArticle(false));
+document.getElementById("copyArticleLink").addEventListener("click", () => shareActiveArticle(true));
+
 function openArticle(article) {
+  activeArticle = article;
   document.getElementById("modalCategory").textContent = article.category || "Berita";
   document.getElementById("modalTitle").textContent = article.title || "Tanpa judul";
   document.getElementById("modalDate").textContent = formatDate(article.createdAt);
+  document.getElementById("modalReadingTime").textContent = "Perkiraan waktu baca: " + readingTime(article.content || article.summary) + " menit";
   document.getElementById("modalContent").textContent = article.content || article.summary || "";
 
   const image = document.getElementById("modalImage");
@@ -523,11 +567,14 @@ function openArticle(article) {
 
   document.getElementById("articleModal").classList.add("open");
   document.body.style.overflow = "hidden";
+  history.replaceState(null, "", articleShareUrl(article));
 }
 
 function closeArticle() {
   document.getElementById("articleModal").classList.remove("open");
   document.body.style.overflow = "";
+  activeArticle = null;
+  if (location.hash.startsWith("#berita-")) history.replaceState(null, "", location.pathname + location.search);
 }
 
 document.getElementById("closeModal").addEventListener("click", closeArticle);
