@@ -155,6 +155,16 @@
     .about-section h2 { font-size:25px; color:#102b50; margin:0 0 8px; }
     .about-name { color:#1762a3; font-weight:800; letter-spacing:.3px; }
     .about-slogan { font-weight:800; color:#102b50; border-left:4px solid #2874ad; padding-left:13px; }
+
+    .editorial-team { margin-top:28px; padding-top:22px; border-top:1px solid #dce6f0; }
+    .editorial-team h2 { margin-bottom:5px; }
+    .editorial-intro { margin-top:0!important; }
+    .editorial-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:16px; }
+    .editorial-person { display:flex; flex-direction:column; gap:4px; padding:15px; background:#fff; border:1px solid #dce6f0; border-radius:11px; min-width:0; }
+    .editorial-person strong { color:#102b50; overflow-wrap:anywhere; font-size:14px; }
+    .editorial-person span { color:#1762a3; font-size:13px; }
+    @media(max-width:560px){ .editorial-list { grid-template-columns:1fr; } }
+
     footer { margin-top:10px; padding:34px 18px 30px; background:linear-gradient(120deg,#091a30,#12365d); }
     footer strong { font-size:21px; letter-spacing:1px; }
     .social-links { display:flex; justify-content:center; align-items:center; flex-wrap:wrap; gap:10px; margin-top:16px; }
@@ -234,6 +244,17 @@
   <p class="about-name">Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p>
   <p>Wadah informasi, aspirasi, dan kreativitas masyarakat untuk berbagi cerita, menyampaikan gagasan, mempererat silaturahmi, serta membangun kebersamaan melalui informasi yang bermanfaat.</p>
   <p class="about-slogan">Bersama menyuarakan aspirasi, menyebarkan informasi, dan menginspirasi generasi.</p>
+
+  <div class="editorial-team">
+    <h2>Redaksi BARESAZ</h2>
+    <p class="editorial-intro">Susunan pengelola dan kontributor BARESAZ.</p>
+    <div class="editorial-list">
+      <div class="editorial-person"><strong>DEDE SUANDA</strong><span>Penanggung Jawab</span></div>
+      <div class="editorial-person"><strong>E. RISNAWATI</strong><span>Pembina</span></div>
+      <div class="editorial-person"><strong>MUHAMMAD AZRIEL ALFAHREZI</strong><span>Pimpinan Redaksi</span></div>
+      <div class="editorial-person"><strong>MUHAMMAD ASKAR ASH SHIDDIQ</strong><span>Kontributor Muda</span></div>
+    </div>
+  </div>
 </section>
 
 </main>
