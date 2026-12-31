@@ -140,7 +140,7 @@
     .side-link strong{display:block;font-size:17px;line-height:1.3}
     .side-link small{display:block;color:#c7d9ed;font-size:12px;margin-top:3px}
     .side-menu-note{font-size:11px;color:#a9c3df;padding:18px 10px 0;border-top:1px solid #ffffff25;margin-top:12px}
-    @media(max-width:560px){.menu-toggle{align-self:flex-end}}
+    @media(max-width:560px){.menu-toggle{align-self:flex-end}.header-inner{flex-direction:row;align-items:center;justify-content:space-between}}
     .header-actions{display:flex;align-items:center;gap:10px}
     .theme-toggle{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:9px;padding:10px 13px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
     .theme-toggle:hover{background:#ffffff25}
@@ -326,6 +326,48 @@
     html[data-theme="dark"] .weather-place,html[data-theme="dark"] .weather-desc,html[data-theme="dark"] .weather-details,html[data-theme="dark"] .notification-bar p{color:#c1cedb}
     html[data-theme="dark"] .weather-clock{background:#263f59;color:#c8e3ff}
     @media(max-width:560px){.weather-card{padding:15px}}
+
+    /* Tema gelap mengikuti pengaturan perangkat, termasuk seluruh komponen. */
+    html[data-theme="dark"] { color-scheme:dark; --light:#101923; --text:#e6edf5; --muted:#aab8c8; --line:#34475b; --navy:#dce9f7; --blue:#9bcaff; }
+    html[data-theme="dark"] body { background:#101923; color:#e6edf5; }
+    html[data-theme="dark"] .container { color:#e6edf5; }
+    html[data-theme="dark"] .section-heading { border-color:#34475b; }
+    html[data-theme="dark"] .section-heading p,
+    html[data-theme="dark"] .status,
+    html[data-theme="dark"] .news-date { color:#aab8c8; }
+    html[data-theme="dark"] .news-card,
+    html[data-theme="dark"] .empty,
+    html[data-theme="dark"] .error,
+    html[data-theme="dark"] .about-section,
+    html[data-theme="dark"] .media-details,
+    html[data-theme="dark"] .editorial-person,
+    html[data-theme="dark"] .modal-box { background:#1b2836; border-color:#34475b; color:#e6edf5; }
+    html[data-theme="dark"] .news-body h3,
+    html[data-theme="dark"] .about-section h2,
+    html[data-theme="dark"] .about-section p,
+    html[data-theme="dark"] .about-section .about-name,
+    html[data-theme="dark"] .about-slogan,
+    html[data-theme="dark"] .editorial-person strong,
+    html[data-theme="dark"] .media-details strong,
+    html[data-theme="dark"] .modal-box h2,
+    html[data-theme="dark"] .modal-content { color:#e6edf5!important; }
+    html[data-theme="dark"] .news-body p,
+    html[data-theme="dark"] .modal-meta { color:#c1cedb; }
+    html[data-theme="dark"] .category { background:#263f59; color:#c8e3ff; }
+    html[data-theme="dark"] .read-button,
+    html[data-theme="dark"] .media-details a { color:#9bcaff; }
+    html[data-theme="dark"] .read-button,
+    html[data-theme="dark"] .modal-action.secondary { background:#263f59; }
+    html[data-theme="dark"] .news-search-wrap { background:#1b2836; border-color:#34475b; color:#c1cedb; }
+    html[data-theme="dark"] .news-search-wrap input { background:transparent; color:#e6edf5; }
+    html[data-theme="dark"] .news-search-wrap input::placeholder { color:#91a2b5; }
+    html[data-theme="dark"] .weather-card { background:#1b2836; border-color:#34475b; }
+    html[data-theme="dark"] .weather-title,
+    html[data-theme="dark"] .weather-temp { color:#e6edf5; }
+    html[data-theme="dark"] .weather-place,
+    html[data-theme="dark"] .weather-desc,
+    html[data-theme="dark"] .weather-details { color:#c1cedb; }
+    html[data-theme="dark"] .weather-clock { background:#263f59; color:#c8e3ff; }
   </style>
 </head>
 <body>
@@ -509,25 +551,31 @@ const weatherCodes = {
 };
 async function loadWeather(){
   const desc=document.getElementById("weatherDesc");
-  desc.textContent="Memuat informasi cuaca...";
+  const details=document.getElementById("weatherDetails");
+  const updated=document.getElementById("weatherUpdated");
   try{
     const url="https://api.open-meteo.com/v1/forecast?latitude=-6.988&longitude=106.706&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FJakarta&forecast_days=1";
-    const response=await fetch(url);
-    if(!response.ok) throw new Error("Layanan cuaca sedang tidak tersedia.");
+    const response=await fetch(url,{cache:"no-store"});
+    if(!response.ok) throw new Error("Layanan cuaca tidak merespons.");
     const data=await response.json();
-    const current=data.current, daily=data.daily;
+    const current=data?.current, daily=data?.daily;
+    if(!current||!daily||!Number.isFinite(current.temperature_2m)) throw new Error("Data cuaca belum lengkap.");
     const info=weatherCodes[current.weather_code]||["Kondisi cuaca berubah-ubah","🌤️"];
     document.getElementById("weatherIcon").textContent=info[1];
     document.getElementById("weatherTemp").textContent=Math.round(current.temperature_2m)+"°C";
     desc.textContent=info[0]+" · Terasa seperti "+Math.round(current.apparent_temperature)+"°C";
-    document.getElementById("weatherDetails").textContent=
-      "💧 Kelembapan "+current.relative_humidity_2m+"%  ·  🌬️ Angin "+Math.round(current.wind_speed_10m)+" km/jam  ·  🌧️ Peluang hujan "+(daily.precipitation_probability_max?.[0]??"--")+"%  ·  Suhu "+Math.round(daily.temperature_2m_min[0])+"–"+Math.round(daily.temperature_2m_max[0])+"°C";
+    const humidity=current.relative_humidity_2m??"--";
+    const wind=Number.isFinite(current.wind_speed_10m)?Math.round(current.wind_speed_10m):"--";
+    const rain=daily.precipitation_probability_max?.[0]??"--";
+    const min=daily.temperature_2m_min?.[0], max=daily.temperature_2m_max?.[0];
+    details.textContent="💧 Kelembapan "+humidity+"%  ·  🌬️ Angin "+wind+" km/jam  ·  🌧️ Peluang hujan "+rain+"%  ·  Suhu "+(Number.isFinite(min)&&Number.isFinite(max)?Math.round(min)+"–"+Math.round(max)+"°C":"--");
     const observedAt=current.time ? new Date(current.time) : new Date();
-    document.getElementById("weatherUpdated").textContent="Data cuaca terakhir: "+new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"}).format(observedAt)+" WIB · Otomatis diperbarui setiap 10 menit · Sumber: Open-Meteo";
+    updated.textContent="Data cuaca terakhir: "+new Intl.DateTimeFormat("id-ID",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"}).format(observedAt)+" WIB · Otomatis diperbarui setiap 10 menit · Sumber: Open-Meteo";
   }catch(error){
-    desc.textContent="Data cuaca belum dapat dimuat. Informasi akan dicoba kembali otomatis.";
-    document.getElementById("weatherDetails").textContent="";
-    document.getElementById("weatherUpdated").textContent="Menunggu koneksi untuk mengambil data cuaca.";
+    console.warn("Cuaca BARESAZ:",error);
+    desc.textContent="Cuaca sementara tidak tersedia. Sistem akan mencoba kembali otomatis.";
+    details.textContent="";
+    updated.textContent="Periksa koneksi internet · Pembaruan otomatis setiap 10 menit.";
   }
 }
 function updateLocalClock(){
@@ -613,6 +661,47 @@ function showCategory(category){
   searchInput.value = "";
   renderListing();
 }
+
+/* Navigasi menu utama dan bagian Redaksi. */
+const menuToggle = document.getElementById("menuToggle");
+const menuClose = document.getElementById("menuClose");
+const sideMenu = document.getElementById("sideMenu");
+const menuShade = document.getElementById("menuShade");
+const aboutSection = document.getElementById("tentang");
+
+function closeMenu(){
+  sideMenu.classList.remove("open");
+  menuShade.classList.remove("open");
+  sideMenu.setAttribute("aria-hidden","true");
+  menuToggle.setAttribute("aria-expanded","false");
+  document.body.style.overflow="";
+}
+function openMenu(){
+  sideMenu.classList.add("open");
+  menuShade.classList.add("open");
+  sideMenu.setAttribute("aria-hidden","false");
+  menuToggle.setAttribute("aria-expanded","true");
+}
+menuToggle.addEventListener("click",openMenu);
+menuClose.addEventListener("click",closeMenu);
+menuShade.addEventListener("click",closeMenu);
+document.addEventListener("keydown",event=>{
+  if(event.key==="Escape")closeMenu();
+});
+document.querySelectorAll("[data-menu-category]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    const category=button.getAttribute("data-menu-category")||"Semua";
+    aboutSection.classList.remove("open");
+    showCategory(category);
+    closeMenu();
+    document.getElementById("berita").scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{
+  aboutSection.classList.add("open");
+  closeMenu();
+  aboutSection.scrollIntoView({behavior:"smooth",block:"start"});
+});
 
 function renderListing(){
   grid.replaceChildren();
