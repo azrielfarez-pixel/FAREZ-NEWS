@@ -198,6 +198,37 @@
       .news-image { height:205px; }
     }
 
+    /* Tata letak ikon media sosial khusus layar HP */
+    @media(max-width:560px) {
+      .social-links {
+        width:100%;
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:9px;
+      }
+      .facebook-line,.tiktok-line,.youtube-line {
+        width:min(100%, 320px);
+        min-height:54px;
+        justify-content:flex-start;
+        flex-wrap:nowrap;
+        padding:8px 14px;
+      }
+      .facebook-icon,.tiktok-icon,.youtube-icon {
+        flex:0 0 auto;
+        margin:0;
+      }
+      .social-label {
+        flex:1;
+        min-width:0;
+        align-items:flex-start;
+        text-align:left;
+      }
+      .social-label small {
+        white-space:normal;
+      }
+    }
+
   </style>
 </head>
 <body>
