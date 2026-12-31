@@ -339,6 +339,7 @@ html[data-theme="dark"] .aspiration-panel input,html[data-theme="dark"] .aspirat
 <div class="side-menu-head"><strong>BARESAZ</strong><button class="menu-close" id="menuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="side-link" type="button" data-menu-category="Semua"><span class="side-icon">⌂</span><span><strong>Beranda</strong><small>Halaman utama BARESAZ</small></span></button>
 <button class="side-link" type="button" data-menu-category="Kabar Masyarakat"><span class="side-icon">▤</span><span><strong>Kabar Masyarakat</strong><small>Informasi dan cerita warga</small></span></button>
+<button class="side-link" type="button" data-menu-aspiration><span class="side-icon">✉</span><span><strong>Kirim Aspirasi</strong><small>Sampaikan ide dan usulan kepada redaksi</small></span></button>
 <button class="side-link" type="button" data-menu-category="Ruang Aspirasi"><span class="side-icon">◯</span><span><strong>Ruang Aspirasi</strong><small>Ide, usulan, dan pendapat masyarakat</small></span></button>
 <button class="side-link" type="button" data-menu-category="Ruang Silaturahmi"><span class="side-icon">♡</span><span><strong>Ruang Silaturahmi</strong><small>Kebersamaan dan gotong royong</small></span></button>
 <button class="side-link" type="button" data-menu-category="Kreativitas Anak Zaman"><span class="side-icon">✧</span><span><strong>Kreativitas Anak Zaman</strong><small>Karya dan kegiatan generasi muda</small></span></button>
@@ -507,6 +508,11 @@ document.querySelectorAll("[data-menu-category]").forEach(button=>button.addEven
   closeMenu();
   document.getElementById("berita").scrollIntoView({behavior:"smooth"});
 }));
+document.querySelector("[data-menu-aspiration]").addEventListener("click",()=>{
+  closeEditorial();
+  closeMenu();
+  document.getElementById("kirim-aspirasi").scrollIntoView({behavior:"smooth",block:"start"});
+});
 document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{
   closeMenu();
   const redaksi=document.getElementById("tentang");
