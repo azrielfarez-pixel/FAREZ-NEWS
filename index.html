@@ -104,6 +104,8 @@
     }
 
     .about-section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px; margin:34px 0 0; box-shadow:0 4px 14px #102b5008; }
+    .about-section { display:none; }
+    .about-section.open { display:block; }
     .about-section h2 { color:var(--navy); margin:0 0 8px; font-size:24px; }
     .about-section .about-name { color:var(--blue); font-weight:800; margin:0 0 12px; }
     .media-details { margin:16px 0 20px; padding:14px 16px; border:1px solid #dce6f0; border-radius:11px; background:#fff; }
@@ -329,7 +331,7 @@ document.getElementById("menuToggle").addEventListener("click",openMenu);
 document.getElementById("menuClose").addEventListener("click",closeMenu);
 document.getElementById("menuShade").addEventListener("click",closeMenu);
 document.querySelectorAll("[data-menu-category]").forEach(button=>button.addEventListener("click",()=>{showCategory(button.dataset.menuCategory);closeMenu();document.getElementById("berita").scrollIntoView({behavior:"smooth"});}));
-document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{closeMenu();document.getElementById("tentang").scrollIntoView({behavior:"smooth"});});
+document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{closeMenu();const redaksi=document.getElementById("tentang");redaksi.classList.add("open");redaksi.scrollIntoView({behavior:"smooth",block:"start"});});
 function showCategory(category){grid.replaceChildren();const selected=category==="Semua"?allArticles:allArticles.filter(a=>(a.category||"").trim().toLowerCase()===category.trim().toLowerCase());document.querySelector("#berita .section-heading h2").textContent=category==="Semua"?"Kabar Masyarakat":category;if(!selected.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Belum ada berita dalam kategori "+category+". Berita akan muncul di sini setelah redaksi menerbitkannya.";grid.appendChild(empty);statusText.textContent="0 berita";return;}selected.forEach(article=>grid.appendChild(makeCard(article)));statusText.textContent=selected.length+" berita";}
 
 function safeImageUrl(value) {
