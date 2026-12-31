@@ -321,16 +321,11 @@
     .weather-details{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;color:#52657a;font-size:12px}
     .weather-clock{justify-self:start;padding:7px 11px;border-radius:8px;background:#eaf2fa;color:#174a7e;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
     .weather-updated{color:#8a98a8;font-size:11px}
-    .header-actions{display:flex;align-items:center;gap:10px}
-    .notification-icon-button{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;color:inherit;font-size:21px;cursor:pointer;transition:opacity .2s}
-    .notification-icon-button:hover{background:transparent;opacity:.65}
-    .notification-icon-button.is-active{background:transparent;color:inherit;border:0}
-    .notification-icon-button:disabled{cursor:default;opacity:.7}
     html[data-theme="dark"] .weather-card{background:#1b2836;border-color:#34475b}
     html[data-theme="dark"] .weather-title,html[data-theme="dark"] .weather-temp{color:#e6edf5}
     html[data-theme="dark"] .weather-place,html[data-theme="dark"] .weather-desc,html[data-theme="dark"] .weather-details,html[data-theme="dark"] .notification-bar p{color:#c1cedb}
     html[data-theme="dark"] .weather-clock{background:#263f59;color:#c8e3ff}
-    @media(max-width:560px){.weather-card{padding:15px}.notification-icon-button{width:38px;height:38px}}
+    @media(max-width:560px){.weather-card{padding:15px}}
   </style>
 </head>
 <body>
@@ -343,7 +338,7 @@
         <p class="brand-tag">Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p>
       </div>
     </a>
-    <div class="header-actions"><button class="notification-icon-button" id="enableNotifications" type="button" aria-label="Aktifkan notifikasi" title="Aktifkan notifikasi" aria-pressed="false">🔔</button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button></div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button>
   </div>
 </header>
 
@@ -560,53 +555,7 @@ function updateNotificationLabel(){
     notificationButton.title="Notifikasi BARESAZ aktif";
     notificationButton.setAttribute("aria-label","Notifikasi BARESAZ aktif");
     notificationButton.setAttribute("aria-pressed","true");
-    notificationButton.classList.add("is-active");
-    notificationButton.disabled=true;
-  }else if(Notification.permission==="denied"){
-    notificationButton.title="Notifikasi diblokir. Ubah izin situs di pengaturan browser";
-    notificationButton.setAttribute("aria-label","Notifikasi diblokir");
-    notificationButton.disabled=true;
-  }else{
-    notificationButton.title="Aktifkan notifikasi BARESAZ";
-    notificationButton.setAttribute("aria-label","Aktifkan notifikasi BARESAZ");
-  }
-}
-function startArticleNotifications(){
-  if(notificationListenerStarted||!("Notification" in window)||Notification.permission!=="granted")return;
-  notificationListenerStarted=true;
-  let firstSnapshot=true;
-  const publishedQuery=query(collection(db,"articles"),where("status","==","published"));
-  onSnapshot(publishedQuery,snapshot=>{
-    if(firstSnapshot){firstSnapshot=false;return;}
-    snapshot.docChanges().forEach(change=>{
-      if(change.type!=="added")return;
-      const article=change.doc.data();
-      try{
-        new Notification("Berita baru dari BARESAZ",{
-          body:article.title||"Ada informasi baru yang telah diterbitkan.",
-          tag:"baresaz-"+change.doc.id
-        });
-      }catch(error){console.warn("Notifikasi tidak dapat ditampilkan:",error);}
-    });
-  },error=>console.warn("Pemantauan berita tidak tersedia:",error));
-}
-notificationButton.addEventListener("click",async()=>{
-  if(!("Notification" in window)){updateNotificationLabel();return;}
-  try{
-    const permission=await Notification.requestPermission();
-    updateNotificationLabel();
-    if(permission==="granted")startArticleNotifications();
-  }catch(error){
-    notificationStatus.textContent="Permintaan izin notifikasi tidak berhasil. Coba melalui pengaturan browser.";
-  }
-});
-updateNotificationLabel();
-if("Notification" in window&&Notification.permission==="granted")startArticleNotifications();
-
-let allArticles = [];
-function closeMenu(){document.getElementById("sideMenu").classList.remove("open");document.getElementById("menuShade").classList.remove("open");document.getElementById("sideMenu").setAttribute("aria-hidden","true");document.getElementById("menuToggle").setAttribute("aria-expanded","false");document.body.style.overflow="";}
-function openMenu(){document.getElementById("sideMenu").classList.add("open");document.getElementById("menuShade").classList.add("open");document.getElementById("sideMenu").setAttribute("aria-hidden","false");document.getElementById("menuToggle").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";}
-document.getElementById("menuToggle").addEventListener("click",openMenu);
+    notificationButton.classList.add("is-active"
 document.getElementById("menuClose").addEventListener("click",closeMenu);
 document.getElementById("menuShade").addEventListener("click",closeMenu);
 function closeEditorial(){
