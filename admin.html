@@ -48,9 +48,7 @@ button:disabled{opacity:.6;cursor:wait}
 
 <body>
 
-<header>
-  <h2>BARESAZ ID | ADMIN PANEL</h2>
-</header>
+<header><div class="header-inner"><div class="brand-mark">BZ</div><div><h1>BARESAZ | RUANG REDAKSI</h1><p>Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p></div></div></header>
 
 <div class="container">
 
@@ -59,7 +57,8 @@ button:disabled{opacity:.6;cursor:wait}
   </section>
 
   <section id="loginBox" class="panel" hidden>
-    <h2>Masuk Ruang Redaksi</h2>\n    <p class="panel-intro">Silakan masuk menggunakan akun resmi pengelola BARESAZ untuk mengelola informasi dan kabar masyarakat.</p>
+    <h2>Masuk Ruang Redaksi</h2>
+    <p class="panel-intro">Silakan masuk menggunakan akun resmi pengelola BARESAZ untuk mengelola informasi dan kabar masyarakat.</p>
 
     <label>Email Admin</label>
     <input id="email" type="email" placeholder="Masukkan email admin">
@@ -73,15 +72,11 @@ button:disabled{opacity:.6;cursor:wait}
 
   <section id="dashboard" hidden>
 
-    <div class="panel">
-      <h2>Dashboard Admin</h2>
-      <p>Selamat datang di pengelolaan berita BARESAZ ID.</p>
-      <p id="adminEmail" class="small"></p>
-      <button id="logoutBtn" class="secondary">Logout</button>
-    </div>
+    <div class="panel"><div class="dashboard-top"><div class="welcome"><div class="welcome-icon">✎</div><div><h2>Ruang Redaksi BARESAZ</h2><p class="panel-intro">Tempat mengelola informasi, aspirasi, dan cerita positif masyarakat.</p></div></div><div><p id="adminEmail" class="small"></p><button id="logoutBtn" class="secondary">Keluar</button></div></div></div>
 
     <div class="panel">
-      <h2 id="formTitle">Tulis Informasi Baru</h2>\n      <p class="panel-intro">Bagikan informasi yang jelas, bermanfaat, dan dapat dipertanggungjawabkan kepada masyarakat.</p>
+      <h2 id="formTitle">Tulis Informasi Baru</h2>
+      <p class="panel-intro">Bagikan informasi yang jelas, bermanfaat, dan dapat dipertanggungjawabkan kepada masyarakat.</p>
 
       <label>Judul Berita</label>
       <input id="title" placeholder="Contoh: Warga Kampung Cilimus Gelar Kerja Bakti Bersama">
@@ -106,15 +101,17 @@ button:disabled{opacity:.6;cursor:wait}
       <label>Isi Informasi Lengkap</label>
       <textarea id="content" placeholder="Jelaskan apa yang terjadi, siapa yang terlibat, kapan dan di mana kegiatan berlangsung. Gunakan bahasa yang sopan dan periksa kebenaran informasi."></textarea>
 
-      <button id="saveBtn">Publikasikan Berita</button>
-      <button id="cancelBtn" class="secondary" hidden>Batal Edit</button>
+      <div class="hint">Catatan redaksi: utamakan fakta, gunakan bahasa santun, hormati privasi warga, dan pastikan foto boleh dipublikasikan.</div>
+      <div class="form-actions"><button id="saveBtn">Terbitkan Informasi</button>
+      <button id="cancelBtn" class="secondary" hidden>Batalkan Edit</button></div>
 
       <p id="formMessage" class="message"></p>
     </div>
 
     <div class="panel">
-      <h2>Daftar Berita</h2>
-      <button id="refreshBtn" class="secondary">Muat Ulang Berita</button>
+      <h2>Arsip Publikasi</h2>
+      <p class="panel-intro">Lihat, perbarui, atau hapus informasi yang sudah diterbitkan.</p>
+      <button id="refreshBtn" class="secondary">Perbarui Daftar</button>
       <div id="newsList">Memuat berita...</div>
     </div>
 
