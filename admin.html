@@ -42,6 +42,12 @@ button:disabled{opacity:.6;cursor:wait}
 .hint{background:var(--pale);border-left:4px solid #4785b8;padding:12px 14px;border-radius:8px;color:#36516d;font-size:13px;margin:15px 0}
 .form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 #newsList{margin-top:12px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.stat-card{background:#edf4fb;border:1px solid #dce5ef;border-radius:12px;padding:15px}
+.stat-card strong{display:block;color:#102b50;font-size:25px}
+.stat-card span{font-size:12px;color:#66778b}
+.archive-search{margin:12px 0 8px}
+@media(max-width:520px){.stats-grid{grid-template-columns:1fr;gap:8px}.stat-card{padding:12px}}
 @media(max-width:600px){header{padding:19px 15px}.container{padding:0 11px;margin:17px auto}.panel{padding:18px;border-radius:13px}.panel h2{font-size:19px}.dashboard-top{align-items:flex-start}}
 </style>
 </head>
@@ -111,7 +117,14 @@ button:disabled{opacity:.6;cursor:wait}
     <div class="panel">
       <h2>Arsip Publikasi</h2>
       <p class="panel-intro">Lihat, perbarui, atau hapus informasi yang sudah diterbitkan.</p>
+      <div class="stats-grid" aria-live="polite">
+        <div class="stat-card"><strong id="totalCount">0</strong><span>Total informasi</span></div>
+        <div class="stat-card"><strong id="publishedCount">0</strong><span>Sudah diterbitkan</span></div>
+        <div class="stat-card"><strong id="draftCount">0</strong><span>Draft / lainnya</span></div>
+      </div>
       <button id="refreshBtn" class="secondary">Perbarui Daftar</button>
+      <input id="archiveSearch" class="archive-search" type="search" placeholder="Cari judul atau kategori arsip..." aria-label="Cari arsip publikasi">
+      <div id="archiveSummary" class="small">Menyiapkan arsip...</div>
       <div id="newsList">Memuat berita...</div>
     </div>
 
@@ -292,6 +305,42 @@ $("saveBtn").onclick = async () => {
   }
 };
 
+let archiveItems = [];
+$("archiveSearch").addEventListener("input", renderArchive);
+function renderArchive() {
+  const list = $("newsList");
+  const term = $("archiveSearch").value.trim().toLocaleLowerCase("id");
+  const filtered = archiveItems.filter(({news}) =>
+    [news.title, news.category, news.summary].filter(Boolean).join(" ").toLocaleLowerCase("id").includes(term)
+  );
+  $("archiveSummary").textContent = filtered.length + " dari " + archiveItems.length + " informasi ditampilkan.";
+  list.replaceChildren();
+  if (!filtered.length) {
+    list.textContent = archiveItems.length ? "Tidak ada arsip yang cocok dengan pencarian." : "Belum ada berita.";
+    return;
+  }
+  filtered.forEach(({id, news}) => {
+    const div = document.createElement("div");
+    div.className = "news-item";
+    const heading = document.createElement("h3");
+    heading.textContent = news.title || "Tanpa judul";
+    const category = document.createElement("p");
+    category.textContent = "Kategori: " + (news.category || "-");
+    const state = document.createElement("p");
+    state.className = "small";
+    state.textContent = "Status: " + (news.status || "draft");
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = () => editNews(id, news);
+    const remove = document.createElement("button");
+    remove.textContent = "Hapus";
+    remove.className = "danger";
+    remove.onclick = () => removeNews(id);
+    div.append(heading, category, state, edit, remove);
+    list.appendChild(div);
+  });
+}
+
 async function loadNews() {
   const list = $("newsList");
   list.textContent = "Memuat berita...";
@@ -303,41 +352,12 @@ async function loadNews() {
     );
 
     const snapshot = await getDocs(q);
-    list.replaceChildren();
-
-    if (snapshot.empty) {
-      list.textContent = "Belum ada berita.";
-      return;
-    }
-
-    snapshot.forEach(item => {
-      const news = item.data();
-
-      const div = document.createElement("div");
-      div.className = "news-item";
-
-      const heading = document.createElement("h3");
-      heading.textContent = news.title || "Tanpa judul";
-
-      const category = document.createElement("p");
-      category.textContent = "Kategori: " + (news.category || "-");
-
-      const state = document.createElement("p");
-      state.className = "small";
-      state.textContent = "Status: " + (news.status || "draft");
-
-      const edit = document.createElement("button");
-      edit.textContent = "Edit";
-      edit.onclick = () => editNews(item.id, news);
-
-      const remove = document.createElement("button");
-      remove.textContent = "Hapus";
-      remove.className = "danger";
-      remove.onclick = () => removeNews(item.id);
-
-      div.append(heading, category, state, edit, remove);
-      list.appendChild(div);
-    });
+    archiveItems = snapshot.docs.map(item => ({id:item.id, news:item.data()}));
+    const published = archiveItems.filter(item => item.news.status === "published").length;
+    $("totalCount").textContent = archiveItems.length;
+    $("publishedCount").textContent = published;
+    $("draftCount").textContent = archiveItems.length - published;
+    renderArchive();
 
   } catch (error) {
     list.textContent = "Gagal memuat berita: " + error.message;
