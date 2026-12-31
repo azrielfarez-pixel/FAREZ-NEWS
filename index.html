@@ -323,8 +323,7 @@
     .weather-updated{color:#8a98a8;font-size:11px}
     html[data-theme="dark"] .weather-card{background:#1b2836;border-color:#34475b}
     html[data-theme="dark"] .weather-title,html[data-theme="dark"] .weather-temp{color:#e6edf5}
-    html[data-theme="dark"] .weather-place,html[data-theme="dark"] .weather-desc,html[data-theme="dark"] .weather-details,html[data-theme="dark"] .notification-bar p{color:#c1cedb}
-    html[data-theme="dark"] .weather-clock{background:#263f59;color:#c8e3ff}
+    html[data-theme="dark"] .weather-place,html[data-theme="dark"] .weather-desc,html[data-theme="dark"] .weather-details,    html[data-theme="dark"] .weather-clock{background:#263f59;color:#c8e3ff}
     @media(max-width:560px){.weather-card{padding:15px}}
 
     /* Tema gelap mengikuti pengaturan perangkat, termasuk seluruh komponen. */
@@ -500,7 +499,7 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import {
-  getFirestore, collection, getDocs, query, where, onSnapshot
+  getFirestore, collection, getDocs, query, where
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
 const firebaseConfig = {
@@ -591,36 +590,6 @@ document.addEventListener("visibilitychange",()=>{
   if(document.visibilityState==="visible")loadWeather();
 });
 
-// Notifikasi browser untuk berita baru selama halaman BARESAZ terbuka.
-const notificationButton=document.getElementById("enableNotifications");
-let notificationListenerStarted=false;
-function updateNotificationLabel(){
-  if(!("Notification" in window)){
-    notificationButton.title="Browser ini belum mendukung notifikasi";
-    notificationButton.setAttribute("aria-label","Browser tidak mendukung notifikasi");
-    notificationButton.disabled=true;
-  }else if(Notification.permission==="granted"){
-    notificationButton.title="Notifikasi BARESAZ aktif";
-    notificationButton.setAttribute("aria-label","Notifikasi BARESAZ aktif");
-    notificationButton.setAttribute("aria-pressed","true");
-    notificationButton.classList.add("is-active"
-document.getElementById("menuClose").addEventListener("click",closeMenu);
-document.getElementById("menuShade").addEventListener("click",closeMenu);
-function closeEditorial(){
-  document.getElementById("tentang").classList.remove("open");
-}
-document.querySelectorAll("[data-menu-category]").forEach(button=>button.addEventListener("click",()=>{
-  closeEditorial();
-  showCategory(button.dataset.menuCategory);
-  closeMenu();
-  document.getElementById("berita").scrollIntoView({behavior:"smooth"});
-}));
-document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{
-  closeMenu();
-  const redaksi=document.getElementById("tentang");
-  redaksi.classList.add("open");
-  redaksi.scrollIntoView({behavior:"smooth",block:"start"});
-});
 const categoryIntros = {
   "Semua": {
     title: "Selamat datang di BARESAZ",
@@ -652,6 +621,7 @@ const categoryIntros = {
   }
 };
 
+let allArticles = [];
 let currentCategory = "Semua";
 const searchInput = document.getElementById("newsSearch");
 searchInput.addEventListener("input", () => renderListing());
