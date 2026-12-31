@@ -198,6 +198,20 @@
       .news-image { height:205px; }
     }
 
+    .back-top {
+      position:fixed; right:20px; bottom:20px; z-index:30;
+      width:48px; height:48px; border:0; border-radius:50%;
+      background:#174a7e; color:#fff; font-size:24px; font-weight:800;
+      box-shadow:0 5px 18px #102b5040; cursor:pointer;
+      opacity:0; visibility:hidden; transform:translateY(10px);
+      transition:opacity .2s ease,transform .2s ease,visibility .2s ease;
+    }
+    .back-top.show { opacity:1; visibility:visible; transform:translateY(0); }
+    .back-top:hover { background:#2874ad; }
+    @media(max-width:560px) {
+      .back-top { right:14px; bottom:14px; width:44px; height:44px; }
+    }
+
     /* Tata letak ikon media sosial khusus layar HP */
     @media(max-width:560px) {
       .social-links {
@@ -323,6 +337,8 @@
 
 </footer>
 
+<button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">↑</button>
+
 <div class="modal" id="articleModal" role="dialog" aria-modal="true">
   <article class="modal-box">
     <button class="modal-close" id="closeModal" type="button">Tutup ✕</button>
@@ -354,6 +370,14 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const grid = document.getElementById("newsGrid");
 const statusText = document.getElementById("newsStatus");
+
+const backTopButton = document.getElementById("backTop");
+window.addEventListener("scroll", () => {
+  backTopButton.classList.toggle("show", window.scrollY > 350);
+}, { passive: true });
+backTopButton.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
 
 
 let allArticles = [];
