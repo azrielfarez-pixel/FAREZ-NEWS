@@ -321,14 +321,18 @@
     .weather-details{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;color:#52657a;font-size:12px}
     .weather-clock{justify-self:start;padding:7px 11px;border-radius:8px;background:#eaf2fa;color:#174a7e;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
     .weather-updated{color:#8a98a8;font-size:11px}
-    .notification-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:13px 15px;background:#fff;border:1px solid #dce6f0;border-radius:12px}
-    .notification-bar p{margin:0;color:#52657a;font-size:13px}
-    .notification-button{flex:0 0 auto;border:0;border-radius:8px;padding:10px 13px;background:#174a7e;color:#fff;font-weight:700;cursor:pointer}
-    html[data-theme="dark"] .weather-card,html[data-theme="dark"] .notification-bar{background:#1b2836;border-color:#34475b}
+    .header-actions{display:flex;align-items:center;gap:10px}
+    .notification-icon-button{width:40px;height:40px;display:grid;place-items:center;border:1px solid #dce6f0;border-radius:50%;background:#fff;color:#174a7e;font-size:21px;cursor:pointer;transition:.2s}
+    .notification-icon-button:hover{background:#eaf2fa;transform:translateY(-1px)}
+    .notification-icon-button.is-active{background:#e7f5ec;color:#187344;border-color:#b9dfc7}
+    .notification-icon-button:disabled{cursor:default;opacity:.75}
+    html[data-theme="dark"] .weather-card{background:#1b2836;border-color:#34475b}
+    html[data-theme="dark"] .notification-icon-button{background:#1b2836;color:#c8e3ff;border-color:#34475b}
+    html[data-theme="dark"] .notification-icon-button.is-active{background:#193b30;color:#8ee0b2;border-color:#31664e}
     html[data-theme="dark"] .weather-title,html[data-theme="dark"] .weather-temp{color:#e6edf5}
     html[data-theme="dark"] .weather-place,html[data-theme="dark"] .weather-desc,html[data-theme="dark"] .weather-details,html[data-theme="dark"] .notification-bar p{color:#c1cedb}
     html[data-theme="dark"] .weather-clock{background:#263f59;color:#c8e3ff}
-    @media(max-width:560px){.weather-card{padding:15px}.notification-bar{align-items:flex-start;flex-direction:column}.notification-button{width:100%}}
+    @media(max-width:560px){.weather-card{padding:15px}.notification-icon-button{width:38px;height:38px}}
   </style>
 </head>
 <body>
@@ -341,7 +345,7 @@
         <p class="brand-tag">Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p>
       </div>
     </a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="header-actions"><button class="notification-icon-button" id="enableNotifications" type="button" aria-label="Aktifkan notifikasi" title="Aktifkan notifikasi" aria-pressed="false">♧</button><button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button></div>
   </div>
 </header>
 
@@ -392,10 +396,6 @@
   <div class="news-search-wrap">
     <span aria-hidden="true">⌕</span>
     <input id="newsSearch" type="search" placeholder="Cari kabar atau informasi..." aria-label="Cari berita BARESAZ">
-  </div>
-  <div class="notification-bar">
-    <p id="notificationStatus">🔔 Aktifkan notifikasi agar mendapat kabar saat BARESAZ menerbitkan berita baru.</p>
-    <button class="notification-button" id="enableNotifications" type="button">Aktifkan Notifikasi</button>
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
 
@@ -552,21 +552,25 @@ document.addEventListener("visibilitychange",()=>{
 
 // Notifikasi browser untuk berita baru selama halaman BARESAZ terbuka.
 const notificationButton=document.getElementById("enableNotifications");
-const notificationStatus=document.getElementById("notificationStatus");
 let notificationListenerStarted=false;
 function updateNotificationLabel(){
   if(!("Notification" in window)){
-    notificationStatus.textContent="Browser ini belum mendukung notifikasi.";
+    notificationButton.title="Browser ini belum mendukung notifikasi";
+    notificationButton.setAttribute("aria-label","Browser tidak mendukung notifikasi");
     notificationButton.disabled=true;
-    notificationButton.textContent="Tidak Didukung";
   }else if(Notification.permission==="granted"){
-    notificationStatus.textContent="🔔 Notifikasi aktif. BARESAZ akan memberi kabar saat berita baru diterbitkan selama halaman terbuka.";
-    notificationButton.textContent="Notifikasi Aktif";
+    notificationButton.title="Notifikasi BARESAZ aktif";
+    notificationButton.setAttribute("aria-label","Notifikasi BARESAZ aktif");
+    notificationButton.setAttribute("aria-pressed","true");
+    notificationButton.classList.add("is-active");
     notificationButton.disabled=true;
   }else if(Notification.permission==="denied"){
-    notificationStatus.textContent="Notifikasi diblokir di pengaturan browser. Ubah izin situs jika ingin mengaktifkannya.";
-    notificationButton.textContent="Izin Diblokir";
+    notificationButton.title="Notifikasi diblokir. Ubah izin situs di pengaturan browser";
+    notificationButton.setAttribute("aria-label","Notifikasi diblokir");
     notificationButton.disabled=true;
+  }else{
+    notificationButton.title="Aktifkan notifikasi BARESAZ";
+    notificationButton.setAttribute("aria-label","Aktifkan notifikasi BARESAZ");
   }
 }
 function startArticleNotifications(){
