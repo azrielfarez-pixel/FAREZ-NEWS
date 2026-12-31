@@ -95,7 +95,25 @@
     .about-section p { color:#58677a; margin:8px 0; }
     .about-slogan { color:var(--navy)!important; font-weight:700; margin-top:15px!important; }
 
-  </style>
+  
+    .menu-toggle{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:9px;padding:10px 15px;font-weight:700;font-size:15px;cursor:pointer}
+    .menu-toggle:hover{background:#ffffff25}
+    .menu-shade{position:fixed;inset:0;background:#020b18a8;z-index:40;opacity:0;visibility:hidden;transition:.2s}
+    .menu-shade.open{opacity:1;visibility:visible}
+    .side-menu{position:fixed;z-index:41;top:0;left:0;height:100dvh;width:min(390px,88vw);overflow:auto;background:#102b50;color:#fff;padding:25px 18px 30px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:10px 0 35px #0004}
+    .side-menu.open{transform:translateX(0)}
+    .side-menu-head{display:flex;justify-content:space-between;align-items:center;padding:5px 5px 20px;border-bottom:1px solid #ffffff25;margin-bottom:12px}
+    .side-menu-head strong{font-size:23px;letter-spacing:.5px}
+    .menu-close{border:0;background:#ffffff1c;color:white;border-radius:8px;padding:8px 12px;font-size:20px;cursor:pointer}
+    .side-link{display:flex;align-items:center;gap:15px;color:#f4f8ff;padding:13px 10px;border-radius:9px;cursor:pointer;border:0;background:transparent;width:100%;text-align:left;font:inherit}
+    .side-link:hover,.side-link:focus{background:#ffffff18;outline:none}
+    .side-icon{width:34px;flex:0 0 34px;text-align:center;font-size:22px;color:#b9d8fa}
+    .side-link strong{display:block;font-size:17px;line-height:1.3}
+    .side-link small{display:block;color:#c7d9ed;font-size:12px;margin-top:3px}
+    .side-menu-note{font-size:11px;color:#a9c3df;padding:18px 10px 0;border-top:1px solid #ffffff25;margin-top:12px}
+    @media(max-width:560px){.menu-toggle{align-self:flex-end}}
+
+</style>
 </head>
 <body>
 <header>
@@ -107,13 +125,25 @@
         <p class="brand-tag">Informasi dan Kabar Masyarakat</p>
       </div>
     </a>
-    <nav>
-      <a href="./">Beranda</a>
-      <a href="#berita">Kabar Masyarakat</a>
-      <a href="#tentang">Tentang Kami</a>
-    </nav>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button>
   </div>
 </header>
+
+<div class="menu-shade" id="menuShade"></div>
+<aside class="side-menu" id="sideMenu" aria-label="Menu utama" aria-hidden="true">
+<div class="side-menu-head"><strong>BARESAZ</strong><button class="menu-close" id="menuClose" type="button" aria-label="Tutup menu">×</button></div>
+<button class="side-link" type="button" data-menu-category="Semua"><span class="side-icon">⌂</span><span><strong>Beranda</strong><small>Halaman utama</small></span></button>
+<button class="side-link" type="button" data-menu-category="Kabar Masyarakat"><span class="side-icon">▤</span><span><strong>Kabar Masyarakat</strong><small>Berita dan kegiatan warga</small></span></button>
+<button class="side-link" type="button" data-menu-category="Pemerintahan"><span class="side-icon">▥</span><span><strong>Pemerintahan</strong><small>Informasi pelayanan dan kebijakan</small></span></button>
+<button class="side-link" type="button" data-menu-category="Pembangunan"><span class="side-icon">⚒</span><span><strong>Pembangunan</strong><small>Infrastruktur dan fasilitas umum</small></span></button>
+<button class="side-link" type="button" data-menu-category="Sosial & Kemasyarakatan"><span class="side-icon">♧</span><span><strong>Sosial &amp; Kemasyarakatan</strong><small>Gotong royong dan kegiatan sosial</small></span></button>
+<button class="side-link" type="button" data-menu-category="Pendidikan"><span class="side-icon">◇</span><span><strong>Pendidikan</strong><small>Sekolah dan kegiatan belajar</small></span></button>
+<button class="side-link" type="button" data-menu-category="Aspirasi"><span class="side-icon">◯</span><span><strong>Aspirasi</strong><small>Usulan, kritik, dan saran warga</small></span></button>
+<button class="side-link" type="button" data-menu-category="Galeri"><span class="side-icon">▣</span><span><strong>Galeri</strong><small>Dokumentasi foto kegiatan</small></span></button>
+<button class="side-link" type="button" data-menu-redaksi><span class="side-icon">ⓘ</span><span><strong>Redaksi</strong><small>Tentang pengelola dan kontak</small></span></button>
+<div class="side-menu-note">Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</div>
+</aside>
+
 
 <section class="hero">
   <div class="hero-inner">
@@ -178,6 +208,17 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const grid = document.getElementById("newsGrid");
 const statusText = document.getElementById("newsStatus");
+
+
+let allArticles = [];
+function closeMenu(){document.getElementById("sideMenu").classList.remove("open");document.getElementById("menuShade").classList.remove("open");document.getElementById("sideMenu").setAttribute("aria-hidden","true");document.getElementById("menuToggle").setAttribute("aria-expanded","false");document.body.style.overflow="";}
+function openMenu(){document.getElementById("sideMenu").classList.add("open");document.getElementById("menuShade").classList.add("open");document.getElementById("sideMenu").setAttribute("aria-hidden","false");document.getElementById("menuToggle").setAttribute("aria-expanded","true");document.body.style.overflow="hidden";}
+document.getElementById("menuToggle").addEventListener("click",openMenu);
+document.getElementById("menuClose").addEventListener("click",closeMenu);
+document.getElementById("menuShade").addEventListener("click",closeMenu);
+document.querySelectorAll("[data-menu-category]").forEach(button=>button.addEventListener("click",()=>{showCategory(button.dataset.menuCategory);closeMenu();document.getElementById("berita").scrollIntoView({behavior:"smooth"});}));
+document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{closeMenu();document.getElementById("tentang").scrollIntoView({behavior:"smooth"});});
+function showCategory(category){grid.replaceChildren();const selected=category==="Semua"?allArticles:allArticles.filter(a=>(a.category||"").trim().toLowerCase()===category.trim().toLowerCase());document.querySelector("#berita .section-heading h2").textContent=category==="Semua"?"Kabar Masyarakat":category;if(!selected.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="Belum ada berita dalam kategori "+category+". Berita akan muncul di sini setelah redaksi menerbitkannya.";grid.appendChild(empty);statusText.textContent="0 berita";return;}selected.forEach(article=>grid.appendChild(makeCard(article)));statusText.textContent=selected.length+" berita";}
 
 function safeImageUrl(value) {
   if (typeof value !== "string" || !value.trim()) return "";
@@ -283,13 +324,14 @@ async function loadArticles() {
     );
     const snapshot = await getDocs(publishedQuery);
 
-    const articles = snapshot.docs
+    allArticles = snapshot.docs
       .map(item => ({ id: item.id, ...item.data() }))
       .sort((a, b) => {
         const dateA = a.createdAt?.toMillis?.() || 0;
         const dateB = b.createdAt?.toMillis?.() || 0;
         return dateB - dateA;
       });
+    const articles = allArticles;
 
     if (articles.length === 0) {
       const empty = document.createElement("div");
