@@ -115,6 +115,14 @@ button:disabled{opacity:.6;cursor:wait}
     </div>
 
     <div class="panel">
+      <h2>Kotak Masuk Aspirasi</h2>
+      <p class="panel-intro">Kiriman masyarakat yang menunggu pemeriksaan redaksi. Pastikan isi dan izin publikasi sudah diperiksa.</p>
+      <button id="refreshAspirationsBtn" class="secondary">Perbarui Aspirasi</button>
+      <div id="aspirationsSummary" class="small">Memuat kiriman...</div>
+      <div id="aspirationsList">Memuat...</div>
+    </div>
+
+    <div class="panel">
       <h2>Arsip Publikasi</h2>
       <p class="panel-intro">Lihat, perbarui, atau hapus informasi yang sudah diterbitkan.</p>
       <div class="stats-grid" aria-live="polite">
@@ -237,6 +245,7 @@ onAuthStateChanged(auth, async user => {
   if (user && user.uid === ADMIN_UID) {
     showDashboard(user);
     await loadNews();
+    await loadAspirations();
   } else {
     if (user) {
       await signOut(auth);
@@ -407,6 +416,74 @@ function resetForm() {
 
 $("cancelBtn").onclick = resetForm;
 $("refreshBtn").onclick = loadNews;
+$("refreshAspirationsBtn").onclick = loadAspirations;
+
+async function loadAspirations() {
+  const list = $("aspirationsList");
+  list.textContent = "Memuat kiriman...";
+  try {
+    const snap = await getDocs(query(collection(db, "aspirations"), orderBy("createdAt", "desc")));
+    const items = snap.docs.map(item => ({id:item.id, data:item.data()}));
+    $("aspirationsSummary").textContent = items.length + " kiriman masuk.";
+    list.replaceChildren();
+    if (!items.length) { list.textContent = "Belum ada aspirasi masuk."; return; }
+    items.forEach(({id,data}) => {
+      const box = document.createElement("div");
+      box.className = "news-item";
+      const heading = document.createElement("h3");
+      heading.textContent = data.title || "Tanpa judul";
+      const details = document.createElement("p");
+      details.textContent = "Jenis: " + (data.category || "-") + " · Pengirim: " + (data.name || "Anonim");
+      const body = document.createElement("p");
+      body.textContent = data.content || "";
+      const contact = document.createElement("p");
+      contact.className = "small";
+      contact.textContent = data.contact ? "Kontak: " + data.contact : "Tidak ada kontak";
+      const approve = document.createElement("button");
+      approve.textContent = "Terbitkan sebagai Ruang Aspirasi";
+      approve.onclick = () => approveAspiration(id, data);
+      const remove = document.createElement("button");
+      remove.textContent = "Hapus";
+      remove.className = "danger";
+      remove.onclick = () => removeAspiration(id);
+      box.append(heading, details, body, contact, approve, remove);
+      list.appendChild(box);
+    });
+  } catch (error) {
+    list.textContent = "Gagal memuat aspirasi: " + error.message;
+  }
+}
+
+async function approveAspiration(id, data) {
+  if (!confirm("Terbitkan kiriman ini sebagai artikel publik? Pastikan isi sudah diperiksa dan aman dipublikasikan.")) return;
+  try {
+    await addDoc(collection(db, "articles"), {
+      title: data.title || "Aspirasi Masyarakat",
+      category: "Ruang Aspirasi",
+      summary: (data.content || "").slice(0,180),
+      content: data.content || "",
+      imageUrl: "",
+      status: "published",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    await deleteDoc(doc(db, "aspirations", id));
+    await loadAspirations();
+    await loadNews();
+  } catch (error) {
+    alert("Belum berhasil menerbitkan: " + error.message);
+  }
+}
+
+async function removeAspiration(id) {
+  if (!confirm("Hapus kiriman aspirasi ini?")) return;
+  try {
+    await deleteDoc(doc(db, "aspirations", id));
+    await loadAspirations();
+  } catch (error) {
+    alert("Gagal menghapus: " + error.message);
+  }
+}
 
 </script>
 </body>
