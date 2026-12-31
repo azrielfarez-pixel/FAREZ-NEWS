@@ -416,8 +416,21 @@ function openMenu(){document.getElementById("sideMenu").classList.add("open");do
 document.getElementById("menuToggle").addEventListener("click",openMenu);
 document.getElementById("menuClose").addEventListener("click",closeMenu);
 document.getElementById("menuShade").addEventListener("click",closeMenu);
-document.querySelectorAll("[data-menu-category]").forEach(button=>button.addEventListener("click",()=>{showCategory(button.dataset.menuCategory);closeMenu();document.getElementById("berita").scrollIntoView({behavior:"smooth"});}));
-document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{closeMenu();const redaksi=document.getElementById("tentang");redaksi.classList.add("open");redaksi.scrollIntoView({behavior:"smooth",block:"start"});});
+function closeEditorial(){
+  document.getElementById("tentang").classList.remove("open");
+}
+document.querySelectorAll("[data-menu-category]").forEach(button=>button.addEventListener("click",()=>{
+  closeEditorial();
+  showCategory(button.dataset.menuCategory);
+  closeMenu();
+  document.getElementById("berita").scrollIntoView({behavior:"smooth"});
+}));
+document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{
+  closeMenu();
+  const redaksi=document.getElementById("tentang");
+  redaksi.classList.add("open");
+  redaksi.scrollIntoView({behavior:"smooth",block:"start"});
+});
 const categoryIntros = {
   "Semua": {
     title: "Selamat datang di BARESAZ",
