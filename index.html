@@ -567,11 +567,9 @@ function startArticleNotifications(){
     snapshot.docChanges().forEach(change=>{
       if(change.type!=="added")return;
       const article=change.doc.data();
-      if(document.visibilityState==="visible")return;
       try{
         new Notification("Berita baru dari BARESAZ",{
           body:article.title||"Ada informasi baru yang telah diterbitkan.",
-          icon:"https://azrielfarez-pixel.github.io/FAREZ-NEWS/favicon.ico",
           tag:"baresaz-"+change.doc.id
         });
       }catch(error){console.warn("Notifikasi tidak dapat ditampilkan:",error);}
