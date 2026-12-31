@@ -139,7 +139,9 @@
     .side-link small{display:block;color:#c7d9ed;font-size:12px;margin-top:3px}
     .side-menu-note{font-size:11px;color:#a9c3df;padding:18px 10px 0;border-top:1px solid #ffffff25;margin-top:12px}
     @media(max-width:560px){.menu-toggle{align-self:flex-end}}
-
+    .header-actions{display:flex;align-items:center;gap:10px}
+    .theme-toggle{border:1px solid #ffffff55;background:#ffffff12;color:#fff;border-radius:9px;padding:10px 13px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+    .theme-toggle:hover{background:#ffffff25}
 
     /* Penyegaran visual BARESAZ */
     body { background:#f1f5fa; }
@@ -264,6 +266,46 @@
       }
     }
 
+
+    /* Mode gelap BARESAZ */
+    html[data-theme="dark"] { color-scheme:dark; }
+    html[data-theme="dark"] body { background:#101923; color:#e6edf5; }
+    html[data-theme="dark"] .container { color:#e6edf5; }
+    html[data-theme="dark"] .section-heading h2,
+    html[data-theme="dark"] .news-body h3,
+    html[data-theme="dark"] .about-section h2 { color:#e6edf5; }
+    html[data-theme="dark"] .section-heading { border-bottom-color:#2b3b4d; }
+    html[data-theme="dark"] .section-heading p,
+    html[data-theme="dark"] .status { color:#a9b8c9; }
+    html[data-theme="dark"] .news-card,
+    html[data-theme="dark"] .empty,
+    html[data-theme="dark"] .error,
+    html[data-theme="dark"] .news-search-wrap,
+    html[data-theme="dark"] .about-section,
+    html[data-theme="dark"] .media-details,
+    html[data-theme="dark"] .editorial-person,
+    html[data-theme="dark"] .modal-box {
+      background:#1b2836; border-color:#34475b; color:#e6edf5;
+    }
+    html[data-theme="dark"] .news-body p,
+    html[data-theme="dark"] .about-section p,
+    html[data-theme="dark"] .modal-content { color:#c1cedb; }
+    html[data-theme="dark"] .news-date,
+    html[data-theme="dark"] .modal-meta { color:#9aabbd; }
+    html[data-theme="dark"] .category { background:#263f59; color:#b9dcff; }
+    html[data-theme="dark"] .read-button,
+    html[data-theme="dark"] .modal-action.secondary { background:#263f59; color:#c8e3ff; }
+    html[data-theme="dark"] .news-search-wrap input { color:#edf4fb; }
+    html[data-theme="dark"] .news-search-wrap input::placeholder { color:#91a3b7; }
+    html[data-theme="dark"] .media-details strong,
+    html[data-theme="dark"] .editorial-person strong { color:#e6edf5; }
+    html[data-theme="dark"] .media-details a,
+    html[data-theme="dark"] .editorial-person span,
+    html[data-theme="dark"] .about-name { color:#8fc7ff; }
+    html[data-theme="dark"] .about-slogan { color:#dcecff!important; border-left-color:#5aa4e8; }
+    html[data-theme="dark"] .modal-box h2 { color:#e6edf5; }
+    @media(max-width:560px){.header-actions{width:100%;justify-content:flex-end}.theme-toggle{padding:9px 11px}}
+
   </style>
 </head>
 <body>
@@ -276,7 +318,10 @@
         <p class="brand-tag">Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p>
       </div>
     </a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button>
+    <div class="header-actions">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap">🌙 <span>Mode Gelap</span></button>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button>
+    </div>
   </div>
 </header>
 
@@ -400,6 +445,24 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const grid = document.getElementById("newsGrid");
 const statusText = document.getElementById("newsStatus");
+
+const themeToggle = document.getElementById("themeToggle");
+function applyTheme(theme) {
+  const dark = theme === "dark";
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  themeToggle.innerHTML = dark ? '☀️ <span>Mode Terang</span>' : '🌙 <span>Mode Gelap</span>';
+  themeToggle.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
+  themeToggle.setAttribute("aria-pressed", String(dark));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#101923" : "#102b50");
+}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("baresaz-theme") || "light"; } catch {}
+applyTheme(savedTheme);
+themeToggle.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+  try { localStorage.setItem("baresaz-theme", nextTheme); } catch {}
+});
 
 const backTopButton = document.getElementById("backTop");
 window.addEventListener("scroll", () => {
