@@ -198,6 +198,23 @@
       .news-image { height:205px; }
     }
 
+    .news-search-wrap {
+      display:flex; align-items:center; gap:10px; margin:0 0 20px;
+      padding:0 15px; min-height:50px; background:#fff;
+      border:1px solid #dce6f0; border-radius:12px;
+      box-shadow:0 3px 12px #102b5008; color:#52718f;
+    }
+    .news-search-wrap span { font-size:25px; line-height:1; }
+    .news-search-wrap input {
+      width:100%; min-width:0; border:0; outline:0; background:transparent;
+      color:#182538; font:inherit; font-size:15px;
+    }
+    .news-search-wrap:focus-within { border-color:#2874ad; box-shadow:0 0 0 3px #2874ad20; }
+    @media(max-width:560px) {
+      .news-search-wrap { min-height:46px; margin-bottom:15px; }
+      .news-search-wrap input { font-size:14px; }
+    }
+
     .back-top {
       position:fixed; right:20px; bottom:20px; z-index:30;
       width:48px; height:48px; border:0; border-radius:50%;
@@ -289,6 +306,10 @@
       <p>Berita dan informasi terbaru dari BARESAZ.</p>
     </div>
     <span id="newsStatus" class="status">Memuat berita...</span>
+  </div>
+  <div class="news-search-wrap">
+    <span aria-hidden="true">⌕</span>
+    <input id="newsSearch" type="search" placeholder="Cari kabar atau informasi..." aria-label="Cari berita BARESAZ">
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
 
@@ -419,28 +440,52 @@ const categoryIntros = {
   }
 };
 
+let currentCategory = "Semua";
+const searchInput = document.getElementById("newsSearch");
+searchInput.addEventListener("input", () => renderListing());
+
 function showCategory(category){
+  currentCategory = category;
+  searchInput.value = "";
+  renderListing();
+}
+
+function renderListing(){
   grid.replaceChildren();
-  const selected=category==="Semua"?allArticles:allArticles.filter(a=>(a.category||"").trim().toLowerCase()===category.trim().toLowerCase());
-  const heading=document.querySelector("#berita .section-heading h2");
-  heading.textContent=category==="Semua"?"Kabar Masyarakat":category;
-  if(!selected.length){
-    const intro=categoryIntros[category]||categoryIntros["Kabar Masyarakat"];
-    const panel=document.createElement("div");
-    panel.className="empty category-intro";
-    const title=document.createElement("h3");
-    title.textContent=intro.title;
-    const paragraph=document.createElement("p");
-    paragraph.textContent=intro.text;
-    const note=document.createElement("p");
-    note.textContent="Artikel dan informasi pada bagian ini akan ditambahkan oleh redaksi BARESAZ setelah melalui pemeriksaan.";
-    panel.append(title,paragraph,note);
+  const term = searchInput.value.trim().toLocaleLowerCase("id");
+  const categoryArticles = currentCategory === "Semua"
+    ? allArticles
+    : allArticles.filter(a => (a.category || "").trim().toLowerCase() === currentCategory.trim().toLowerCase());
+  const selected = categoryArticles.filter(article => {
+    if (!term) return true;
+    const searchable = [article.title, article.summary, article.content, article.category]
+      .filter(Boolean).join(" ").toLocaleLowerCase("id");
+    return searchable.includes(term);
+  });
+  const heading = document.querySelector("#berita .section-heading h2");
+  heading.textContent = currentCategory === "Semua" ? "Kabar Masyarakat" : currentCategory;
+
+  if (!selected.length) {
+    const panel = document.createElement("div");
+    panel.className = "empty";
+    if (term) {
+      panel.textContent = "Belum ada informasi yang cocok dengan pencarian “" + searchInput.value.trim() + "”. Coba kata kunci lain.";
+    } else {
+      const intro = categoryIntros[currentCategory] || categoryIntros["Kabar Masyarakat"];
+      const title = document.createElement("h3");
+      title.textContent = intro.title;
+      const paragraph = document.createElement("p");
+      paragraph.textContent = intro.text;
+      const note = document.createElement("p");
+      note.textContent = "Artikel dan informasi pada bagian ini akan ditambahkan oleh redaksi BARESAZ setelah melalui pemeriksaan.";
+      panel.append(title, paragraph, note);
+    }
     grid.appendChild(panel);
-    statusText.textContent="Belum ada artikel";
+    statusText.textContent = term ? "Tidak ditemukan" : "Belum ada artikel";
     return;
   }
-  selected.forEach(article=>grid.appendChild(makeCard(article)));
-  statusText.textContent=selected.length+" berita";
+  selected.forEach(article => grid.appendChild(makeCard(article)));
+  statusText.textContent = selected.length + " berita" + (term ? " ditemukan" : "");
 }
 
 function safeImageUrl(value) {
@@ -556,17 +601,7 @@ async function loadArticles() {
       });
     const articles = allArticles;
 
-    if (articles.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "empty";
-      empty.textContent = "Belum ada berita yang dipublikasikan.";
-      grid.appendChild(empty);
-      statusText.textContent = "0 berita";
-      return;
-    }
-
-    articles.forEach(article => grid.appendChild(makeCard(article)));
-    statusText.textContent = articles.length + " berita";
+    showCategory(currentCategory);
   } catch (error) {
     console.error("Gagal memuat berita dari Firestore:", error);
     grid.replaceChildren();
