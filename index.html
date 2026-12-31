@@ -318,10 +318,7 @@
         <p class="brand-tag">Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p>
       </div>
     </a>
-    <div class="header-actions">
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Aktifkan mode gelap">🌙 <span>Mode Gelap</span></button>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button>
-    </div>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button>
   </div>
 </header>
 
@@ -446,23 +443,19 @@ const db = getFirestore(app);
 const grid = document.getElementById("newsGrid");
 const statusText = document.getElementById("newsStatus");
 
-const themeToggle = document.getElementById("themeToggle");
-function applyTheme(theme) {
-  const dark = theme === "dark";
+// Tema otomatis mengikuti pengaturan tampilan perangkat pengunjung.
+const deviceTheme = window.matchMedia("(prefers-color-scheme: dark)");
+function applyDeviceTheme() {
+  const dark = deviceTheme.matches;
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  themeToggle.innerHTML = dark ? '☀️ <span>Mode Terang</span>' : '🌙 <span>Mode Gelap</span>';
-  themeToggle.setAttribute("aria-label", dark ? "Aktifkan mode terang" : "Aktifkan mode gelap");
-  themeToggle.setAttribute("aria-pressed", String(dark));
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? "#101923" : "#102b50");
 }
-let savedTheme = "light";
-try { savedTheme = localStorage.getItem("baresaz-theme") || "light"; } catch {}
-applyTheme(savedTheme);
-themeToggle.addEventListener("click", () => {
-  const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  applyTheme(nextTheme);
-  try { localStorage.setItem("baresaz-theme", nextTheme); } catch {}
-});
+applyDeviceTheme();
+if (typeof deviceTheme.addEventListener === "function") {
+  deviceTheme.addEventListener("change", applyDeviceTheme);
+} else if (typeof deviceTheme.addListener === "function") {
+  deviceTheme.addListener(applyDeviceTheme);
+}
 
 const backTopButton = document.getElementById("backTop");
 window.addEventListener("scroll", () => {
