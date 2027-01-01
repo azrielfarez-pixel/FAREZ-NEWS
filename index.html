@@ -629,7 +629,7 @@ function formatDate(timestamp) {
 
 let activeArticle = null;
 function readingTime(text) {
-  const words = (text || "").trim().split(/\\s+/).filter(Boolean).length;
+  const words = (text || "").trim().split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.ceil(words / 200));
 }
 function articleShareUrl(article) {
@@ -678,7 +678,10 @@ function openArticle(article) {
     image.hidden = true;
   }
 
-  const archiveFile = document.getElementById("openArchiveFile");\n  if (article.fileURL && /^https?:\\/\\//i.test(article.fileURL)) { archiveFile.href = article.fileURL; archiveFile.hidden = false; archiveFile.textContent = article.fileName ? "Buka Berkas: " + article.fileName : "Buka Berkas Arsip"; } else { archiveFile.removeAttribute("href"); archiveFile.hidden = true; }\n\n  document.getElementById("articleModal").classList.add("open");
+  const archiveFile = document.getElementById("openArchiveFile");
+  if (article.fileURL && /^https?:\/\//i.test(article.fileURL)) { archiveFile.href = article.fileURL; archiveFile.hidden = false; archiveFile.textContent = article.fileName ? "Buka Berkas: " + article.fileName : "Buka Berkas Arsip"; } else { archiveFile.removeAttribute("href"); archiveFile.hidden = true; }
+
+  document.getElementById("articleModal").classList.add("open");
   document.body.style.overflow = "hidden";
   history.replaceState(null, "", articleShareUrl(article));
 }
