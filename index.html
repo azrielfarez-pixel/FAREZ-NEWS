@@ -420,28 +420,7 @@
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
 
-<section class="about-section" id="tentang">
-  <h2>Tentang BARESAZ</h2>
-  <p class="about-name">Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p>
-  <div class="media-details">
-    <p><strong>Nama Media:</strong> BARESAZ</p>
-    <p><strong>Jenis Media:</strong> Website Informasi dan Kabar Masyarakat</p>
-    <p><strong>Alamat Website:</strong> <a href="https://azrielfarez-pixel.github.io/FAREZ-NEWS/" target="_blank" rel="noopener noreferrer">https://azrielfarez-pixel.github.io/FAREZ-NEWS/</a></p>
-  </div>
-  <p>Wadah informasi, aspirasi, dan kreativitas masyarakat untuk berbagi cerita, menyampaikan gagasan, mempererat silaturahmi, serta membangun kebersamaan melalui informasi yang bermanfaat.</p>
-  <p class="about-slogan">Bersama menyuarakan aspirasi, menyebarkan informasi, dan menginspirasi generasi.</p>
 
-  <div class="editorial-team">
-    <h2>Redaksi BARESAZ</h2>
-    <p class="editorial-intro">Susunan pengelola dan kontributor BARESAZ.</p>
-    <div class="editorial-list">
-      <div class="editorial-person"><strong>DEDE SUANDA</strong><span>Penanggung Jawab</span></div>
-      <div class="editorial-person"><strong>E. RISNAWATI</strong><span>Pembina</span></div>
-      <div class="editorial-person"><strong>MUHAMMAD AZRIEL ALFAHREZI</strong><span>Pimpinan Redaksi</span></div>
-      <div class="editorial-person"><strong>MUHAMMAD ASKAR ASH SHIDDIQ</strong><span>Kontributor Muda</span></div>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -528,36 +507,6 @@ backTopButton.addEventListener("click", () => {
 
 
 
-const categoryIntros = {
-  "Semua": {
-    title: "Selamat datang di BARESAZ",
-    text: "Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman hadir sebagai ruang berbagi informasi, menyampaikan aspirasi, mempererat hubungan, dan menumbuhkan kreativitas. Mari mengenal cerita baik di sekitar kita dan ikut membangun lingkungan yang lebih peduli."
-  },
-  "Kabar Masyarakat": {
-    title: "Cerita dari lingkungan kita",
-    text: "Setiap lingkungan memiliki cerita, semangat, dan orang-orang yang membawa perubahan. Di sini BARESAZ menyajikan kabar warga, informasi sekitar, serta peristiwa yang bermanfaat agar kita semakin mengenal dan peduli terhadap lingkungan."
-  },
-  "Ruang Aspirasi": {
-    title: "Suara masyarakat berarti",
-    text: "Ruang Aspirasi menjadi tempat untuk menyampaikan gagasan, harapan, masukan, dan saran secara santun serta bertanggung jawab. Setiap pendapat yang baik dapat menjadi awal dari kepedulian dan perubahan positif."
-  },
-  "Ruang Silaturahmi": {
-    title: "Mendekatkan yang jauh, menguatkan kebersamaan",
-    text: "Silaturahmi tumbuh melalui komunikasi, saling menghargai, dan kepedulian. Bagian ini mengangkat kisah kebersamaan, gotong royong, dan kegiatan yang mempererat hubungan antarwarga."
-  },
-  "Kreativitas Anak Zaman": {
-    title: "Ruang tumbuh ide dan karya generasi",
-    text: "Anak muda memiliki ide, bakat, dan semangat untuk berkarya. BARESAZ ingin memberi ruang bagi kreativitas, kegiatan positif, inspirasi, serta karya generasi yang dapat membawa manfaat bagi lingkungan."
-  },
-  "Informasi & Edukasi": {
-    title: "Belajar dan bertumbuh bersama",
-    text: "Informasi yang benar dan pengetahuan yang bermanfaat membantu kita mengambil keputusan dengan lebih bijak. Bagian ini memuat wawasan, tips, dan bahan pembelajaran yang disampaikan dengan bahasa yang mudah dipahami."
-  },
-  "Kegiatan Masyarakat": {
-    title: "Mengabadikan semangat kebersamaan",
-    text: "Kegiatan masyarakat mencerminkan kepedulian dan kekuatan sebuah lingkungan. Di sini BARESAZ berbagi informasi tentang aktivitas sosial, kerja bakti, kegiatan warga, dan berbagai upaya bersama untuk kebaikan."
-  }
-};
 
 let allArticles = [];
 let currentCategory = "Semua";
@@ -606,9 +555,7 @@ document.querySelectorAll("[data-menu-category]").forEach(button=>{
   });
 });
 document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{
-  aboutSection.classList.add("open");
   closeMenu();
-  aboutSection.scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 function renderListing(){
@@ -630,16 +577,7 @@ function renderListing(){
     const panel = document.createElement("div");
     panel.className = "empty";
     if (term) {
-      panel.textContent = "Belum ada informasi yang cocok dengan pencarian “" + searchInput.value.trim() + "”. Coba kata kunci lain.";
-    } else {
-      const intro = categoryIntros[currentCategory] || categoryIntros["Kabar Masyarakat"];
-      const title = document.createElement("h3");
-      title.textContent = intro.title;
-      const paragraph = document.createElement("p");
-      paragraph.textContent = intro.text;
-      const note = document.createElement("p");
-      note.textContent = "Artikel dan informasi pada bagian ini akan ditambahkan oleh redaksi BARESAZ setelah melalui pemeriksaan.";
-      panel.append(title, paragraph, note);
+      panel.textContent = "Tidak ada hasil yang cocok.";
     }
     grid.appendChild(panel);
     statusText.textContent = term ? "Tidak ditemukan" : "Belum ada artikel";
