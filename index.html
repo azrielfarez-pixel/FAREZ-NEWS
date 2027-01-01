@@ -222,6 +222,17 @@
       .news-search-wrap input { font-size:14px; }
     }
 
+    .archive-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-5px 0 20px}
+    .archive-filter-label{font-size:13px;font-weight:700;color:#52657a}
+    .archive-filter,.archive-favorites{min-height:40px;border:1px solid #dce6f0;border-radius:9px;background:#fff;color:#174a7e;padding:8px 12px;font:inherit;font-size:13px}
+    .archive-favorites{cursor:pointer;font-weight:700}
+    .archive-favorites[aria-pressed="true"]{background:#174a7e;color:#fff;border-color:#174a7e}
+    .archive-count{margin-left:auto;color:#68788d;font-size:12px}
+    html[data-theme="dark"] .archive-filter,html[data-theme="dark"] .archive-favorites{background:#1b2836;border-color:#34475b;color:#d7eaff}
+    html[data-theme="dark"] .archive-favorites[aria-pressed="true"]{background:#2874ad;color:#fff}
+    html[data-theme="dark"] .archive-filter-label,html[data-theme="dark"] .archive-count{color:#a9b8c9}
+    @media(max-width:560px){.archive-tools{gap:8px}.archive-filter{flex:1;min-width:130px}.archive-count{width:100%;margin-left:0}}
+
     .back-top {
       position:fixed; right:20px; bottom:20px; z-index:30;
       width:48px; height:48px; border:0; border-radius:50%;
@@ -413,7 +424,13 @@
   </div>
   <div class="news-search-wrap">
     <span aria-hidden="true">⌕</span>
-    <input id="newsSearch" type="search" placeholder="Cari arsip BARESAZ..." aria-label="Cari arsip BARESAZ">
+    <input id="newsSearch" type="search" placeholder="Cari judul, isi, atau keterangan arsip..." aria-label="Cari arsip BARESAZ">
+  </div>
+  <div class="archive-tools" aria-label="Penyaring arsip">
+    <label class="archive-filter-label" for="yearFilter">Tahun arsip</label>
+    <select id="yearFilter" class="archive-filter"><option value="all">Semua tahun</option></select>
+    <button id="favoritesToggle" class="archive-favorites" type="button" aria-pressed="false">☆ Arsip Favorit Saya</button>
+    <span id="archiveCount" class="archive-count">Koleksi arsip</span>
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
 
@@ -534,7 +551,44 @@ backTopButton.addEventListener("click", () => {
 let allArticles = [];
 let currentCategory = "Semua";
 const searchInput = document.getElementById("newsSearch");
+const yearFilter = document.getElementById("yearFilter");
+const favoritesToggle = document.getElementById("favoritesToggle");
+const archiveCount = document.getElementById("archiveCount");
+let showFavoritesOnly = false;
+let favoriteIds = [];
+try { favoriteIds = JSON.parse(localStorage.getItem("baresaz-favorites") || "[]"); } catch { favoriteIds = []; }
+if (!Array.isArray(favoriteIds)) favoriteIds = [];
 searchInput.addEventListener("input", () => renderListing());
+yearFilter.addEventListener("change", () => renderListing());
+favoritesToggle.addEventListener("click", () => {
+  showFavoritesOnly = !showFavoritesOnly;
+  favoritesToggle.setAttribute("aria-pressed", String(showFavoritesOnly));
+  favoritesToggle.textContent = showFavoritesOnly ? "★ Menampilkan Favorit" : "☆ Arsip Favorit Saya";
+  renderListing();
+});
+function populateYearFilter() {
+  const years = [...new Set(allArticles.map(a => {
+    const date = a.createdAt?.toDate?.();
+    return date && !Number.isNaN(date.getTime()) ? String(date.getFullYear()) : "";
+  }).filter(Boolean))].sort((a,b) => Number(b)-Number(a));
+  yearFilter.replaceChildren();
+  const allOption = document.createElement("option");
+  allOption.value = "all"; allOption.textContent = "Semua tahun";
+  yearFilter.appendChild(allOption);
+  years.forEach(year => {
+    const option = document.createElement("option");
+    option.value = year; option.textContent = year;
+    yearFilter.appendChild(option);
+  });
+}
+function toggleFavorite(articleId) {
+  if (!articleId) return;
+  favoriteIds = favoriteIds.includes(articleId)
+    ? favoriteIds.filter(id => id !== articleId)
+    : [...favoriteIds, articleId];
+  try { localStorage.setItem("baresaz-favorites", JSON.stringify(favoriteIds)); } catch {}
+  renderListing();
+}
 
 function showCategory(category){
   currentCategory = category;
@@ -591,11 +645,16 @@ function renderListing(){
     ? allArticles
     : allArticles.filter(a => (a.category || "").trim().toLowerCase() === currentCategory.trim().toLowerCase());
   const selected = categoryArticles.filter(article => {
+    const articleDate = article.createdAt?.toDate?.();
+    const selectedYear = yearFilter.value;
+    if (selectedYear !== "all" && (!articleDate || String(articleDate.getFullYear()) !== selectedYear)) return false;
+    if (showFavoritesOnly && !favoriteIds.includes(article.id)) return false;
     if (!term) return true;
-    const searchable = [article.title, article.summary, article.content, article.category]
+    const searchable = [article.title, article.summary, article.content, article.category, article.location, article.source]
       .filter(Boolean).join(" ").toLocaleLowerCase("id");
     return searchable.includes(term);
   });
+  archiveCount.textContent = selected.length + " dari " + allArticles.length + " arsip";
   const heading = document.querySelector("#berita .section-heading h2");
   heading.textContent = currentCategory === "Semua" ? "Arsip Digital BARESAZ" : currentCategory;
 
@@ -726,6 +785,14 @@ function makeCard(article) {
   category.className = "category";
   category.textContent = article.category || "Arsip";
 
+  const favoriteButton = document.createElement("button");
+  favoriteButton.type = "button";
+  favoriteButton.className = "read-button";
+  favoriteButton.style.marginTop = "8px";
+  favoriteButton.textContent = favoriteIds.includes(article.id) ? "★ Hapus dari Favorit" : "☆ Simpan ke Favorit";
+  favoriteButton.setAttribute("aria-pressed", String(favoriteIds.includes(article.id)));
+  favoriteButton.addEventListener("click", () => toggleFavorite(article.id));
+
   if (article.featured === true) {
     const featured = document.createElement("span");
     featured.className = "featured-label";
@@ -749,7 +816,7 @@ function makeCard(article) {
   button.textContent = "Buka arsip →";
   button.addEventListener("click", () => openArticle(article));
 
-  body.append(category, title, summary, date, button);
+  body.append(category, title, summary, date, button, favoriteButton);
   card.appendChild(body);
   return card;
 }
@@ -774,6 +841,7 @@ async function loadArticles() {
         return dateB - dateA;
       });
     const articles = allArticles;
+    populateYearFilter();
 
     showCategory(currentCategory);
   } catch (error) {
