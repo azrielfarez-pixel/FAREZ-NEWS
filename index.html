@@ -493,6 +493,10 @@
     <div id="modalDate" class="modal-meta"></div>
     <div id="modalReadingTime" class="modal-meta"></div>
     <img id="modalImage" class="modal-image" alt="" hidden>
+    <div class="modal-actions" id="mediaActions" hidden>
+      <button id="shareMedia" class="modal-action" type="button">Bagikan URL Media</button>
+      <button id="copyMediaUrl" class="modal-action secondary" type="button">Salin URL Media</button>
+    </div>
     <p id="modalContent" class="modal-content"></p>
     <div class="modal-actions">
       <button id="shareArticle" class="modal-action" type="button">Bagikan Informasi</button>
@@ -721,6 +725,26 @@ async function shareActiveArticle(copyOnly = false) {
 document.getElementById("shareArticle").addEventListener("click", () => shareActiveArticle(false));
 document.getElementById("copyArticleLink").addEventListener("click", () => shareActiveArticle(true));
 
+async function shareMediaUrl(copyOnly = false) {
+  if (!activeArticle) return;
+  const mediaUrl = safeImageUrl(activeArticle.imageUrl || activeArticle.image);
+  if (!mediaUrl) return;
+  try {
+    if (!copyOnly && navigator.share) {
+      await navigator.share({ title: activeArticle.title || "Media BARESAZ", url: mediaUrl });
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(mediaUrl);
+      alert("URL media berhasil disalin.");
+    } else {
+      window.prompt("Salin URL media ini:", mediaUrl);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") alert("URL media belum dapat dibagikan.");
+  }
+}
+document.getElementById("shareMedia").addEventListener("click", () => shareMediaUrl(false));
+document.getElementById("copyMediaUrl").addEventListener("click", () => shareMediaUrl(true));
+
 function openArticle(article) {
   activeArticle = article;
   document.getElementById("modalCategory").textContent = article.category || "Arsip";
@@ -731,12 +755,15 @@ function openArticle(article) {
 
   const image = document.getElementById("modalImage");
   const imageUrl = safeImageUrl(article.imageUrl || article.image);
+  const mediaActions = document.getElementById("mediaActions");
   if (imageUrl) {
     image.src = imageUrl;
     image.hidden = false;
+    mediaActions.hidden = false;
   } else {
     image.removeAttribute("src");
     image.hidden = true;
+    mediaActions.hidden = true;
   }
 
   document.getElementById("articleModal").classList.add("open");
@@ -770,6 +797,9 @@ function makeCard(article) {
     image.src = imageUrl;
     image.alt = article.title || "Gambar berita";
     image.loading = "lazy";
+    image.style.cursor = "pointer";
+    image.title = "Tekan untuk melihat arsip dan opsi berbagi URL media";
+    image.addEventListener("click", () => openArticle(article));
     image.onerror = () => image.remove();
     card.appendChild(image);
   }
