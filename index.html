@@ -602,7 +602,7 @@ function renderListing(){
       panel.textContent = "Tidak ada arsip yang cocok.";
     }
     grid.appendChild(panel);
-    statusText.textContent = term ? "Tidak ditemukan" : "Belum ada tulisan";
+    statusText.textContent = term ? "Tidak ditemukan" : "Belum ada arsip";
     return;
   }
   selected.forEach(article => grid.appendChild(makeCard(article)));
@@ -770,7 +770,7 @@ async function loadArticles() {
 
     showCategory(currentCategory);
   } catch (error) {
-    console.error("Gagal memuat tulisan dari Firestore:", error);
+    console.error("Gagal memuat arsip dari Firestore:", error);
     grid.replaceChildren();
 
     const message = document.createElement("div");
