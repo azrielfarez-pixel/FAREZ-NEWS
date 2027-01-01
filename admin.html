@@ -1,415 +1,63 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BARESAZ — Admin Portal Arsip Digital</title>
-
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BARESAZ — Pengelola Portal Arsip Digital</title>
 <style>
-*{box-sizing:border-box}
-:root{--navy:#102b50;--blue:#1e5a91;--pale:#edf4fb;--ink:#18283b;--muted:#66778b;--line:#dce5ef}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:var(--ink);line-height:1.55}
-header{background:linear-gradient(120deg,#102b50,#1d5689);color:#fff;padding:25px 20px;box-shadow:0 4px 18px #102b5022}
-.header-inner{max-width:1050px;margin:auto;display:flex;align-items:center;gap:14px}
-.brand-mark{width:48px;height:48px;border:1px solid #ffffff66;border-radius:13px;display:grid;place-items:center;font-weight:800;font-size:20px;background:#ffffff18}
-header h1{font-size:21px;margin:0;letter-spacing:.5px}
-header p{margin:3px 0 0;color:#d9e8f7;font-size:13px}
-.container{max-width:1050px;margin:26px auto;padding:0 16px}
-.panel{background:#fff;padding:24px;border:1px solid var(--line);border-radius:16px;margin-bottom:19px;box-shadow:0 5px 20px #17385b0b}
-.panel h2{margin:0 0 8px;color:var(--navy);font-size:21px}
-.panel-intro{margin:0 0 18px;color:var(--muted);font-size:14px}
-.dashboard-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.welcome{display:flex;gap:14px;align-items:center}
-.welcome-icon{width:44px;height:44px;border-radius:12px;background:var(--pale);color:var(--blue);display:grid;place-items:center;font-size:21px}
-label{display:block;font-weight:700;font-size:14px;margin-top:13px;color:#263b53}
-input,textarea,select{display:block;width:100%;padding:13px 14px;margin:7px 0 13px;border:1px solid #cfd9e5;border-radius:9px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff}
-input:focus,textarea:focus,select:focus{outline:3px solid #d9eafa;border-color:#4785b8}
-textarea{min-height:125px;resize:vertical}
-button{padding:12px 18px;background:var(--blue);color:#fff;border:0;border-radius:9px;cursor:pointer;font-weight:700;font-size:14px;margin:4px 5px 4px 0}
-button:hover{filter:brightness(1.08)}
-button:disabled{opacity:.6;cursor:wait}
-.secondary{background:#e8eef5;color:#29435f}
-.danger{background:#a93642}
-[hidden]{display:none!important}
-.news-item{padding:17px 0;border-bottom:1px solid var(--line)}
-.news-item:last-child{border-bottom:0}
-.news-item h3{margin:0 0 5px;color:var(--navy)}
-.news-item p{margin:4px 0}
-.message{overflow-wrap:anywhere;color:#b42332;font-size:14px}
-.success{color:#168044}
-.small{color:var(--muted);font-size:13px}
-.hint{background:var(--pale);border-left:4px solid #4785b8;padding:12px 14px;border-radius:8px;color:#36516d;font-size:13px;margin:15px 0}
-.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-#newsList{margin-top:12px}
-.stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
-.stat-card{background:#edf4fb;border:1px solid #dce5ef;border-radius:12px;padding:15px}
-.stat-card strong{display:block;color:#102b50;font-size:25px}
-.stat-card span{font-size:12px;color:#66778b}
-.archive-search{margin:12px 0 8px}
-@media(max-width:520px){.stats-grid{grid-template-columns:1fr;gap:8px}.stat-card{padding:12px}}
-@media(max-width:600px){header{padding:19px 15px}.container{padding:0 11px;margin:17px auto}.panel{padding:18px;border-radius:13px}.panel h2{font-size:19px}.dashboard-top{align-items:flex-start}}
-</style>
-</head>
-
+*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#1b2b40;font-family:Arial,sans-serif;line-height:1.55}
+header{background:#102b50;color:#fff;padding:22px 18px}.head,.wrap{max-width:1050px;margin:auto}.head{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border:1px solid #ffffff66;border-radius:12px;display:grid;place-items:center;font-weight:bold;font-size:20px}h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#d5e5f5;font-size:12px;letter-spacing:.6px}
+.wrap{padding:24px 15px}.panel{background:white;border:1px solid #dce5ef;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #102b5009}h2{margin:0 0 6px;color:#102b50;font-size:21px}.intro,.muted{color:#68788d;font-size:13px}.intro{margin:0 0 17px}
+label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd7e4;border-radius:8px;font:inherit;background:white;color:#1b2b40}input[type=file]{padding:10px;background:#f8fafc}textarea{min-height:110px;resize:vertical}.hint{padding:12px;background:#edf4fb;border-left:4px solid #4785b8;border-radius:7px;color:#36516d;font-size:12px;margin:14px 0}
+button{border:0;border-radius:8px;padding:11px 16px;background:#1e5a91;color:#fff;font-weight:700;cursor:pointer;margin:4px 5px 4px 0}button:disabled{opacity:.55;cursor:wait}.secondary{background:#e8eef5;color:#29435f}.danger{background:#a93642}
+[hidden]{display:none!important}.msg{font-size:13px;color:#b42332;overflow-wrap:anywhere}.ok{color:#168044}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{padding:14px;border-radius:10px;background:#edf4fb}.stat strong{display:block;font-size:24px;color:#102b50}.stat span{font-size:12px;color:#68788d}
+.item{padding:15px 0;border-bottom:1px solid #e1e8f0}.item:last-child{border:0}.item h3{margin:0;color:#102b50}.item p{margin:4px 0;font-size:13px;color:#64758a}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
+@media(max-width:560px){.wrap{padding:15px 10px}.panel{padding:17px}.stats{grid-template-columns:1fr}.row>*{min-width:100%}}
+</style></head>
 <body>
-
-<header><div class="header-inner"><div class="brand-mark">BZ</div><div><h1>BARESAZ</h1><p>PORTAL ARSIP DIGITAL</p></div></div></header>
-
-<div class="container">
-
-  <section id="loadingBox" class="panel">
-    Memeriksa keamanan akses redaksi...
-  </section>
-
-  <section id="loginBox" class="panel" hidden>
-    <h2>Masuk Admin BARESAZ</h2>
-    <p class="panel-intro">Masuk menggunakan akun pengelola untuk menata, memperbarui, dan merawat koleksi arsip digital BARESAZ.</p>
-
-    <label>Email Admin</label>
-    <input id="email" type="email" placeholder="Masukkan email admin">
-
-    <label>Password</label>
-    <input id="password" type="password" placeholder="Masukkan password">
-
-    <button id="loginBtn">Masuk Admin BARESAZ</button>
-    <p id="loginMessage" class="message"></p>
-  </section>
-
-  <section id="dashboard" hidden>
-
-    <div class="panel"><div class="dashboard-top"><div class="welcome"><div class="welcome-icon">✎</div><div><h2>BARESAZ</h2><p class="panel-intro">Ruang pengelolaan dokumentasi, seni, budaya, dan karya digital BARESAZ.</p></div></div><div><p id="adminEmail" class="small"></p><button id="logoutBtn" class="secondary">Keluar</button></div></div></div>
-
-    <div class="panel">
-      <h2 id="formTitle">Tambah Arsip Digital</h2>
-      <p class="panel-intro">Tambahkan dokumentasi atau karya ke dalam koleksi Portal Arsip Digital BARESAZ.</p>
-
-      <label>Judul Arsip</label>
-      <input id="title" placeholder="Contoh: Warga Kampung Cilimus Gelar Kerja Bakti Bersama">
-
-      <label>Kategori</label>
-      <select id="category">
-        <option value="Dokumentasi">Dokumentasi</option>
-        <option value="Seni &amp; Budaya">Seni &amp; Budaya</option>
-      </select>
-
-      <label>Deskripsi Singkat Arsip</label>
-      <textarea id="summary" placeholder="Tuliskan inti informasi dalam beberapa kalimat."></textarea>
-
-      <label>URL Gambar / Sampul Arsip (opsional)</label>
-      <input id="imageUrl" type="url"
-        placeholder="https://alamat-gambar.jpg">
-
-      <label style="display:flex;align-items:center;gap:9px;margin:14px 0;color:#263b53"><input id="featured" type="checkbox" style="width:auto;margin:0"> Tampilkan sebagai Arsip Unggulan</label>
-      <p class="small">Arsip unggulan akan ditampilkan lebih menonjol pada halaman utama.</p>
-
-      <label>Deskripsi / Keterangan Arsip</label>
-      <textarea id="content" placeholder="Tuliskan keterangan lengkap tentang dokumentasi atau karya, termasuk asal, waktu, tempat, dan konteks bila tersedia."></textarea>
-
-      <div class="hint">Panduan pengarsipan: gunakan judul yang jelas, cantumkan keterangan seperlunya, hormati privasi, dan pastikan materi layak untuk dipublikasikan.</div>
-      <div class="form-actions"><button id="saveBtn">Simpan Arsip</button>
-      <button id="cancelBtn" class="secondary" hidden>Batalkan Edit</button></div>
-
-      <p id="formMessage" class="message"></p>
-    </div>
-
-    <div class="panel">
-      <h2>Koleksi Arsip Digital</h2>
-      <p class="panel-intro">Kelola koleksi dokumentasi dan karya yang tersimpan di Portal Arsip Digital BARESAZ.</p>
-      <div class="stats-grid" aria-live="polite">
-        <div class="stat-card"><strong id="totalCount">0</strong><span>Total arsip</span></div>
-        <div class="stat-card"><strong id="publishedCount">0</strong><span>Arsip tersimpan</span></div>
-        <div class="stat-card"><strong id="draftCount">0</strong><span>Koleksi lainnya</span></div>
-      </div>
-      <button id="refreshBtn" class="secondary">Muat Ulang Arsip</button>
-      <input id="archiveSearch" class="archive-search" type="search" placeholder="Cari judul atau kategori koleksi..." aria-label="Cari arsip publikasi">
-      <div id="archiveSummary" class="small">Menyiapkan arsip...</div>
-      <div id="newsList">Memuat arsip...</div>
-    </div>
-
-  </section>
-
+<header><div class="head"><div class="mark">BZ</div><div><h1>BARESAZ</h1><p>PENGELOLA PORTAL ARSIP DIGITAL</p></div></div></header>
+<main class="wrap">
+<section id="loading" class="panel">Memeriksa akses pengelola...</section>
+<section id="login" class="panel" hidden><h2>Masuk Pengelola</h2><p class="intro">Masuk untuk mengelola koleksi arsip digital BARESAZ.</p>
+<label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Email pengelola">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<button id="loginBtn">Masuk</button><p id="loginMsg" class="msg"></p></section>
+<section id="dashboard" hidden>
+<div class="panel"><div class="row" style="align-items:center"><div><h2>Dashboard Arsip Digital</h2><p class="intro">Kelola dokumentasi, seni, budaya, dan berkas digital dalam satu tempat.</p><span id="who" class="muted"></span></div><div style="text-align:right"><button id="logout" class="secondary">Keluar</button></div></div></div>
+<div class="panel">
+<h2 id="formHeading">Tambah Koleksi Arsip</h2><p class="intro">Isi informasi arsip, lalu unggah berkas pendukung jika tersedia.</p>
+<label>Nama / Judul Arsip</label><input id="title" placeholder="Contoh: Dokumentasi Kegiatan Kerja Bakti">
+<div class="row"><div><label>Kategori</label><select id="category"><option>Dokumentasi</option><option>Seni &amp; Budaya</option><option>Foto</option><option>Video</option><option>Dokumen</option><option>Lainnya</option></select></div><div><label>Tahun Arsip</label><input id="year" type="number" min="1900" max="2100" placeholder="2027"></div></div>
+<label>Ringkasan</label><textarea id="summary" placeholder="Ringkasan singkat tentang arsip ini"></textarea>
+<label>Keterangan Lengkap</label><textarea id="content" placeholder="Asal arsip, waktu, tempat, pencipta, konteks, atau keterangan lainnya"></textarea>
+<label>Unggah Berkas Arsip</label><input id="archiveFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.mp4,.mov,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt">
+<p class="muted">Format: PDF, foto, video, Word, Excel, PowerPoint, atau TXT. Maksimal 20 MB per berkas.</p>
+<label>Gambar Sampul (opsional)</label><input id="coverFile" type="file" accept="image/jpeg,image/png,image/webp">
+<div class="hint">Gunakan berkas yang memang boleh dipublikasikan. Jangan unggah data pribadi atau dokumen rahasia. Berkas yang disimpan akan dapat dibuka oleh pengunjung portal.</div>
+<button id="saveBtn">Simpan Arsip</button><button id="cancelBtn" class="secondary" hidden>Batalkan Edit</button><p id="formMsg" class="msg"></p><p id="uploadProgress" class="muted"></p>
 </div>
-
+<div class="panel"><h2>Koleksi Arsip</h2><div class="stats"><div class="stat"><strong id="total">0</strong><span>Total koleksi</span></div><div class="stat"><strong id="docs">0</strong><span>Dengan berkas</span></div><div class="stat"><strong id="photos">0</strong><span>Dengan sampul</span></div></div>
+<input id="search" type="search" placeholder="Cari judul, kategori, atau tahun..."><div id="list" class="muted">Memuat koleksi...</div></div>
+</section></main>
 <script type="module">
-
-import { initializeApp } from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
-import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  doc,
-  updateDoc,
-  deleteDoc,
-  query,
-  orderBy,
-  serverTimestamp
-} from
-"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-
-// KONFIGURASI FIREBASE
-const firebaseConfig = {
-  apiKey: "AIzaSyBGV-avaZprqTlJMtiYdaw2WTCQ39L4TcQ",
-  authDomain: "farez-news-9ce3e.firebaseapp.com",
-  projectId: "farez-news-9ce3e",
-  storageBucket: "farez-news-9ce3e.firebasestorage.app",
-  messagingSenderId: "718451512185",
-  appId: "1:718451512185:web:b02c927be9670bbc1955a8",
-  measurementId: "G-WCY8MJ7MXM"
-};
-
-const ADMIN_UID = "zYXOvEsItBhnOYDX2axlJgjMjVw2";
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const $ = id => document.getElementById(id);
-
-let editingId = null;
-let busy = false;
-
-function showMessage(id, message, success = false) {
-  $(id).textContent = message;
-  $(id).className = success ? "message success" : "message";
-}
-
-function showLogin() {
-  $("loadingBox").hidden = true;
-  $("dashboard").hidden = true;
-  $("loginBox").hidden = false;
-}
-
-function showDashboard(user) {
-  $("loadingBox").hidden = true;
-  $("loginBox").hidden = true;
-  $("dashboard").hidden = false;
-  $("adminEmail").textContent = "Login sebagai: " + user.email;
-}
-
-$("loginBtn").onclick = async () => {
-  if (busy) return;
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-
-  if (!email || !password) {
-    showMessage("loginMessage", "Email dan password wajib diisi.");
-    return;
-  }
-
-  busy = true;
-  $("loginBtn").disabled = true;
-  $("loginBtn").textContent = "Memeriksa...";
-
-  try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-
-    if (result.user.uid !== ADMIN_UID) {
-      await signOut(auth);
-      showMessage("loginMessage", "Akun ini bukan admin.");
-    }
-  } catch (error) {
-    showMessage(
-      "loginMessage",
-      "Login gagal: " + error.code + " - " + error.message
-    );
-  } finally {
-    busy = false;
-    $("loginBtn").disabled = false;
-    $("loginBtn").textContent = "Masuk Dashboard";
-  }
-};
-
-onAuthStateChanged(auth, async user => {
-  if (user && user.uid === ADMIN_UID) {
-    showDashboard(user);
-    await loadNews();
-  } else {
-    if (user) {
-      await signOut(auth);
-    }
-    showLogin();
-  }
-});
-
-$("logoutBtn").onclick = async () => {
-  await signOut(auth);
-  $("password").value = "";
-};
-
-$("saveBtn").onclick = async () => {
-  const user = auth.currentUser;
-
-  if (!user || user.uid !== ADMIN_UID) {
-    showMessage("formMessage", "Akses ditolak.");
-    return;
-  }
-
-  const title = $("title").value.trim();
-  const category = $("category").value;
-  const summaryInput = $("summary").value.trim();
-  const imageUrl = $("imageUrl").value.trim();
-  const content = $("content").value.trim();
-
-  if (!title || !content) {
-    showMessage("formMessage", "Judul dan isi arsip wajib diisi.");
-    return;
-  }
-
-  const summary = summaryInput || content.slice(0, 180);
-
-  $("saveBtn").disabled = true;
-
-  try {
-    const data = {
-      title,
-      category,
-      summary,
-      imageUrl,
-      content,
-      featured: $("featured").checked,
-      status: "published",
-      updatedAt: serverTimestamp()
-    };
-
-    if (editingId) {
-      await updateDoc(doc(db, "articles", editingId), data);
-      showMessage("formMessage", "Arsip berhasil diperbarui.", true);
-    } else {
-      await addDoc(collection(db, "articles"), {
-        ...data,
-        createdAt: serverTimestamp()
-      });
-      showMessage("formMessage", "Arsip berhasil dipublikasikan.", true);
-    }
-
-    resetForm();
-    await loadNews();
-
-  } catch (error) {
-    showMessage("formMessage", "Gagal menyimpan: " + error.message);
-  } finally {
-    $("saveBtn").disabled = false;
-  }
-};
-
-let archiveItems = [];
-$("archiveSearch").addEventListener("input", renderArchive);
-function renderArchive() {
-  const list = $("newsList");
-  const term = $("archiveSearch").value.trim().toLocaleLowerCase("id");
-  const filtered = archiveItems.filter(({news}) =>
-    [news.title, news.category, news.summary].filter(Boolean).join(" ").toLocaleLowerCase("id").includes(term)
-  );
-  $("archiveSummary").textContent = filtered.length + " dari " + archiveItems.length + " informasi ditampilkan.";
-  list.replaceChildren();
-  if (!filtered.length) {
-    list.textContent = archiveItems.length ? "Tidak ada arsip yang cocok dengan pencarian." : "Belum ada arsip.";
-    return;
-  }
-  filtered.forEach(({id, news}) => {
-    const div = document.createElement("div");
-    div.className = "news-item";
-    const heading = document.createElement("h3");
-    heading.textContent = news.title || "Tanpa judul";
-    const category = document.createElement("p");
-    category.textContent = "Kategori: " + (news.category || "-");
-    const state = document.createElement("p");
-    state.className = "small";
-    state.textContent = "Status: " + (news.status || "draft") + (news.featured === true ? " · ★ Pilihan Redaksi" : "");
-    const edit = document.createElement("button");
-    edit.textContent = "Edit";
-    edit.onclick = () => editNews(id, news);
-    const remove = document.createElement("button");
-    remove.textContent = "Hapus";
-    remove.className = "danger";
-    remove.onclick = () => removeNews(id);
-    div.append(heading, category, state, edit, remove);
-    list.appendChild(div);
-  });
-}
-
-async function loadNews() {
-  const list = $("newsList");
-  list.textContent = "Memuat arsip...";
-
-  try {
-    const q = query(
-      collection(db, "articles"),
-      orderBy("createdAt", "desc")
-    );
-
-    const snapshot = await getDocs(q);
-    archiveItems = snapshot.docs.map(item => ({id:item.id, news:item.data()}));
-    const published = archiveItems.filter(item => item.news.status === "published").length;
-    $("totalCount").textContent = archiveItems.length;
-    $("publishedCount").textContent = published;
-    $("draftCount").textContent = archiveItems.length - published;
-    renderArchive();
-
-  } catch (error) {
-    list.textContent = "Gagal memuat arsip: " + error.message;
-  }
-}
-
-function editNews(id, news) {
-  editingId = id;
-
-  $("title").value = news.title || "";
-  $("category").value = news.category || "Kabar Masyarakat";
-  $("summary").value = news.summary || "";
-  $("imageUrl").value = news.imageUrl || news.image || "";
-  $("content").value = news.content || "";
-  $("featured").checked = news.featured === true;
-
-  $("formTitle").textContent = "Edit Arsip";
-  $("saveBtn").textContent = "Simpan Perubahan";
-  $("cancelBtn").hidden = false;
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-async function removeNews(id) {
-  if (!confirm("Yakin ingin menghapus arsip ini?")) return;
-
-  try {
-    await deleteDoc(doc(db, "articles", id));
-    await loadNews();
-    showMessage("formMessage", "Arsip berhasil dihapus.", true);
-  } catch (error) {
-    showMessage("formMessage", "Gagal menghapus: " + error.message);
-  }
-}
-
-function resetForm() {
-  editingId = null;
-
-  $("title").value = "";
-  $("summary").value = "";
-  $("imageUrl").value = "";
-  $("content").value = "";
-  $("featured").checked = false;
-
-  $("formTitle").textContent = "Tulis Informasi Baru";
-  $("saveBtn").textContent = "Terbitkan Informasi";
-  $("cancelBtn").hidden = true;
-}
-
-$("cancelBtn").onclick = resetForm;
-$("refreshBtn").onclick = loadNews;
-
-</script>
-</body>
-</html>
+import{initializeApp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import{getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import{getFirestore,collection,addDoc,getDocs,doc,updateDoc,deleteDoc,query,orderBy,serverTimestamp}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import{getStorage,ref,uploadBytes,getDownloadURL,deleteObject}from"https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
+const config={apiKey:"AIzaSyBGV-avaZprqTlJMtiYdaw2WTCQ39L4TcQ",authDomain:"farez-news-9ce3e.firebaseapp.com",projectId:"farez-news-9ce3e",storageBucket:"farez-news-9ce3e.firebasestorage.app",messagingSenderId:"718451512185",appId:"1:718451512185:web:b02c927be9670bbc1955a8"};
+const app=initializeApp(config),auth=getAuth(app),db=getFirestore(app),storage=getStorage(app);
+const $=id=>document.getElementById(id),ADMIN_UID="zYXOvEsItBhnOYDX2axlJgjMjVw2";
+let editing=null,items=[],busy=false;
+function message(id,s,ok=false){$(id).textContent=s;$(id).className=ok?"msg ok":"msg"}
+function reset(){editing=null;["title","summary","content","year"].forEach(id=>$(id).value="");$("category").value="Dokumentasi";$("archiveFile").value="";$("coverFile").value="";$("formHeading").textContent="Tambah Koleksi Arsip";$("saveBtn").textContent="Simpan Arsip";$("cancelBtn").hidden=true;$("uploadProgress").textContent=""}
+function showDashboard(user){$("loading").hidden=true;$("login").hidden=true;$("dashboard").hidden=false;$("who").textContent="Akun: "+user.email}
+onAuthStateChanged(auth,async user=>{if(user&&user.uid===ADMIN_UID){showDashboard(user);await load()}else{if(user)await signOut(auth);$("loading").hidden=true;$("login").hidden=false;$("dashboard").hidden=true}});
+$("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);message("loginMsg","")}catch(e){message("loginMsg","Tidak dapat masuk: "+e.message)}};
+$("logout").onclick=()=>signOut(auth);
+async function upload(file,folder){if(!file)return null;if(file.size>20*1024*1024)throw Error("Ukuran berkas melebihi 20 MB.");const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");const path=folder+"/"+Date.now()+"_"+safe;const task=ref(storage,path);await uploadBytes(task,file,{contentType:file.type||"application/octet-stream"});return{url:await getDownloadURL(task),name:file.name,path,type:file.type||""}}
+$("saveBtn").onclick=async()=>{if(busy)return;const user=auth.currentUser;if(!user||user.uid!==ADMIN_UID)return message("formMsg","Akses ditolak.");const title=$("title").value.trim(),content=$("content").value.trim();if(!title)return message("formMsg","Nama arsip wajib diisi.");busy=true;$("saveBtn").disabled=true;try{let old=editing||{};const file=await upload($("archiveFile").files[0],"archives");$("uploadProgress").textContent=file?"Berkas arsip berhasil diunggah.":"";const cover=await upload($("coverFile").files[0],"covers");const data={title,category:$("category").value,year:Number($("year").value)||null,summary:$("summary").value.trim(),content, fileURL:file?.url||old.fileURL||"",fileName:file?.name||old.fileName||"",filePath:file?.path||old.filePath||"",fileType:file?.type||old.fileType||"",imageUrl:cover?.url||old.imageUrl||old.image||"",coverPath:cover?.path||old.coverPath||"",status:"published",updatedAt:serverTimestamp()};if(editing)await updateDoc(doc(db,"articles",editing.id),data);else await addDoc(collection(db,"articles"),{...data,createdAt:serverTimestamp()});message("formMsg",editing?"Arsip diperbarui.":"Arsip berhasil disimpan.",true);reset();await load()}catch(e){message("formMsg","Gagal menyimpan: "+e.message)}finally{busy=false;$("saveBtn").disabled=false}};
+async function load(){ $("list").textContent="Memuat koleksi...";try{const snap=await getDocs(query(collection(db,"articles"),orderBy("createdAt","desc")));items=snap.docs.map(d=>({id:d.id,...d.data()}));$("total").textContent=items.length;$("docs").textContent=items.filter(x=>x.fileURL).length;$("photos").textContent=items.filter(x=>x.imageUrl||x.image).length;render()}catch(e){$("list").textContent="Gagal memuat: "+e.message}}
+function render(){const term=$("search").value.trim().toLocaleLowerCase("id"),filtered=items.filter(x=>[x.title,x.category,x.year,x.summary].join(" ").toLocaleLowerCase("id").includes(term));$("list").replaceChildren();if(!filtered.length){$("list").textContent="Belum ada koleksi yang sesuai.";return}for(const x of filtered){const box=document.createElement("div");box.className="item";const h=document.createElement("h3");h.textContent=x.title||"Tanpa judul";const p=document.createElement("p");p.textContent=(x.category||"Arsip")+(x.year?" • "+x.year:"")+(x.fileName?" • Berkas: "+x.fileName:"");box.append(h,p);if(x.fileURL){const a=document.createElement("a");a.href=x.fileURL;a.target="_blank";a.rel="noopener";a.textContent="Buka berkas";box.append(a)}const edit=document.createElement("button");edit.textContent="Edit";edit.onclick=()=>editItem(x);const del=document.createElement("button");del.textContent="Hapus";del.className="danger";del.onclick=()=>remove(x);box.append(edit,del);$("list").append(box)}}
+function editItem(x){editing=x;$("title").value=x.title||"";$("category").value=x.category||"Dokumentasi";$("year").value=x.year||"";$("summary").value=x.summary||"";$("content").value=x.content||"";$("formHeading").textContent="Ubah Data Arsip";$("saveBtn").textContent="Simpan Perubahan";$("cancelBtn").hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
+async function remove(x){if(!confirm("Hapus koleksi arsip ini?"))return;try{await deleteDoc(doc(db,"articles",x.id));for(const path of [x.filePath,x.coverPath])if(path){try{await deleteObject(ref(storage,path))}catch(e){console.warn(e)}}await load()}catch(e){alert("Gagal menghapus: "+e.message)}}
+$("search").addEventListener("input",render);$("cancelBtn").onclick=reset;
+</script></body></html>
