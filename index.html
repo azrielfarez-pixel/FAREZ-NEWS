@@ -494,10 +494,6 @@
     <div id="modalReadingTime" class="modal-meta"></div>
     <img id="modalImage" class="modal-image" alt="" hidden>
     <p id="modalContent" class="modal-content"></p>
-    <div class="modal-actions">
-      <button id="shareArticle" class="modal-action" type="button">Bagikan Informasi</button>
-      <button id="copyArticleLink" class="modal-action secondary" type="button">Salin Alamat</button>
-    </div>
   </article>
 </div>
 
@@ -698,29 +694,6 @@ function articleShareUrl(article) {
   url.hash = "berita-" + (article.id || "");
   return url.href;
 }
-async function shareActiveArticle(copyOnly = false) {
-  if (!activeArticle) return;
-  const shareData = {
-    title: activeArticle.title || "Arsip BARESAZ",
-    text: activeArticle.summary || "Arsip dari BARESAZ",
-    url: articleShareUrl(activeArticle)
-  };
-  try {
-    if (!copyOnly && navigator.share) {
-      await navigator.share(shareData);
-    } else if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(shareData.url);
-      alert("Alamat informasi berhasil disalin.");
-    } else {
-      window.prompt("Salin alamat informasi ini:", shareData.url);
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") alert("Belum dapat membagikan informasi ini.");
-  }
-}
-document.getElementById("shareArticle").addEventListener("click", () => shareActiveArticle(false));
-document.getElementById("copyArticleLink").addEventListener("click", () => shareActiveArticle(true));
-
 function openArticle(article) {
   activeArticle = article;
   document.getElementById("modalCategory").textContent = article.category || "Arsip";
