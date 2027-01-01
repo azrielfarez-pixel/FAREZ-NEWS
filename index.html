@@ -415,7 +415,31 @@
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
 
-
+  <section class="about-section" id="tentang" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">Tentang Kami</h2>
+    <p>BARESAZ adalah ruang berbagi cerita, gagasan, dokumentasi, serta karya. Kami hadir untuk menghubungkan kreativitas dan kebersamaan melalui media digital.</p>
+    <div class="editorial-team">
+      <h2>Pengelola BARESAZ</h2>
+      <div class="editorial-list">
+        <div class="editorial-person">
+          <strong>Dede Suanda</strong>
+          <span>Penanggung Jawab</span>
+        </div>
+        <div class="editorial-person">
+          <strong>E.Risnawati</strong>
+          <span>Pembina</span>
+        </div>
+        <div class="editorial-person">
+          <strong>M.Azriel Alfahrezi</strong>
+          <span>Operasional Admin &amp; Konten</span>
+        </div>
+        <div class="editorial-person">
+          <strong>M.Askar Ash Shiddiq</strong>
+          <span>Operasional Admin &amp; Konten</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
 
@@ -550,7 +574,10 @@ document.querySelectorAll("[data-menu-category]").forEach(button=>{
   });
 });
 document.querySelector("[data-menu-redaksi]").addEventListener("click",()=>{
+  showCategory("Semua");
+  aboutSection.classList.add("open");
   closeMenu();
+  aboutSection.scrollIntoView({behavior:"smooth",block:"start"});
 });
 
 function renderListing(){
