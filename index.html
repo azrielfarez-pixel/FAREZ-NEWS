@@ -493,10 +493,6 @@
     <div id="modalDate" class="modal-meta"></div>
     <div id="modalReadingTime" class="modal-meta"></div>
     <img id="modalImage" class="modal-image" alt="" hidden>
-    <div class="modal-actions" id="mediaActions" hidden>
-      <button id="shareMedia" class="modal-action" type="button">Bagikan URL Media</button>
-      <button id="copyMediaUrl" class="modal-action secondary" type="button">Salin URL Media</button>
-    </div>
     <p id="modalContent" class="modal-content"></p>
     <div class="modal-actions">
       <button id="shareArticle" class="modal-action" type="button">Bagikan Informasi</button>
@@ -725,26 +721,6 @@ async function shareActiveArticle(copyOnly = false) {
 document.getElementById("shareArticle").addEventListener("click", () => shareActiveArticle(false));
 document.getElementById("copyArticleLink").addEventListener("click", () => shareActiveArticle(true));
 
-async function shareMediaUrl(copyOnly = false) {
-  if (!activeArticle) return;
-  const mediaUrl = safeImageUrl(activeArticle.imageUrl || activeArticle.image);
-  if (!mediaUrl) return;
-  try {
-    if (!copyOnly && navigator.share) {
-      await navigator.share({ title: activeArticle.title || "Media BARESAZ", url: mediaUrl });
-    } else if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(mediaUrl);
-      alert("URL media berhasil disalin.");
-    } else {
-      window.prompt("Salin URL media ini:", mediaUrl);
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") alert("URL media belum dapat dibagikan.");
-  }
-}
-document.getElementById("shareMedia").addEventListener("click", () => shareMediaUrl(false));
-document.getElementById("copyMediaUrl").addEventListener("click", () => shareMediaUrl(true));
-
 function openArticle(article) {
   activeArticle = article;
   document.getElementById("modalCategory").textContent = article.category || "Arsip";
@@ -755,15 +731,12 @@ function openArticle(article) {
 
   const image = document.getElementById("modalImage");
   const imageUrl = safeImageUrl(article.imageUrl || article.image);
-  const mediaActions = document.getElementById("mediaActions");
   if (imageUrl) {
     image.src = imageUrl;
     image.hidden = false;
-    mediaActions.hidden = false;
   } else {
     image.removeAttribute("src");
     image.hidden = true;
-    mediaActions.hidden = true;
   }
 
   document.getElementById("articleModal").classList.add("open");
@@ -786,6 +759,71 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeArticle();
 });
 
+// Menu konteks gambar: klik kanan di komputer atau tekan-tahan di HP.
+let selectedMediaUrl = "";
+let longPressTimer = null;
+let longPressStart = null;
+let suppressImageClick = false;
+
+const imageContextMenu = document.createElement("div");
+imageContextMenu.id = "imageContextMenu";
+imageContextMenu.setAttribute("role", "menu");
+imageContextMenu.innerHTML = `
+  <button type="button" role="menuitem" data-media-action="copy">Salin URL gambar</button>
+  <button type="button" role="menuitem" data-media-action="share">Bagikan gambar</button>
+`;
+Object.assign(imageContextMenu.style, {
+  position: "fixed", zIndex: "1000", display: "none", minWidth: "190px",
+  padding: "6px", background: "#fff", border: "1px solid #dce6f0",
+  borderRadius: "10px", boxShadow: "0 8px 28px #0003"
+});
+imageContextMenu.querySelectorAll("button").forEach(button => {
+  Object.assign(button.style, {
+    display: "block", width: "100%", padding: "11px 13px", border: "0",
+    borderRadius: "7px", background: "transparent", color: "#182538",
+    textAlign: "left", font: "600 14px Arial", cursor: "pointer"
+  });
+  button.addEventListener("pointerenter", () => button.style.background = "#edf4fb");
+  button.addEventListener("pointerleave", () => button.style.background = "transparent");
+});
+document.body.appendChild(imageContextMenu);
+
+function hideImageContextMenu() {
+  imageContextMenu.style.display = "none";
+  selectedMediaUrl = "";
+}
+function showImageContextMenu(url, x, y) {
+  selectedMediaUrl = url;
+  imageContextMenu.style.display = "block";
+  const width = imageContextMenu.offsetWidth;
+  const height = imageContextMenu.offsetHeight;
+  imageContextMenu.style.left = Math.max(8, Math.min(x, window.innerWidth - width - 8)) + "px";
+  imageContextMenu.style.top = Math.max(8, Math.min(y, window.innerHeight - height - 8)) + "px";
+}
+imageContextMenu.addEventListener("click", async event => {
+  const action = event.target.closest("[data-media-action]")?.dataset.mediaAction;
+  const url = selectedMediaUrl;
+  if (!action || !url) return;
+  hideImageContextMenu();
+  try {
+    if (action === "share" && navigator.share) {
+      await navigator.share({ title: "Media BARESAZ", url });
+    } else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+      alert("URL gambar berhasil disalin.");
+    } else {
+      window.prompt("Salin URL gambar ini:", url);
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") alert("URL gambar belum dapat diproses.");
+  }
+});
+document.addEventListener("pointerdown", event => {
+  if (!imageContextMenu.contains(event.target)) hideImageContextMenu();
+});
+window.addEventListener("scroll", hideImageContextMenu, { passive: true });
+window.addEventListener("resize", hideImageContextMenu);
+
 function makeCard(article) {
   const card = document.createElement("article");
   card.className = "news-card";
@@ -798,8 +836,40 @@ function makeCard(article) {
     image.alt = article.title || "Gambar berita";
     image.loading = "lazy";
     image.style.cursor = "pointer";
-    image.title = "Tekan untuk melihat arsip dan opsi berbagi URL media";
-    image.addEventListener("click", () => openArticle(article));
+    image.title = "Tekan-tahan untuk opsi gambar";
+    image.addEventListener("click", () => {
+      if (suppressImageClick) { suppressImageClick = false; return; }
+      openArticle(article);
+    });
+    image.addEventListener("contextmenu", event => {
+      event.preventDefault();
+      showImageContextMenu(imageUrl, event.clientX, event.clientY);
+    });
+    image.addEventListener("touchstart", event => {
+      if (!event.touches.length) return;
+      const touch = event.touches[0];
+      longPressStart = { x: touch.clientX, y: touch.clientY };
+      clearTimeout(longPressTimer);
+      longPressTimer = setTimeout(() => {
+        suppressImageClick = true;
+        showImageContextMenu(imageUrl, touch.clientX, touch.clientY);
+      }, 550);
+    }, { passive: true });
+    image.addEventListener("touchmove", event => {
+      if (!longPressStart || !event.touches.length) return;
+      const touch = event.touches[0];
+      if (Math.hypot(touch.clientX - longPressStart.x, touch.clientY - longPressStart.y) > 12) {
+        clearTimeout(longPressTimer);
+      }
+    }, { passive: true });
+    image.addEventListener("touchend", () => {
+      clearTimeout(longPressTimer);
+      longPressStart = null;
+    }, { passive: true });
+    image.addEventListener("touchcancel", () => {
+      clearTimeout(longPressTimer);
+      longPressStart = null;
+    }, { passive: true });
     image.onerror = () => image.remove();
     card.appendChild(image);
   }
