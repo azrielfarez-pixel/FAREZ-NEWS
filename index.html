@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="BARESAZ — Balai Aspirasi Ruang Erat Silaturahmi Adaptif Zaman.">
   <meta name="theme-color" content="#102b50">
-  <title>BARESAZ — Blog Cerita, Gagasan & Karya</title>
+  <title>BARESAZ — Portal Arsip Digital</title>
   <style>
     :root {
       --navy: #102b50;
@@ -395,29 +395,29 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <small>BLOG BARESAZ</small>
-    <h2>Cerita, gagasan, dan karya dalam satu ruang.</h2>
-    <p>Ruang untuk berbagi cerita, pengalaman, pemikiran, dokumentasi, serta karya yang bermakna bagi masyarakat.</p>
+    <small>PORTAL ARSIP DIGITAL BARESAZ</small>
+    <h2>Merawat dokumentasi, menyimpan cerita, mengabadikan karya.</h2>
+    <p>Portal untuk menghimpun, menyimpan, mengelola, dan menyajikan dokumentasi, catatan, seni, budaya, serta karya dalam bentuk digital.</p>
   </div>
 </section>
 
 <main class="container" id="berita">
   <div class="section-heading">
     <div>
-      <h2>Tulisan BARESAZ</h2>
-      <p>Cerita, gagasan, dokumentasi, dan karya terbaru dari BARESAZ.</p>
+      <h2>Arsip Digital BARESAZ</h2>
+      <p>Jelajahi koleksi arsip, dokumentasi, catatan, dan karya yang dihimpun BARESAZ.</p>
     </div>
-    <span id="newsStatus" class="status">Memuat tulisan...</span>
+    <span id="newsStatus" class="status">Memuat arsip...</span>
   </div>
   <div class="news-search-wrap">
     <span aria-hidden="true">⌕</span>
-    <input id="newsSearch" type="search" placeholder="Cari tulisan BARESAZ..." aria-label="Cari tulisan BARESAZ">
+    <input id="newsSearch" type="search" placeholder="Cari arsip BARESAZ..." aria-label="Cari arsip BARESAZ">
   </div>
   <div id="newsGrid" class="news-grid" aria-live="polite"></div>
 
   <section class="about-section" id="tentang" aria-labelledby="aboutTitle">
     <h2 id="aboutTitle">Tentang Kami</h2>
-    <p>BARESAZ adalah ruang berbagi cerita, gagasan, dokumentasi, serta karya. Kami hadir untuk menghubungkan kreativitas dan kebersamaan melalui media digital.</p>
+    <p>BARESAZ adalah portal arsip digital untuk menghimpun, merawat, dan menyajikan dokumentasi, catatan, seni, budaya, serta karya sebagai bagian dari rekam jejak bersama.</p>
     <div class="editorial-team">
       <h2>Pengelola BARESAZ</h2>
       <div class="editorial-list">
@@ -593,20 +593,20 @@ function renderListing(){
     return searchable.includes(term);
   });
   const heading = document.querySelector("#berita .section-heading h2");
-  heading.textContent = currentCategory === "Semua" ? "Tulisan BARESAZ" : currentCategory;
+  heading.textContent = currentCategory === "Semua" ? "Arsip Digital BARESAZ" : currentCategory;
 
   if (!selected.length) {
     const panel = document.createElement("div");
     panel.className = "empty";
     if (term) {
-      panel.textContent = "Tidak ada tulisan yang cocok.";
+      panel.textContent = "Tidak ada arsip yang cocok.";
     }
     grid.appendChild(panel);
     statusText.textContent = term ? "Tidak ditemukan" : "Belum ada tulisan";
     return;
   }
   selected.forEach(article => grid.appendChild(makeCard(article)));
-  statusText.textContent = selected.length + " tulisan" + (term ? " ditemukan" : "");
+  statusText.textContent = selected.length + " arsip" + (term ? " ditemukan" : "");
 }
 
 function safeImageUrl(value) {
@@ -639,8 +639,8 @@ function articleShareUrl(article) {
 async function shareActiveArticle(copyOnly = false) {
   if (!activeArticle) return;
   const shareData = {
-    title: activeArticle.title || "Tulisan BARESAZ",
-    text: activeArticle.summary || "Tulisan dari BARESAZ",
+    title: activeArticle.title || "Arsip BARESAZ",
+    text: activeArticle.summary || "Arsip dari BARESAZ",
     url: articleShareUrl(activeArticle)
   };
   try {
@@ -661,7 +661,7 @@ document.getElementById("copyArticleLink").addEventListener("click", () => share
 
 function openArticle(article) {
   activeArticle = article;
-  document.getElementById("modalCategory").textContent = article.category || "Tulisan";
+  document.getElementById("modalCategory").textContent = article.category || "Arsip";
   document.getElementById("modalTitle").textContent = article.title || "Tanpa judul";
   document.getElementById("modalDate").textContent = formatDate(article.createdAt);
   document.getElementById("modalReadingTime").textContent = "Perkiraan waktu baca: " + readingTime(article.content || article.summary) + " menit";
@@ -717,12 +717,12 @@ function makeCard(article) {
 
   const category = document.createElement("span");
   category.className = "category";
-  category.textContent = article.category || "Tulisan";
+  category.textContent = article.category || "Arsip";
 
   if (article.featured === true) {
     const featured = document.createElement("span");
     featured.className = "featured-label";
-    featured.textContent = "★ Tulisan Pilihan";
+    featured.textContent = "★ Arsip Pilihan";
     body.appendChild(featured);
   }
 
@@ -739,7 +739,7 @@ function makeCard(article) {
   const button = document.createElement("button");
   button.className = "read-button";
   button.type = "button";
-  button.textContent = "Baca tulisan →";
+  button.textContent = "Buka arsip →";
   button.addEventListener("click", () => openArticle(article));
 
   body.append(category, title, summary, date, button);
@@ -748,7 +748,7 @@ function makeCard(article) {
 }
 
 async function loadArticles() {
-  statusText.textContent = "Memuat tulisan...";
+  statusText.textContent = "Memuat arsip...";
   grid.replaceChildren();
 
   try {
@@ -775,7 +775,7 @@ async function loadArticles() {
 
     const message = document.createElement("div");
     message.className = "error";
-    message.textContent = "Tulisan belum dapat dimuat. Periksa aturan akses Firestore dan konfigurasi Firebase.";
+    message.textContent = "Arsip belum dapat dimuat. Periksa aturan akses Firestore dan konfigurasi Firebase.";
     grid.appendChild(message);
     statusText.textContent = "Gagal memuat";
   }
