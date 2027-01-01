@@ -54,7 +54,7 @@ button:disabled{opacity:.6;cursor:wait}
 
 <body>
 
-<header><div class="header-inner"><div class="brand-mark">BZ</div><div><h1>BARESAZ</h1><p>Balai Aspirasi Ruang Erat Silaturahmi Anak Zaman</p></div></div></header>
+<header><div class="header-inner"><div class="brand-mark">BZ</div><div><h1>BARESAZ</h1><p>PORTAL ARSIP DIGITAL</p></div></div></header>
 
 <div class="container">
 
@@ -64,7 +64,7 @@ button:disabled{opacity:.6;cursor:wait}
 
   <section id="loginBox" class="panel" hidden>
     <h2>Masuk Admin BARESAZ</h2>
-    <p class="panel-intro">Silakan masuk menggunakan akun resmi pengelola BARESAZ untuk mengelola informasi dan kabar masyarakat.</p>
+    <p class="panel-intro">Masuk menggunakan akun pengelola untuk menata, memperbarui, dan merawat koleksi arsip digital BARESAZ.</p>
 
     <label>Email Admin</label>
     <input id="email" type="email" placeholder="Masukkan email admin">
@@ -78,55 +78,51 @@ button:disabled{opacity:.6;cursor:wait}
 
   <section id="dashboard" hidden>
 
-    <div class="panel"><div class="dashboard-top"><div class="welcome"><div class="welcome-icon">✎</div><div><h2>BARESAZ</h2><p class="panel-intro">Tempat mengelola informasi, aspirasi, dan cerita positif masyarakat.</p></div></div><div><p id="adminEmail" class="small"></p><button id="logoutBtn" class="secondary">Keluar</button></div></div></div>
+    <div class="panel"><div class="dashboard-top"><div class="welcome"><div class="welcome-icon">✎</div><div><h2>BARESAZ</h2><p class="panel-intro">Ruang pengelolaan dokumentasi, seni, budaya, dan karya digital BARESAZ.</p></div></div><div><p id="adminEmail" class="small"></p><button id="logoutBtn" class="secondary">Keluar</button></div></div></div>
 
     <div class="panel">
-      <h2 id="formTitle">Tulis Informasi Baru</h2>
-      <p class="panel-intro">Bagikan informasi yang jelas, bermanfaat, dan dapat dipertanggungjawabkan kepada masyarakat.</p>
+      <h2 id="formTitle">Tambah Arsip Digital</h2>
+      <p class="panel-intro">Tambahkan dokumentasi atau karya ke dalam koleksi Portal Arsip Digital BARESAZ.</p>
 
       <label>Judul Arsip</label>
       <input id="title" placeholder="Contoh: Warga Kampung Cilimus Gelar Kerja Bakti Bersama">
 
       <label>Kategori</label>
       <select id="category">
-        <option value="Kabar Masyarakat">Kabar Masyarakat</option>
-        <option value="Ruang Aspirasi">Ruang Aspirasi</option>
-        <option value="Ruang Silaturahmi">Ruang Silaturahmi</option>
-        <option value="Kreativitas Anak Zaman">Kreativitas Anak Zaman</option>
-        <option value="Informasi &amp; Edukasi">Informasi &amp; Edukasi</option>
-        <option value="Kegiatan Masyarakat">Kegiatan Masyarakat</option>
+        <option value="Dokumentasi">Dokumentasi</option>
+        <option value="Seni &amp; Budaya">Seni &amp; Budaya</option>
       </select>
 
-      <label>Ringkasan Informasi</label>
+      <label>Deskripsi Singkat Arsip</label>
       <textarea id="summary" placeholder="Tuliskan inti informasi dalam beberapa kalimat."></textarea>
 
-      <label>Alamat Foto (opsional)</label>
+      <label>URL Gambar / Sampul Arsip (opsional)</label>
       <input id="imageUrl" type="url"
         placeholder="https://alamat-gambar.jpg">
 
-      <label style="display:flex;align-items:center;gap:9px;margin:14px 0;color:#263b53"><input id="featured" type="checkbox" style="width:auto;margin:0"> Tandai sebagai Pilihan Redaksi</label>
-      <p class="small">Informasi pilihan akan ditampilkan lebih menonjol di halaman utama.</p>
+      <label style="display:flex;align-items:center;gap:9px;margin:14px 0;color:#263b53"><input id="featured" type="checkbox" style="width:auto;margin:0"> Tampilkan sebagai Arsip Unggulan</label>
+      <p class="small">Arsip unggulan akan ditampilkan lebih menonjol pada halaman utama.</p>
 
-      <label>Isi Informasi Lengkap</label>
-      <textarea id="content" placeholder="Jelaskan apa yang terjadi, siapa yang terlibat, kapan dan di mana kegiatan berlangsung. Gunakan bahasa yang sopan dan periksa kebenaran informasi."></textarea>
+      <label>Deskripsi / Keterangan Arsip</label>
+      <textarea id="content" placeholder="Tuliskan keterangan lengkap tentang dokumentasi atau karya, termasuk asal, waktu, tempat, dan konteks bila tersedia."></textarea>
 
-      <div class="hint">Catatan redaksi: utamakan fakta, gunakan bahasa santun, hormati privasi warga, dan pastikan foto boleh dipublikasikan.</div>
-      <div class="form-actions"><button id="saveBtn">Terbitkan Informasi</button>
+      <div class="hint">Panduan pengarsipan: gunakan judul yang jelas, cantumkan keterangan seperlunya, hormati privasi, dan pastikan materi layak untuk dipublikasikan.</div>
+      <div class="form-actions"><button id="saveBtn">Simpan Arsip</button>
       <button id="cancelBtn" class="secondary" hidden>Batalkan Edit</button></div>
 
       <p id="formMessage" class="message"></p>
     </div>
 
     <div class="panel">
-      <h2>Arsip Publikasi</h2>
-      <p class="panel-intro">Lihat, perbarui, atau hapus informasi yang sudah diterbitkan.</p>
+      <h2>Koleksi Arsip Digital</h2>
+      <p class="panel-intro">Kelola koleksi dokumentasi dan karya yang tersimpan di Portal Arsip Digital BARESAZ.</p>
       <div class="stats-grid" aria-live="polite">
-        <div class="stat-card"><strong id="totalCount">0</strong><span>Total informasi</span></div>
-        <div class="stat-card"><strong id="publishedCount">0</strong><span>Sudah diterbitkan</span></div>
-        <div class="stat-card"><strong id="draftCount">0</strong><span>Draft / lainnya</span></div>
+        <div class="stat-card"><strong id="totalCount">0</strong><span>Total arsip</span></div>
+        <div class="stat-card"><strong id="publishedCount">0</strong><span>Arsip tersimpan</span></div>
+        <div class="stat-card"><strong id="draftCount">0</strong><span>Koleksi lainnya</span></div>
       </div>
-      <button id="refreshBtn" class="secondary">Perbarui Daftar</button>
-      <input id="archiveSearch" class="archive-search" type="search" placeholder="Cari judul atau kategori arsip..." aria-label="Cari arsip publikasi">
+      <button id="refreshBtn" class="secondary">Muat Ulang Arsip</button>
+      <input id="archiveSearch" class="archive-search" type="search" placeholder="Cari judul atau kategori koleksi..." aria-label="Cari arsip publikasi">
       <div id="archiveSummary" class="small">Menyiapkan arsip...</div>
       <div id="newsList">Memuat arsip...</div>
     </div>
