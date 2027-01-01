@@ -497,7 +497,6 @@
     <div class="modal-actions">
       <button id="shareArticle" class="modal-action" type="button">Bagikan Informasi</button>
       <button id="copyArticleLink" class="modal-action secondary" type="button">Salin Alamat</button>
-      <a id="openArchiveFile" class="modal-action" href="#" target="_blank" rel="noopener noreferrer" hidden>Unduh / Buka Berkas Arsip</a>
     </div>
   </article>
 </div>
@@ -739,9 +738,6 @@ function openArticle(article) {
     image.removeAttribute("src");
     image.hidden = true;
   }
-
-  const archiveFile = document.getElementById("openArchiveFile");
-  if (article.fileURL && /^https?:\/\//i.test(article.fileURL)) { archiveFile.href = article.fileURL; archiveFile.hidden = false; archiveFile.textContent = article.fileName ? "Buka Berkas: " + article.fileName : "Buka Berkas Arsip"; } else { archiveFile.removeAttribute("href"); archiveFile.hidden = true; }
 
   document.getElementById("articleModal").classList.add("open");
   document.body.style.overflow = "hidden";
