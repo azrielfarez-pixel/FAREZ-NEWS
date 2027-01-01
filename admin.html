@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BARESAZ</title>
+<title>BARESAZ — Admin Portal Arsip Digital</title>
 
 <style>
 *{box-sizing:border-box}
@@ -84,7 +84,7 @@ button:disabled{opacity:.6;cursor:wait}
       <h2 id="formTitle">Tulis Informasi Baru</h2>
       <p class="panel-intro">Bagikan informasi yang jelas, bermanfaat, dan dapat dipertanggungjawabkan kepada masyarakat.</p>
 
-      <label>Judul Berita</label>
+      <label>Judul Arsip</label>
       <input id="title" placeholder="Contoh: Warga Kampung Cilimus Gelar Kerja Bakti Bersama">
 
       <label>Kategori</label>
@@ -128,7 +128,7 @@ button:disabled{opacity:.6;cursor:wait}
       <button id="refreshBtn" class="secondary">Perbarui Daftar</button>
       <input id="archiveSearch" class="archive-search" type="search" placeholder="Cari judul atau kategori arsip..." aria-label="Cari arsip publikasi">
       <div id="archiveSummary" class="small">Menyiapkan arsip...</div>
-      <div id="newsList">Memuat berita...</div>
+      <div id="newsList">Memuat arsip...</div>
     </div>
 
   </section>
@@ -268,7 +268,7 @@ $("saveBtn").onclick = async () => {
   const content = $("content").value.trim();
 
   if (!title || !content) {
-    showMessage("formMessage", "Judul dan isi berita wajib diisi.");
+    showMessage("formMessage", "Judul dan isi arsip wajib diisi.");
     return;
   }
 
@@ -290,13 +290,13 @@ $("saveBtn").onclick = async () => {
 
     if (editingId) {
       await updateDoc(doc(db, "articles", editingId), data);
-      showMessage("formMessage", "Berita berhasil diperbarui.", true);
+      showMessage("formMessage", "Arsip berhasil diperbarui.", true);
     } else {
       await addDoc(collection(db, "articles"), {
         ...data,
         createdAt: serverTimestamp()
       });
-      showMessage("formMessage", "Berita berhasil dipublikasikan.", true);
+      showMessage("formMessage", "Arsip berhasil dipublikasikan.", true);
     }
 
     resetForm();
@@ -320,7 +320,7 @@ function renderArchive() {
   $("archiveSummary").textContent = filtered.length + " dari " + archiveItems.length + " informasi ditampilkan.";
   list.replaceChildren();
   if (!filtered.length) {
-    list.textContent = archiveItems.length ? "Tidak ada arsip yang cocok dengan pencarian." : "Belum ada berita.";
+    list.textContent = archiveItems.length ? "Tidak ada arsip yang cocok dengan pencarian." : "Belum ada arsip.";
     return;
   }
   filtered.forEach(({id, news}) => {
@@ -347,7 +347,7 @@ function renderArchive() {
 
 async function loadNews() {
   const list = $("newsList");
-  list.textContent = "Memuat berita...";
+  list.textContent = "Memuat arsip...";
 
   try {
     const q = query(
@@ -364,7 +364,7 @@ async function loadNews() {
     renderArchive();
 
   } catch (error) {
-    list.textContent = "Gagal memuat berita: " + error.message;
+    list.textContent = "Gagal memuat arsip: " + error.message;
   }
 }
 
@@ -378,7 +378,7 @@ function editNews(id, news) {
   $("content").value = news.content || "";
   $("featured").checked = news.featured === true;
 
-  $("formTitle").textContent = "Edit Berita";
+  $("formTitle").textContent = "Edit Arsip";
   $("saveBtn").textContent = "Simpan Perubahan";
   $("cancelBtn").hidden = false;
 
@@ -386,12 +386,12 @@ function editNews(id, news) {
 }
 
 async function removeNews(id) {
-  if (!confirm("Yakin ingin menghapus berita ini?")) return;
+  if (!confirm("Yakin ingin menghapus arsip ini?")) return;
 
   try {
     await deleteDoc(doc(db, "articles", id));
     await loadNews();
-    showMessage("formMessage", "Berita berhasil dihapus.", true);
+    showMessage("formMessage", "Arsip berhasil dihapus.", true);
   } catch (error) {
     showMessage("formMessage", "Gagal menghapus: " + error.message);
   }
