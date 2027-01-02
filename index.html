@@ -131,6 +131,16 @@
   
     .menu-toggle{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:9px;padding:10px 15px;font-weight:700;font-size:15px;cursor:pointer}
     .menu-toggle:hover{background:#ffffff25}
+    @media(max-width:560px){
+      .menu-toggle{
+        padding:7px 10px !important;
+        font-size:12px !important;
+        line-height:1.2 !important;
+        border-radius:7px !important;
+        white-space:nowrap !important;
+      }
+      .menu-toggle span{font-size:12px !important}
+    }
     .menu-shade{position:fixed;inset:0;background:#020b18a8;z-index:40;opacity:0;visibility:hidden;transition:.2s}
     .menu-shade.open{opacity:1;visibility:visible}
     .side-menu{position:fixed;z-index:41;top:0;left:0;height:100dvh;width:min(390px,88vw);overflow:auto;background:#102b50;color:#fff;padding:25px 18px 30px;transform:translateX(-105%);transition:transform .25s ease;box-shadow:10px 0 35px #0004}
