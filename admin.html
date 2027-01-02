@@ -4,25 +4,99 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BARESAZ — Pengelola Portal Arsip Digital</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f9;color:#1b2b40;font-family:Arial,sans-serif;line-height:1.55}
-header{background:#102b50;color:#fff;padding:22px 18px}.head,.wrap{max-width:1050px;margin:auto}.head{display:flex;align-items:center;gap:13px}.mark{width:48px;height:48px;border:1px solid #ffffff66;border-radius:12px;display:grid;place-items:center;font-weight:bold;font-size:20px}h1{font-size:21px;margin:0}header p{margin:3px 0 0;color:#d5e5f5;font-size:12px;letter-spacing:.6px}
-.wrap{padding:24px 15px}.panel{background:white;border:1px solid #dce5ef;border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 5px 18px #102b5009}h2{margin:0 0 6px;color:#102b50;font-size:21px}.intro,.muted{color:#68788d;font-size:13px}.intro{margin:0 0 17px}
-label{display:block;font-weight:700;font-size:14px;margin:13px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd7e4;border-radius:8px;font:inherit;background:white;color:#1b2b40}input[type=file]{padding:10px;background:#f8fafc}textarea{min-height:110px;resize:vertical}.hint{padding:12px;background:#edf4fb;border-left:4px solid #4785b8;border-radius:7px;color:#36516d;font-size:12px;margin:14px 0}
-button{border:0;border-radius:8px;padding:11px 16px;background:#1e5a91;color:#fff;font-weight:700;cursor:pointer;margin:4px 5px 4px 0}button:disabled{opacity:.55;cursor:wait}.secondary{background:#e8eef5;color:#29435f}.danger{background:#a93642}
-[hidden]{display:none!important}.msg{font-size:13px;color:#b42332;overflow-wrap:anywhere}.ok{color:#168044}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{padding:14px;border-radius:10px;background:#edf4fb}.stat strong{display:block;font-size:24px;color:#102b50}.stat span{font-size:12px;color:#68788d}
-.item{padding:15px 0;border-bottom:1px solid #e1e8f0}.item:last-child{border:0}.item h3{margin:0;color:#102b50}.item p{margin:4px 0;font-size:13px;color:#64758a}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:180px}
-@media(max-width:560px){.wrap{padding:15px 10px}.panel{padding:17px}.stats{grid-template-columns:1fr}.row>*{min-width:100%}}
+:root{color-scheme:light;--navy:#102b50;--blue:#174a7e;--accent:#2874ad;--page:#f1f5fa;--surface:#fff;--text:#182538;--muted:#68788d;--line:#dce6f0;--soft:#eaf2fa;--shadow:0 6px 22px #102b500d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--page);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+header{background:linear-gradient(115deg,#0b2342,#174a7e 65%,#2874ad);color:#fff}
+.head,.wrap{width:min(1080px,100%);margin:auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 18px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.mark{width:50px;height:50px;flex:0 0 50px;border-radius:13px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px;box-shadow:0 5px 16px #0002}
+.brand-copy{min-width:0}
+.brand-title{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:0;font-size:25px;line-height:1.2;letter-spacing:.4px}
+.community{display:inline-block;padding:3px 8px;border:1px solid #ffffff55;border-radius:20px;color:#d5e2f0;font-size:10px;font-weight:600;letter-spacing:.2px}
+.tagline{margin:4px 0 0;color:#c8d7e8;font-size:10px;letter-spacing:.35px;text-transform:uppercase}
+.portal-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 14px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff12;color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+.portal-link:hover{background:#ffffff25}
+.wrap{padding:26px 18px 54px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:23px;margin-bottom:18px;box-shadow:var(--shadow);min-width:0}
+h2{margin:0 0 6px;color:var(--navy);font-size:21px;line-height:1.3}
+.intro,.muted{color:var(--muted);font-size:13px}
+.intro{margin:0 0 17px}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+input,textarea,select{display:block;width:100%;min-width:0;padding:12px 13px;border:1px solid #cbd7e4;border-radius:9px;font:inherit;font-size:14px;background:var(--surface);color:var(--text);outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #2874ad20}
+input[type=file]{padding:10px;background:var(--page)}
+textarea{min-height:110px;resize:vertical}
+.hint{padding:13px 15px;background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:9px;color:#36516d;font-size:12px;margin:15px 0}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer;margin:5px 6px 5px 0;transition:background .15s ease,transform .15s ease}
+button:hover{background:#2874ad}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.55;cursor:wait}
+.secondary{background:#e8eef5;color:#29435f}
+.secondary:hover{background:#d9e6f3}
+.danger{background:#a93642}
+.danger:hover{background:#c14450}
+[hidden]{display:none!important}
+.msg{font-size:13px;color:#b42332;overflow-wrap:anywhere}
+.ok{color:#168044}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:17px 0}
+.stat{padding:15px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+.stat strong{display:block;font-size:25px;line-height:1.2;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+.item{padding:15px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item h3{margin:0;color:var(--navy);font-size:16px;overflow-wrap:anywhere}
+.item p{margin:4px 0 8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.item a{color:var(--accent);font-size:13px;font-weight:700;text-decoration:none}
+.item a:hover{text-decoration:underline}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:180px}
+.dashboard-top{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.dashboard-top>div:first-child{min-width:0}
+.dashboard-top .intro{margin-bottom:5px}
+.section-kicker{display:block;margin-bottom:6px;color:var(--accent);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+@media(max-width:600px){
+ .head{padding:13px 12px;gap:9px}
+ .mark{width:40px;height:40px;flex-basis:40px;border-radius:10px;font-size:15px}
+ .brand{gap:8px}
+ .brand-title{font-size:19px;gap:6px}
+ .community{font-size:9px;padding:2px 6px}
+ .tagline{font-size:7px;letter-spacing:0;white-space:nowrap}
+ .portal-link{padding:8px 9px;font-size:11px}
+ .wrap{padding:16px 11px 36px}
+ .panel{padding:17px 15px;border-radius:12px;margin-bottom:13px}
+ h2{font-size:19px}
+ .stats{gap:7px}
+ .stat{padding:10px 8px;text-align:center}
+ .stat strong{font-size:21px}
+ .stat span{font-size:10px}
+ .row{gap:4px}
+ .row>*{min-width:100%}
+ .dashboard-top{align-items:flex-start}
+ button{padding:10px 13px}
+}
+@media(max-width:360px){.tagline{font-size:6px}.portal-link{font-size:10px;padding:7px}}
+@media(prefers-color-scheme:dark){
+ :root{color-scheme:dark;--page:#101923;--surface:#1b2836;--text:#e6edf5;--muted:#aab8c8;--line:#34475b;--soft:#263f59;--shadow:0 6px 22px #0002;--navy:#e6edf5;--blue:#2874ad;--accent:#8fc7ff}
+ input,textarea,select{border-color:#40556b}
+ .hint{color:#d0e4f7}
+ .secondary{background:#34475b;color:#e6edf5}
+ .secondary:hover{background:#40566e}
+ .ok{color:#70d69a}
+}
 </style></head>
 <body>
-<header><div class="head"><div class="mark">BZ</div><div><h1>BARESAZ</h1><p>PENGELOLA PORTAL ARSIP DIGITAL</p></div></div></header>
+<header><div class="head"><div class="brand"><div class="mark">BZ</div><div class="brand-copy"><h1 class="brand-title">BARESAZ <span class="community">Community</span></h1><p class="tagline">Balai Aspirasi Ruang Erat Silaturahmi Adaptif Zaman</p></div></div><a class="portal-link" href="./" target="_blank" rel="noopener">↗ Portal Utama</a></div></header>
 <main class="wrap">
-<section id="loading" class="panel">Memeriksa akses pengelola...</section>
-<section id="login" class="panel" hidden><h2>Masuk Pengelola</h2><p class="intro">Masuk untuk mengelola koleksi arsip digital BARESAZ.</p>
+<section id="loading" class="panel"><span class="section-kicker">BARESAZ ADMIN</span>Memeriksa akses pengelola...</section>
+<section id="login" class="panel" hidden><span class="section-kicker">RUANG PENGELOLA</span><h2>Masuk Pengelola</h2><p class="intro">Masuk untuk mengelola koleksi arsip digital BARESAZ.</p>
 <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="Email pengelola">
 <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
 <button id="loginBtn">Masuk</button><p id="loginMsg" class="msg"></p></section>
 <section id="dashboard" hidden>
-<div class="panel"><div class="row" style="align-items:center"><div><h2>Dashboard Arsip Digital</h2><p class="intro">Kelola dokumentasi, seni, budaya, dan berkas digital dalam satu tempat.</p><span id="who" class="muted"></span></div><div style="text-align:right"><button id="logout" class="secondary">Keluar</button></div></div></div>
+<div class="panel"><div class="dashboard-top"><div><span class="section-kicker">RUANG KERJA BARESAZ</span><h2>Dashboard Arsip Digital</h2><p class="intro">Kelola dokumentasi, seni, budaya, dan berkas digital dalam satu tempat.</p><span id="who" class="muted"></span></div><div style="text-align:right"><button id="logout" class="secondary">Keluar</button></div></div></div>
 <div id="adminManagement" class="panel" hidden>
 <h2>Manajemen Admin</h2>
 <p class="intro">Daftar akun yang diberi akses pengelola BARESAZ. Hanya admin utama yang dapat melihat bagian ini.</p>
@@ -33,7 +107,7 @@ button{border:0;border-radius:8px;padding:11px 16px;background:#1e5a91;color:#ff
 <div class="panel">
 <h2 id="formHeading">Tambah Koleksi Arsip</h2><p class="intro">Isi informasi arsip dan tempelkan tautan berkas yang disimpan di Google Drive.</p>
 <label>Nama / Judul Arsip</label><input id="title" placeholder="Contoh: Dokumentasi Kegiatan Kerja Bakti">
-<div class="row"><div><label>Kategori</label><select id="category"><option>Dokumentasi</option><option>Seni, Budaya &amp; Cerita</option><option>Foto</option><option>Video</option><option>Dokumen</option><option>Lainnya</option><option>Sosial &amp; Kemasyarakatan</option></select></div><div><label>Tahun Arsip</label><input id="year" type="number" min="1900" max="2100" placeholder="2027"></div></div>
+<div class="row"><div><label>Kategori</label><select id="category"><option>Dokumentasi</option><option>Kreativitas</option><option>Hobi</option><optgroup label="Kategori arsip lama / lainnya"><option>Seni, Budaya &amp; Cerita</option><option>Foto</option><option>Video</option><option>Dokumen</option><option>Sosial &amp; Kemasyarakatan</option><option>Lainnya</option></optgroup></select></div><div><label>Tahun Arsip</label><input id="year" type="number" min="1900" max="2100" placeholder="2027"></div></div>
 <label>Ringkasan</label><textarea id="summary" placeholder="Ringkasan singkat tentang arsip ini"></textarea>
 <label>Keterangan Lengkap</label><textarea id="content" placeholder="Asal arsip, waktu, tempat, pencipta, konteks, atau keterangan lainnya"></textarea>
 <label>Tautan Gambar Sampul (Google Drive)</label><input id="imageLink" type="url" placeholder="https://drive.google.com/file/d/.../view"><p class="muted">Gambar ini akan tampil langsung pada kartu arsip. Atur akses Google Drive menjadi “Siapa saja yang memiliki link — Pelihat”.</p>
