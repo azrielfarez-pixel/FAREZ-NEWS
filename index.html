@@ -414,6 +414,75 @@
       #menuToggle span { font-size:10px !important; line-height:1 !important; }
     }
 
+  
+    /* Perapihan header khusus HP: logo dan tombol menu tidak saling mendorong */
+    @media (max-width:560px) {
+      header .header-inner {
+        display:flex !important;
+        flex-direction:row !important;
+        align-items:center !important;
+        justify-content:space-between !important;
+        gap:8px !important;
+        padding:12px 12px !important;
+        width:100% !important;
+        box-sizing:border-box !important;
+      }
+      header .brand {
+        display:flex !important;
+        flex:1 1 auto !important;
+        min-width:0 !important;
+        width:auto !important;
+        gap:8px !important;
+      }
+      header .brand-mark {
+        flex:0 0 38px !important;
+        width:38px !important;
+        height:38px !important;
+        font-size:15px !important;
+        border-radius:10px !important;
+      }
+      header .brand > div { min-width:0 !important; }
+      header .brand-name {
+        font-size:20px !important;
+        line-height:1 !important;
+      }
+      header .brand-community {
+        font-size:9px !important;
+        padding:2px 5px !important;
+      }
+      header .brand-tag {
+        max-width:190px !important;
+        margin-top:3px !important;
+        font-size:8px !important;
+        line-height:1.25 !important;
+        overflow-wrap:anywhere !important;
+      }
+      header #menuToggle {
+        display:inline-flex !important;
+        flex:0 0 58px !important;
+        align-self:center !important;
+        align-items:center !important;
+        justify-content:center !important;
+        gap:3px !important;
+        width:58px !important;
+        min-width:58px !important;
+        max-width:58px !important;
+        height:27px !important;
+        min-height:27px !important;
+        padding:0 4px !important;
+        margin:0 !important;
+        box-sizing:border-box !important;
+        font-size:11px !important;
+        line-height:1 !important;
+        border-radius:6px !important;
+        white-space:nowrap !important;
+      }
+      header #menuToggle span {
+        font-size:9px !important;
+        line-height:1 !important;
+      }
+    }
+
   </style>
 </head>
 <body>
