@@ -35,8 +35,9 @@
       background: white; color: var(--navy); display: grid;
       place-items: center; font-weight: 800; font-size: 17px;
     }
-    .brand-name { margin: 0; font-size: 24px; line-height: 1.1; }
-    .brand-tag { margin: 3px 0 0; color: #c8d7e8; font-size: 10px; font-weight: 300; letter-spacing: 2.2px; line-height: 1.2; text-transform: uppercase; text-align: justify; text-align-last: justify; }
+    .brand-lockup { display: inline-block; width: max-content; }
+    .brand-name { display: block; width: 100%; margin: 0; font-size: 24px; line-height: 1.1; white-space: nowrap; }
+    .brand-tag { display: block; width: 100%; box-sizing: border-box; margin: 4px 0 0; color: #c8d7e8; font-size: 10px; font-weight: 300; letter-spacing: 0; line-height: 1.2; text-transform: uppercase; text-align: justify; text-align-last: justify; white-space: nowrap; }
     nav { display: flex; gap: 20px; }
     nav a { color: white; text-decoration: none; font-size: 14px; font-weight: 700; }
     .hero {
@@ -384,9 +385,9 @@
   <div class="header-inner">
     <a class="brand" href="./">
       <div class="brand-mark">BZ</div>
-      <div>
+      <div class="brand-lockup">
         <h1 class="brand-name">BARESAZ</h1>
-        <p class="brand-tag">Community</p>
+        <p class="brand-tag">COMMUNITY</p>
       </div>
     </a>
     <button class="menu-toggle" id="menuToggle" type="button" aria-label="Buka menu" aria-expanded="false">☰ <span>Menu</span></button>
