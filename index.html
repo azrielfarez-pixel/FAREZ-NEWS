@@ -391,6 +391,29 @@
     html[data-theme="dark"] .weather-desc,
     html[data-theme="dark"] .weather-details { color:#c1cedb; }
     html[data-theme="dark"] .weather-clock { background:#263f59; color:#c8e3ff; }
+  
+    /* Tombol menu ringkas khusus layar HP */
+    @media (max-width:560px) {
+      #menuToggle {
+        display:inline-flex !important;
+        align-items:center !important;
+        justify-content:center !important;
+        gap:4px !important;
+        width:auto !important;
+        min-width:0 !important;
+        min-height:0 !important;
+        height:28px !important;
+        padding:3px 8px !important;
+        margin:0 !important;
+        font-size:10px !important;
+        line-height:1 !important;
+        font-weight:600 !important;
+        border-radius:6px !important;
+        box-shadow:none !important;
+      }
+      #menuToggle span { font-size:10px !important; line-height:1 !important; }
+    }
+
   </style>
 </head>
 <body>
