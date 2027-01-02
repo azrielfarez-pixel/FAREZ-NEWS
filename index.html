@@ -942,6 +942,17 @@ function makeCard(article) {
 
   const title = document.createElement("h3");
   title.textContent = article.title || "Tanpa judul";
+  title.style.cursor = "pointer";
+  title.tabIndex = 0;
+  title.setAttribute("role", "button");
+  title.setAttribute("aria-label", "Buka arsip: " + (article.title || "Tanpa judul"));
+  title.addEventListener("click", () => openArticle(article));
+  title.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openArticle(article);
+    }
+  });
 
   const summary = document.createElement("p");
   summary.textContent = article.summary || (article.content || "").slice(0, 160);
@@ -950,13 +961,7 @@ function makeCard(article) {
   date.className = "news-date";
   date.textContent = formatDate(article.createdAt);
 
-  const button = document.createElement("button");
-  button.className = "read-button";
-  button.type = "button";
-  button.textContent = "Buka arsip →";
-  button.addEventListener("click", () => openArticle(article));
-
-  body.append(category, title, summary, date, button, favoriteButton);
+  body.append(category, title, summary, date, favoriteButton);
   card.appendChild(body);
   return card;
 }
