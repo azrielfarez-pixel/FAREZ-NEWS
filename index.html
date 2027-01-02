@@ -35,7 +35,9 @@
       background: white; color: var(--navy); display: grid;
       place-items: center; font-weight: 800; font-size: 17px;
     }
+    .brand-title-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
     .brand-name { margin: 0; font-size: 24px; line-height: 1.1; }
+    .brand-community { color: #d5e2f0; font-size: 11px; font-weight: 500; letter-spacing: .3px; border: 1px solid #ffffff45; border-radius: 20px; padding: 3px 8px; line-height: 1.2; }
     .brand-tag { margin: 4px 0 0; color: #c8d7e8; font-size: 12px; }
     nav { display: flex; gap: 20px; }
     nav a { color: white; text-decoration: none; font-size: 14px; font-weight: 700; }
@@ -385,7 +387,10 @@
     <a class="brand" href="./">
       <div class="brand-mark">BZ</div>
       <div>
-        <h1 class="brand-name">BARESAZ</h1>
+        <div class="brand-title-row">
+          <h1 class="brand-name">BARESAZ</h1>
+          <span class="brand-community">Community</span>
+        </div>
         <p class="brand-tag">Balai Aspirasi Ruang Erat Silaturahmi Adaptif Zaman</p>
       </div>
     </a>
