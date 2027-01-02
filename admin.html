@@ -96,7 +96,7 @@ button:disabled{opacity:.55;cursor:wait}
 <label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
 <button id="loginBtn">Masuk</button><p id="loginMsg" class="msg"></p></section>
 <section id="dashboard" hidden>
-<div class="panel"><div class="dashboard-top"><div><span class="section-kicker">RUANG KERJA BARESAZ</span><h2>Dashboard Arsip Digital</h2><p class="intro">Kelola dokumentasi, seni, budaya, dan berkas digital dalam satu tempat.</p><span id="who" class="muted"></span></div><div style="text-align:right"><button id="logout" class="secondary">Keluar</button></div></div></div>
+<div class="panel"><div class="dashboard-top"><div><span class="section-kicker">RUANG KERJA BARESAZ</span><h2>Dashboard Arsip Digital</h2><p class="intro">Himpun, rawat, dan sajikan dokumentasi, kreativitas, hobi, serta karya sebagai bagian dari rekam jejak bersama.</p><span id="who" class="muted"></span></div><div style="text-align:right"><button id="logout" class="secondary">Keluar</button></div></div></div>
 <div id="adminManagement" class="panel" hidden>
 <h2>Manajemen Admin</h2>
 <p class="intro">Daftar akun yang diberi akses pengelola BARESAZ. Hanya admin utama yang dapat melihat bagian ini.</p>
@@ -105,9 +105,9 @@ button:disabled{opacity:.55;cursor:wait}
 <div id="adminList" class="muted">Memuat daftar admin...</div>
 </div>
 <div class="panel">
-<h2 id="formHeading">Tambah Koleksi Arsip</h2><p class="intro">Isi informasi arsip dan tempelkan tautan berkas yang disimpan di Google Drive.</p>
+<h2 id="formHeading">Tambah Koleksi Arsip</h2><p class="intro">Tambahkan koleksi ke Portal Arsip Digital BARESAZ. Pilih kategori yang sesuai dengan menu pada portal utama.</p>
 <label>Nama / Judul Arsip</label><input id="title" placeholder="Contoh: Dokumentasi Kegiatan Kerja Bakti">
-<div class="row"><div><label>Kategori</label><select id="category"><option>Dokumentasi</option><option>Kreativitas</option><option>Hobi</option><optgroup label="Kategori arsip lama / lainnya"><option>Seni, Budaya &amp; Cerita</option><option>Foto</option><option>Video</option><option>Dokumen</option><option>Sosial &amp; Kemasyarakatan</option><option>Lainnya</option></optgroup></select></div><div><label>Tahun Arsip</label><input id="year" type="number" min="1900" max="2100" placeholder="2027"></div></div>
+<div class="row"><div><label>Kategori</label><select id="category"><option>Dokumentasi</option><option>Kreativitas</option><option>Hobi</option></select></div><div><label>Tahun Arsip</label><input id="year" type="number" min="1900" max="2100" placeholder="2027"></div></div>
 <label>Ringkasan</label><textarea id="summary" placeholder="Ringkasan singkat tentang arsip ini"></textarea>
 <label>Keterangan Lengkap</label><textarea id="content" placeholder="Asal arsip, waktu, tempat, pencipta, konteks, atau keterangan lainnya"></textarea>
 <label>Tautan Gambar Sampul (Google Drive)</label><input id="imageLink" type="url" placeholder="https://drive.google.com/file/d/.../view"><p class="muted">Gambar ini akan tampil langsung pada kartu arsip. Atur akses Google Drive menjadi “Siapa saja yang memiliki link — Pelihat”.</p>
@@ -116,7 +116,7 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="hint">Di Google Drive, atur akses umum menjadi <strong>Siapa saja yang memiliki link — Pelihat</strong>. Gunakan hanya berkas yang boleh dipublikasikan. Jangan bagikan dokumen rahasia atau data pribadi.</div>
 <button id="saveBtn">Simpan Arsip</button><button id="cancelBtn" class="secondary" hidden>Batalkan Edit</button><p id="formMsg" class="msg"></p><p id="uploadProgress" class="muted"></p>
 </div>
-<div class="panel"><h2>Koleksi Arsip</h2><div class="stats"><div class="stat"><strong id="total">0</strong><span>Total koleksi</span></div><div class="stat"><strong id="docs">0</strong><span>Dengan berkas</span></div><div class="stat"><strong id="photos">0</strong><span>Dengan sampul</span></div></div>
+<div class="panel"><h2>Koleksi Arsip BARESAZ</h2><div class="stats"><div class="stat"><strong id="total">0</strong><span>Total koleksi</span></div><div class="stat"><strong id="docs">0</strong><span>Dengan berkas</span></div><div class="stat"><strong id="photos">0</strong><span>Dengan sampul</span></div></div>
 <input id="search" type="search" placeholder="Cari judul, kategori, atau tahun..."><div id="list" class="muted">Memuat koleksi...</div></div>
 </section></main>
 <script type="module">
